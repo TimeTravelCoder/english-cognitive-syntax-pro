@@ -1,6 +1,7 @@
-# 临时与备份文件
+# 临时与系统文件
 *.tmp.pdf
 *.zip
+.DS_Store
 .workbuddy/
 备份/
 

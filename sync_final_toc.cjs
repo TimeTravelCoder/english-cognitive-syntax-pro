@@ -1,17 +1,34 @@
-const fs = require('fs'), path = require('path');
-const { chromium } = require('C:/Users/Ming/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const fs = require('fs'), path = require('path'), os = require('os');
+
+const deps = process.env.NODE_PATH || [
+  path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'),
+  'C:/Users/Ming/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'
+].find(p => fs.existsSync(p));
+
+const { chromium } = require(path.join(deps, 'playwright'));
+
+function findBrowserExecutable() {
+  const candidates = [
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+    'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+    'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
+    'C:/Program Files/Google/Chrome/Application/chrome.exe'
+  ];
+  return candidates.find(p => fs.existsSync(p));
+}
 
 (async () => {
-  const maps = JSON.parse(fs.readFileSync('排版成品/page-map.json', 'utf8'));
+  const maps = JSON.parse(fs.readFileSync(path.join(__dirname, '排版成品/page-map.json'), 'utf8'));
   for (const kind of ['理论', '练习']) {
     const title = `英语认知句法${kind}全书`;
-    const file = path.resolve(`排版成品/${title}（排版版）.html`);
+    const file = path.resolve(__dirname, `排版成品/${title}（排版版）.html`);
     const b = await chromium.launch({
-      executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+      executablePath: findBrowserExecutable(),
       headless: true
     });
     const p = await b.newPage();
-    await p.goto('file:///' + file.replace(/\\/g, '/'));
+    await p.goto('file:///' + file.replace(/\\/g, '/').replace(/^\/+/, ''));
     const state = await p.evaluate(pages => {
       const links = [...document.querySelectorAll('.toc > a')];
       for (const a of links) {
@@ -41,10 +58,10 @@ const { chromium } = require('C:/Users/Ming/.cache/codex-runtimes/codex-primary-
     await p.evaluate(() => document.fonts.ready);
     const updatedHtml = await p.content();
     fs.writeFileSync(file, updatedHtml);
-    fs.writeFileSync(path.resolve(`定稿打印版/多元配色修订版/${title}（排版版）.html`), updatedHtml);
+    fs.writeFileSync(path.resolve(__dirname, `定稿打印版/多元配色修订版/${title}（排版版）.html`), updatedHtml);
     await p.emulateMedia({ media: 'print' });
     await p.pdf({
-      path: path.resolve(`排版成品/${title}（排版版）.pdf`),
+      path: path.resolve(__dirname, `排版成品/${title}（排版版）.pdf`),
       format: 'A4',
       printBackground: true,
       displayHeaderFooter: true,

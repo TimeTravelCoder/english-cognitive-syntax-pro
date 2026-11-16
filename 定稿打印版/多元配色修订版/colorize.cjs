@@ -1,5 +1,19 @@
-const fs=require('fs'),path=require('path');
-const {chromium}=require('C:/Users/Ming/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const fs=require('fs'),path=require('path'),os=require('os');
+const deps = process.env.NODE_PATH || [
+  path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'),
+  'C:/Users/Ming/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'
+].find(p => fs.existsSync(p));
+const {chromium}=require(path.join(deps, 'playwright'));
+function findBrowserExecutable() {
+  const candidates = [
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+    'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+    'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
+    'C:/Program Files/Google/Chrome/Application/chrome.exe'
+  ];
+  return candidates.find(p => fs.existsSync(p));
+}
 const dir=__dirname;
 const palette=[
  ['海蓝','#205775','#edf5fa','#b8d5e5'],
@@ -10,12 +24,13 @@ const palette=[
  ['陶红','#99503c','#fcf3ef','#e6c5b8'],
  ['深青','#246b69','#eef8f6','#badbd6'],
  ['棕金','#886222','#faf6ec','#e2d1ad'],
+ ['绛紫','#783852','#faf0f4','#deb8c8'],
 ];
 
 const css=`
 :root{--accent:#205775;--wash:#edf5fa;--line:#b8d5e5}
 body{color:#25313d;background:#edf2f4}
-h1,h2,h3,h4,h5,h6{color:var(--accent)}.step-card{background:var(--wash);border-left-color:var(--accent)}.step-title{color:var(--accent)}.subtopic-lead{color:var(--accent);font-size:11pt;font-weight:700;margin:1.15em 0 .45em;line-height:1.5;break-after:avoid}.subtopic-lead strong{color:var(--accent)}.subtopic-bar{color:var(--accent);font-size:10.5pt}
+h1,h2,h3,h4,h5,h6{color:var(--accent)}.step-card{background:var(--wash);border-left-color:var(--accent)}.step-title{color:var(--accent)}.subtopic-lead{color:var(--accent)}.subtopic-lead strong{color:var(--accent)}.subtopic-bar{color:var(--accent)}
 h2{border-bottom-color:var(--line)}
 .chapter{border-top-color:var(--accent)}
 strong{color:var(--accent)}
@@ -24,11 +39,8 @@ a{color:var(--accent)}
 .cover .sub{color:#576d7e}.cover .meta{color:#6e7782}
 .toc h2{color:#205775;border-bottom-color:#b8d5e5}
 .toc a{color:var(--accent)}
-blockquote{margin:1.1em 0;padding:12px 18px;border:1px solid #cbdde9;border-left:5px solid var(--accent);background:var(--wash);border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,0.02)}
-blockquote p{margin:.45em 0;line-height:1.68}
-blockquote p:first-of-type{margin-top:0}
-blockquote p:last-of-type{margin-bottom:0}
-.callout-label{break-after:avoid !important;page-break-after:avoid !important;font:700 10.5pt "Microsoft YaHei";color:var(--accent);margin-bottom:8px;padding-bottom:5px;border-bottom:1px dashed var(--line);letter-spacing:0.02em}
+blockquote{border-color:#cbdde9;border-left-color:var(--accent);background:var(--wash)}
+.callout-label{color:var(--accent);border-bottom-color:var(--line)}
 blockquote.theory{border-left-color:var(--accent);background:var(--wash)}
 blockquote.example{border-left-color:#236965;border-color:#c4e2df;background:#f1f8f7}
 blockquote.example .callout-label{color:#1b5450;border-bottom-color:#c4dedb}
@@ -54,12 +66,12 @@ tbody tr:nth-child(odd) td{background:#fffaf3}
 `;
 
 (async()=>{
- const browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});
+ const browser=await chromium.launch({executablePath:findBrowserExecutable(),headless:true});
  const qa={};
  for(const kind of ['理论','练习']){
   const name=`英语认知句法${kind}全书（排版版）`;
   const html=path.join(dir,name+'.html');
-  const p=await browser.newPage();await p.goto('file:///'+html.replace(/\\/g,'/'));await p.emulateMedia({media:'print'});await p.evaluate(()=>document.fonts.ready);
+  const p=await browser.newPage();await p.goto('file:///'+html.replace(/\\/g,'/').replace(/^\/+/,''));await p.emulateMedia({media:'print'});await p.evaluate(()=>document.fonts.ready);
   const before=await p.evaluate(()=>({text:document.querySelector('main').innerText.replace(/\s+/g,''),items:document.querySelectorAll('.exercise-item').length,spaces:document.querySelectorAll('.answer-space').length,lines:document.querySelectorAll('.writing-line').length}));
   
   await p.evaluate((palette)=>{
@@ -70,7 +82,7 @@ tbody tr:nth-child(odd) td{background:#fffaf3}
    }
    for(const a of document.querySelectorAll('.toc > a')){const n=Number(a.hash.replace('#sec-',''));if(n){a.style.setProperty('--accent',palette[(n-1) % palette.length][1]);}}
 
-   // 8-tone diversified hierarchy within chapters:
+   // 9-tone diversified hierarchy within chapters:
    const mixedColors = [
      { accent: '#1d4e68', wash: '#f0f5f9', line: '#b4d1e3' },
      { accent: '#23594b', wash: '#eef6f2', line: '#b6d7c9' },
@@ -79,7 +91,8 @@ tbody tr:nth-child(odd) td{background:#fffaf3}
      { accent: '#1c5e63', wash: '#edf7f6', line: '#b0d9d6' },
      { accent: '#72501a', wash: '#faf6eb', line: '#e3d2ab' },
      { accent: '#783852', wash: '#faf0f4', line: '#deb8c8' },
-     { accent: '#2b4c7e', wash: '#f0f4fa', line: '#b8c9e4' }
+     { accent: '#2b4c7e', wash: '#f0f4fa', line: '#b8c9e4' },
+     { accent: '#3b593f', wash: '#eff6f0', line: '#bdd4c0' }
    ];
 
    let h2Idx = 0;

@@ -1,6 +1,23 @@
 const fs = require('fs');
 const path = require('path');
-const { chromium } = require('C:/Users/Ming/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const os = require('os');
+
+const deps = process.env.NODE_PATH || [
+  path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'),
+  'C:/Users/Ming/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'
+].find(p => fs.existsSync(p));
+const { chromium } = require(path.join(deps, 'playwright'));
+
+function findBrowserExecutable() {
+  const candidates = [
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+    'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+    'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
+    'C:/Program Files/Google/Chrome/Application/chrome.exe'
+  ];
+  return candidates.find(p => fs.existsSync(p));
+}
 
 const root = __dirname;
 
@@ -16,6 +33,7 @@ const schemes = [
       ['陶赭', '#975a16', '#faf4eb', '#ebd1af'],
       ['灰紫', '#553c9a', '#f5f1fa', '#d0c3eb'],
       ['暖驼', '#744210', '#faf3eb', '#e6caa6'],
+      ['绛梅', '#7b345a', '#faf0f5', '#e2bfd1'],
     ],
     mixedColors: [
       { accent: '#2b6cb0', wash: '#edf4fb', line: '#b6d1ed' },
@@ -25,7 +43,8 @@ const schemes = [
       { accent: '#2f855a', wash: '#eff7f2', line: '#b3dec5' },
       { accent: '#4c51bf', wash: '#f1f2fb', line: '#c6c9f2' },
       { accent: '#744210', wash: '#faf3eb', line: '#e6caa6' },
-      { accent: '#234e52', wash: '#edf5f6', line: '#add1d4' }
+      { accent: '#234e52', wash: '#edf5f6', line: '#add1d4' },
+      { accent: '#7b345a', wash: '#faf0f5', line: '#e2bfd1' }
     ],
     extraCss: `
       .cover h1 { background: linear-gradient(100deg, #f0f4f8 0%, #fbf8f2 60%, #fff 100%); border-left-color: #2b6cb0; }
@@ -45,6 +64,7 @@ const schemes = [
       ['秋葵褐', '#855828', '#faf5ed', '#dfcfa9'],
       ['苍翠', '#256660', '#eff7f6', '#bbd9d5'],
       ['烟墨蓝', '#3a506b', '#f1f4f7', '#c5d0dc'],
+      ['胭脂褐', '#7a3e48', '#faf1f2', '#dfc0c5'],
     ],
     mixedColors: [
       { accent: '#225a70', wash: '#eef5f8', line: '#bcd5e0' },
@@ -54,7 +74,8 @@ const schemes = [
       { accent: '#1e6775', wash: '#eff7f8', line: '#b9dbe2' },
       { accent: '#355c7d', wash: '#f0f4f8', line: '#c2d2e4' },
       { accent: '#256660', wash: '#eff7f6', line: '#bbd9d5' },
-      { accent: '#3a506b', wash: '#f1f4f7', line: '#c5d0dc' }
+      { accent: '#3a506b', wash: '#f1f4f7', line: '#c5d0dc' },
+      { accent: '#7a3e48', wash: '#faf1f2', line: '#dfc0c5' }
     ],
     extraCss: `
       .cover h1 { background: linear-gradient(100deg, #edf6f7 0%, #faf6ee 60%, #fff 100%); border-left-color: #225a70; }
@@ -66,6 +87,7 @@ const schemes = [
   {
     folder: '配色方案3_科技极简双色对位',
     palette: [
+      ['深海墨蓝', '#1d3557', '#f1f5f9', '#cbd5e1'],
       ['深海墨蓝', '#1d3557', '#f1f5f9', '#cbd5e1'],
       ['深海墨蓝', '#1d3557', '#f1f5f9', '#cbd5e1'],
       ['深海墨蓝', '#1d3557', '#f1f5f9', '#cbd5e1'],
@@ -93,7 +115,7 @@ const schemes = [
 const baseCss = `
   :root{--accent:#205775;--wash:#edf5fa;--line:#b8d5e5}
   body{color:#25313d;background:#edf2f4}
-  h1,h2,h3,h4,h5,h6{color:var(--accent)}.step-card{background:var(--wash);border-left-color:var(--accent)}.step-title{color:var(--accent)}.subtopic-lead{color:var(--accent);font-size:11pt;font-weight:700;margin:1.15em 0 .45em;line-height:1.5;break-after:avoid}.subtopic-lead strong{color:var(--accent)}.subtopic-bar{color:var(--accent);font-size:10.5pt}
+  h1,h2,h3,h4,h5,h6{color:var(--accent)}.step-card{background:var(--wash);border-left-color:var(--accent)}.step-title{color:var(--accent)}.subtopic-lead{color:var(--accent)}.subtopic-lead strong{color:var(--accent)}.subtopic-bar{color:var(--accent)}
   h2{border-bottom-color:var(--line)}
   .chapter{border-top-color:var(--accent)}
   strong{color:var(--accent)}
@@ -102,11 +124,8 @@ const baseCss = `
   .cover .sub{color:#576d7e}.cover .meta{color:#6e7782}
   .toc h2{color:var(--accent);border-bottom-color:var(--line)}
   .toc a{color:var(--accent)}
-  blockquote{margin:1.1em 0;padding:12px 18px;border:1px solid #cbdde9;border-left:5px solid var(--accent);background:var(--wash);border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,0.02)}
-  blockquote p{margin:.45em 0;line-height:1.68}
-  blockquote p:first-of-type{margin-top:0}
-  blockquote p:last-of-type{margin-bottom:0}
-  .callout-label{break-after:avoid !important;page-break-after:avoid !important;font:700 10.5pt "Microsoft YaHei";color:var(--accent);margin-bottom:8px;padding-bottom:5px;border-bottom:1px dashed var(--line);letter-spacing:0.02em}
+  blockquote{border-color:#cbdde9;border-left-color:var(--accent);background:var(--wash)}
+  .callout-label{color:var(--accent);border-bottom-color:var(--line)}
   blockquote.theory{border-left-color:var(--accent);background:var(--wash)}
   blockquote.example{border-left-color:#236965;border-color:#c4e2df;background:#f1f8f7}
   blockquote.example .callout-label{color:#1b5450;border-bottom-color:#c4dedb}
@@ -131,7 +150,7 @@ const baseCss = `
 `;
 
 (async () => {
-  const browser = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: true });
+  const browser = await chromium.launch({ executablePath: findBrowserExecutable(), headless: true });
 
   for (const s of schemes) {
     const destDir = path.join(root, '定稿打印版', s.folder);
@@ -146,7 +165,7 @@ const baseCss = `
       fs.copyFileSync(srcHtml, destHtml);
 
       const page = await browser.newPage();
-      await page.goto('file:///' + destHtml.replace(/\\/g, '/'));
+      await page.goto('file:///' + destHtml.replace(/\\/g, '/').replace(/^\/+/, ''));
       await page.emulateMedia({ media: 'print' });
       await page.evaluate(() => document.fonts.ready);
 

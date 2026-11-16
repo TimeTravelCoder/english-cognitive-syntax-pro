@@ -1,13 +1,13 @@
 ﻿$ErrorActionPreference = 'Stop'
-$taskNode = 'C:/Users/Ming/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe'
-$taskPython = 'C:/Users/Ming/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe'
+$taskNode = if (Test-Path "$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node") { "$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node" } elseif (Get-Command node -ErrorAction SilentlyContinue) { (Get-Command node).Source } else { 'C:/Users/Ming/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe' }
+$taskPython = if (Test-Path "$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3") { "$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3" } elseif (Get-Command python3 -ErrorAction SilentlyContinue) { (Get-Command python3).Source } else { 'C:/Users/Ming/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' }
 $env:PYTHONIOENCODING = 'utf-8'
 Push-Location -LiteralPath $PSScriptRoot
 try {
-    & $taskNode 'render_theory_html.cjs'
-    if ($LASTEXITCODE -ne 0) { throw '理论HTML/PDF初次渲染失败' }
     & $taskNode 'render_practice_html.cjs'
     if ($LASTEXITCODE -ne 0) { throw '练习HTML/PDF初次渲染失败' }
+    & $taskNode 'render_theory_html.cjs'
+    if ($LASTEXITCODE -ne 0) { throw '理论HTML/PDF初次渲染失败' }
     & $taskPython -u -X utf8 'check_pdf.py'
     if ($LASTEXITCODE -ne 0) { throw '页码检查失败' }
     & $taskNode 'sync_final_toc.cjs'

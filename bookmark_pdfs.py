@@ -4,7 +4,7 @@ import re, json
 from io import BytesIO
 from pypdf import PdfReader, PdfWriter
 
-root = Path(r"c:\Users\Ming\Desktop\英语理论深化演进\英语理论深化演进").resolve()
+root = Path(__file__).resolve().parent
 out = root / '排版成品'
 maps = json.loads((out / 'page-map.json').read_text(encoding='utf-8'))
 
@@ -47,7 +47,13 @@ for kind in ['理论', '练习']:
                 return i
         return None
 
-    head_re = re.compile(r'<h1 id="sec-(\d+)">([^<]+)</h1>|^(#{2,3}) (\d+(?:\.\d+)+) (.+)$|<div class="subtopic-lead" id="s-[\d-]+"[^>]*>.*?<strong>(.*?)</strong>', re.M)
+    def find_parent(number):
+        pk = number.rsplit('.', 1)[0]
+        while '.' in pk and pk not in parents:
+            pk = pk.rsplit('.', 1)[0]
+        return parents.get(pk, parts[number.split('.')[0]])
+
+    head_re = re.compile(r'<h1 id="sec-(\d+)">([^<]+)</h1>|^(#{2,4}) (\d+(?:\.\d+)+) (.+)$|<div class="subtopic-lead" id="s-[\d-]+"[^>]*>.*?<strong>(.*?)</strong>', re.M)
     for m in head_re.finditer(src):
         if m.group(1):
             key = m.group(1)
@@ -64,8 +70,7 @@ for kind in ['理论', '练习']:
                 missing.append(number)
                 continue
             last_page = page
-            parent_key = number.rsplit('.', 1)[0]
-            parent = parents.get(parent_key, parts[number.split('.')[0]])
+            parent = find_parent(number)
             parents[number] = w.add_outline_item(title, page, parent=parent)
             total += 1
         else:
@@ -80,8 +85,7 @@ for kind in ['理论', '练习']:
                 missing.append(number)
                 continue
             last_page = page
-            parent_key = number.rsplit('.', 1)[0]
-            parent = parents.get(parent_key, parts[number.split('.')[0]])
+            parent = find_parent(number)
             parents[number] = w.add_outline_item(title, page, parent=parent)
             total += 1
     if missing:

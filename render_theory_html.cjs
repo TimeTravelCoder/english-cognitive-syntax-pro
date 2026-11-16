@@ -1,14 +1,24 @@
-const fs = require('fs'), path = require('path');
+const fs = require('fs'), path = require('path'), os = require('os');
 
-const root = 'C:/Users/Ming/Desktop/英语理论深化演进/英语理论深化演进';
+const root = __dirname;
+const deps = process.env.NODE_PATH || [
+  path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'),
+  'C:/Users/Ming/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'
+].find(p => fs.existsSync(p));
 
-const deps = 'C:/Users/Ming/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules';
+const { marked } = require(path.join(deps, 'marked'));
+const { chromium } = require(path.join(deps, 'playwright'));
 
-const { marked } = require(deps + '/marked');
-
-const { chromium } = require(deps + '/playwright');
-
-
+function findBrowserExecutable() {
+  const candidates = [
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+    'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+    'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
+    'C:/Program Files/Google/Chrome/Application/chrome.exe'
+  ];
+  return candidates.find(p => fs.existsSync(p));
+}
 
 const css = `
 
@@ -101,7 +111,7 @@ blockquote.practice{break-inside:avoid !important;page-break-inside:avoid !impor
 
   const browser = await chromium.launch({
 
-    executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+    executablePath: findBrowserExecutable(),
 
     headless: true
 
@@ -437,7 +447,7 @@ blockquote.practice{break-inside:avoid !important;page-break-inside:avoid !impor
 
   await page.addStyleTag({ content: '.classification{text-align:left;margin:1em 0}.classification-heading{font:700 12pt/1.6 "Microsoft YaHei";color:#153955;padding:12px 16px;background:#eaf0f5;border-left:4px solid #53788b;break-after:avoid}.classification-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.classification-card{border:1px solid #cbd5dd;background:#fafcfd;padding:14px 16px;break-inside:avoid;min-width:0}.classification-title{font:700 11pt/1.6 "Microsoft YaHei";color:#205771;margin-bottom:7px}.classification-detail{font:11.5pt/1.8 "Times New Roman","Microsoft YaHei",serif;overflow-wrap:anywhere}.diagram:has(.classification){break-inside:auto}blockquote{break-inside:avoid}h2,h3,h4{scroll-margin-top:20px}.toc>a{font-weight:700;margin:12px 0 4px}.chapter-index{padding:0 0 6px 16px;color:#3d5666;font-size:9.5pt}.chapter-index a{display:flex;gap:8px;align-items:baseline;margin:3.5px 0;padding-left:6px;font-size:9.5pt;line-height:1.45;color:#3d5666}.chapter-index summary{cursor:pointer;color:#54758c;font-size:9pt;margin-bottom:4px}.sublead{break-after:avoid}@media screen and (max-width:650px){main{padding:25px 20px;margin:0}.classification-grid{grid-template-columns:1fr}}@media print{.classification-card,.classification-heading{print-color-adjust:exact}.classification-grid{display:block !important;gap:0}.classification-card{break-inside:avoid;margin-bottom:12px;width:100%}.classification-detail{font-size:10.5pt}.chapter-index{display:block !important}.chapter-index summary,.volume-navigation,.toc .note{display:none !important}}' });
 
-  await page.addStyleTag({ content: '.structure-map{text-align:left}.structure-map table{font-size:10pt;line-height:1.65;table-layout:fixed}.structure-map th:first-child{width:22%}.structure-map th:nth-child(2){width:43%}.structure-map p{font-size:10pt}.volume-navigation{font-size:10pt}blockquote{break-inside:auto;orphans:3;widows:3}.diagram-caption{break-after:avoid}.diagram-caption+div{margin-top:.5em}.subtopic-lead{break-after:avoid;page-break-after:avoid}.subtopic-lead+p{break-after:avoid;page-break-after:avoid}p:has(+table),p:has(+.diagram){break-after:avoid;page-break-after:avoid}table{break-inside:auto;margin:0.85em 0}tr{break-inside:avoid;page-break-inside:avoid}th,td{padding:6px 8px;font-size:9pt;line-height:1.55}' });
+  await page.addStyleTag({ content: '.structure-map{text-align:left}.structure-map table{font-size:10pt;line-height:1.65;table-layout:fixed}.structure-map th:first-child{width:22%}.structure-map th:nth-child(2){width:43%}.structure-map p{font-size:10pt}.volume-navigation{font-size:10pt}li{margin:.24em 0}p{margin:.54em 0}blockquote{break-inside:auto;orphans:3;widows:3;margin:0.85em 0;padding:10px 16px}hr{margin:1.1em 0}h2{margin:1.45em 0 .58em}.subtopic-lead{margin:1.0em 0 .4em}.diagram-caption{break-after:avoid}.diagram-caption+div{margin-top:.5em}.subtopic-lead{break-after:avoid;page-break-after:avoid}.subtopic-lead+p{break-after:avoid;page-break-after:avoid}p:has(+table),p:has(+.diagram){break-after:avoid;page-break-after:avoid}table{break-inside:auto;margin:0.8em 0}tr{break-inside:avoid;page-break-inside:avoid}th,td{padding:5.5px 8px;font-size:9pt;line-height:1.52}' });
 
 
 
@@ -759,7 +769,13 @@ blockquote.practice{break-inside:avoid !important;page-break-inside:avoid !impor
 
   const ch9End = finalContent.lastIndexOf('</main>');
 
-  const ch9Body = finalContent.slice(ch9Start, ch9End);
+  let ch9Body = finalContent.slice(ch9Start, ch9End);
+
+  // Rewrite cross-chapter #anchors absent from Chapter 9 standalone HTML so they point to the full Theory HTML
+  const ch9Ids = new Set([...ch9Body.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]));
+  ch9Body = ch9Body.replace(/href="#([^"]+)"/g, (full, targetId) =>
+    ch9Ids.has(targetId) ? full : `href="英语认知句法理论全书（排版版）.html#${targetId}"`
+  );
 
   const standaloneHtml = `<!doctype html>
 

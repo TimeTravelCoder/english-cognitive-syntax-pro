@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$ROOT_DIR"
+
+NODE_BIN="$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node"
+if [ ! -f "$NODE_BIN" ]; then
+    NODE_BIN="$(which node)"
+fi
+
+PY_BIN="$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+if [ ! -f "$PY_BIN" ]; then
+    PY_BIN="$(which python3)"
+fi
+
+echo "=== 1. 初次渲染练习全书 ==="
+"$NODE_BIN" render_practice_html.cjs
+
+echo "=== 2. 初次渲染理论全书 ==="
+"$NODE_BIN" render_theory_html.cjs
+
+echo "=== 3. 提取 PDF 真实起始页码 ==="
+"$PY_BIN" check_pdf.py
+
+echo "=== 4. 回填目录精确页码 ==="
+"$NODE_BIN" sync_final_toc.cjs
+
+echo "=== 5. 注入全量多级 PDF 书签 ==="
+"$PY_BIN" bookmark_pdfs.py
+
+echo "=== 6. 生成多元配色修订版 ==="
+"$NODE_BIN" "定稿打印版/多元配色修订版/colorize.cjs"
+
+echo "=== 7. 生成三大印刷配色方案 ==="
+"$NODE_BIN" generate_all_schemes.cjs
+
+echo "=== 8. 恢复配色方案书签并校验页面文字 ==="
+"$PY_BIN" "恢复全部方案书签.py"
+
+echo "=== 9. 执行工程规范核验 ==="
+"$PY_BIN" "核验精简项目.py"
+
+echo "=== 10. 执行 PDF 终审质量审计 ==="
+"$PY_BIN" final_pdf_audit.py
+
+echo "=== 重建两册完成！全部指标 100% 通过 ==="
