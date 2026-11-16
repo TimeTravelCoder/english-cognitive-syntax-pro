@@ -74,4 +74,40 @@ for folder in schemes:
         destination.write_bytes(buffer.getvalue())
         print(f'  {kind}: 页数与文字抽检完全一致，恢复 {count} 条层级大纲书签', flush=True)
 
+# Sync all 10 final PDFs and interactive HTML into 英语认知句法_最终打印包_2026-10-15
+import shutil
+pkg = root / '英语认知句法_最终打印包_2026-10-15'
+if pkg.exists():
+    sync_pairs = [
+        ('排版成品', '00_排版成品（基础版）', '基础版'),
+        ('定稿打印版/多元配色修订版', '01_多元配色修订版', '多元配色修订版'),
+        ('定稿打印版/配色方案1_莫兰迪学术多色', '02_配色方案1_莫兰迪学术多色', '配色方案1_莫兰迪学术多色'),
+        ('定稿打印版/配色方案2_东方四时矿物多色', '03_配色方案2_东方四时矿物多色', '配色方案2_东方四时矿物多色'),
+        ('定稿打印版/配色方案3_科技极简双色对位', '04_配色方案3_科技极简双色对位', '配色方案3_科技极简双色对位'),
+    ]
+    # Fail before copying if a render is missing; also support recreating a
+    # removed destination subdirectory during a normal rebuild.
+    for src_dir, _, _ in sync_pairs:
+        for kind in ('理论', '练习'):
+            source_pdf = root / src_dir / f'英语认知句法{kind}全书（排版版）.pdf'
+            if not source_pdf.is_file():
+                raise FileNotFoundError(f'最终打印包同步缺少源 PDF: {source_pdf}')
+    for src_dir, dst_dir, suffix in sync_pairs:
+        (pkg / dst_dir).mkdir(parents=True, exist_ok=True)
+        for kind in ('理论', '练习'):
+            s_file = root / src_dir / f'英语认知句法{kind}全书（排版版）.pdf'
+            d_file = pkg / dst_dir / f'英语认知句法{kind}全书（{suffix}）.pdf'
+            shutil.copy2(s_file, d_file)
+            if s_file.read_bytes() != d_file.read_bytes():
+                raise RuntimeError(f'最终打印包同步后内容不一致: {d_file}')
+    ihtml_src = root / '排版成品' / '英语认知句法练习全书（在线无纸化交互版）.html'
+    ihtml_dst = pkg / '英语认知句法练习全书（在线无纸化交互版）.html'
+    if ihtml_src.exists():
+        ihtml_txt = ihtml_src.read_text(encoding='utf-8').replace(
+            'href="英语认知句法理论全书（排版版）.html',
+            'href="../排版成品/英语认知句法理论全书（排版版）.html',
+        )
+        ihtml_dst.write_text(ihtml_txt, encoding='utf-8')
+    print('Synced all 10 PDFs and interactive HTML to 英语认知句法_最终打印包_2026-10-15.', flush=True)
+
 print('All color schemes bookmark restoration complete.', flush=True)

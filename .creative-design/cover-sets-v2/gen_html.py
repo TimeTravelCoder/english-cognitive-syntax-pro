@@ -18,7 +18,13 @@ BG = {
     's3_practice': 'https://aka.doubaocdn.com/s/V6l6x4dRUU',
 }
 
-SERIF = "'Noto Serif SC','STSong','SimSun',serif"
+# Prefer the archived backgrounds so re-exporting does not depend on old CDN links.
+for _key in BG:
+    _local = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', _key + '.jpg')
+    if os.path.exists(_local):
+        BG[_key] = '../assets/' + _key + '.jpg'
+
+SERIF = "'Noto Serif SC','Songti SC','STSong','SimSun',serif"
 SANS = "'Noto Sans SC','Helvetica Neue','Arial',sans-serif"
 EN_SERIF = "Georgia,'Times New Roman',serif"
 EN_SANS = "'Helvetica Neue','Arial',sans-serif"
@@ -59,8 +65,8 @@ def set1_spread(book, w, spine, bg, ink, sub, brief, seal):
     body.append('</div>')
     # --- spine ---
     body.append('<div style="position:absolute;left:%dpx;top:0;width:%dpx;height:1123px;box-sizing:border-box;background:%s;">' % (back_w, spine, ink))
-    body.append("<div style=\"position:absolute;left:0;top:220px;width:%dpx;height:360px;writing-mode:vertical-rl;text-align:center;font-family:%s;font-weight:600;font-size:22px;color:#F6F1E7;letter-spacing:8px;\">%s</div>" % (spine, SERIF, title_cn))
-    body.append("<div style=\"position:absolute;left:0;top:600px;width:%dpx;height:150px;writing-mode:vertical-rl;text-align:center;font-family:%s;font-weight:400;font-size:14px;color:#D8D2C4;letter-spacing:5px;\">%s</div>" % (spine, SANS, vol_cn))
+    body.append("<div style=\"position:absolute;left:0;top:220px;width:%dpx;height:360px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;text-align:center;font-family:%s;font-weight:600;font-size:22px;color:#F6F1E7;letter-spacing:8px;\">%s</div>" % (spine, SERIF, title_cn))
+    body.append("<div style=\"position:absolute;left:0;top:600px;width:%dpx;height:150px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;text-align:center;font-family:%s;font-weight:400;font-size:14px;color:#D8D2C4;letter-spacing:5px;\">%s</div>" % (spine, SANS, vol_cn))
     body.append('</div>')
     # --- front cover ---
     body.append('<div style="position:absolute;left:%dpx;top:0;width:794px;height:1123px;box-sizing:border-box;background:rgba(246,241,231,0.72);">' % front_x)
@@ -104,7 +110,7 @@ def set2_spread(book, w, spine, bg, main, accent, brief):
     # back cover
     body.append('<div style="position:absolute;left:0;top:0;width:794px;height:1123px;box-sizing:border-box;">')
     body.append('<div style="position:absolute;left:0;top:0;width:24px;height:24px;box-sizing:border-box;background:%s;"></div>' % accent)
-    body.append("<div style=\"position:absolute;left:120px;top:130px;width:180px;font-family:%s;font-weight:600;font-size:13px;color:%s;letter-spacing:3px;\">%s</div>" % (EN_SANS, main, tag))
+    body.append("<div style=\"position:absolute;left:120px;top:130px;width:360px;font-family:%s;font-weight:600;font-size:13px;color:%s;letter-spacing:3px;\">%s</div>" % (EN_SANS, main, tag))
     body.append('<div style="position:absolute;left:120px;top:156px;width:150px;height:1px;box-sizing:border-box;background:rgba(29,53,87,0.35);"></div>')
     body.append("<div style=\"position:absolute;left:120px;top:320px;width:400px;font-family:%s;font-weight:400;font-size:19px;color:#3A3A3A;line-height:1.9;\">%s</div>" % (SANS, brief))
     body.append("<div style=\"position:absolute;left:96px;top:868px;width:240px;font-family:%s;font-weight:700;font-size:92px;color:rgba(29,53,87,0.14);letter-spacing:-2px;\">01</div>" % EN_SANS if book == 'theory' else "<div style=\"position:absolute;left:96px;top:868px;width:240px;font-family:%s;font-weight:700;font-size:92px;color:rgba(31,74,61,0.14);letter-spacing:-2px;\">02</div>" % EN_SANS)
@@ -113,7 +119,7 @@ def set2_spread(book, w, spine, bg, main, accent, brief):
     # spine
     body.append('<div style="position:absolute;left:%dpx;top:0;width:%dpx;height:1123px;box-sizing:border-box;background:%s;">' % (back_w, spine, main))
     body.append('<div style="position:absolute;left:0;top:0;width:%dpx;height:26px;box-sizing:border-box;background:%s;"></div>' % (spine, accent))
-    body.append("<div style=\"position:absolute;left:0;top:200px;width:%dpx;height:360px;writing-mode:vertical-rl;text-align:center;font-family:%s;font-weight:600;font-size:18px;color:#F7F5F0;letter-spacing:6px;\">英语认知句法</div>" % (spine, SANS))
+    body.append("<div style=\"position:absolute;left:0;top:200px;width:%dpx;height:360px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;text-align:center;font-family:%s;font-weight:600;font-size:18px;color:#F7F5F0;letter-spacing:6px;\">英语认知句法</div>" % (spine, SANS))
     body.append('</div>')
     # front cover
     body.append('<div style="position:absolute;left:%dpx;top:0;width:794px;height:1123px;box-sizing:border-box;">' % front_x)
@@ -166,7 +172,7 @@ def set3_spread(book, w, spine, bg, main, accent, brief, seal, vol_en):
     body.append('</div>')
     # spine
     body.append('<div style="position:absolute;left:%dpx;top:0;width:%dpx;height:1123px;box-sizing:border-box;background:%s;">' % (back_w, spine, main))
-    body.append("<div style=\"position:absolute;left:0;top:200px;width:%dpx;height:360px;writing-mode:vertical-rl;text-align:center;font-family:%s;font-weight:600;font-size:20px;color:#EFE6D8;letter-spacing:8px;\">英语认知句法</div>" % (spine, SERIF))
+    body.append("<div style=\"position:absolute;left:0;top:200px;width:%dpx;height:360px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;text-align:center;font-family:%s;font-weight:600;font-size:20px;color:#EFE6D8;letter-spacing:8px;\">英语认知句法</div>" % (spine, SERIF))
     body.append('<div style="position:absolute;left:0;top:0;width:%dpx;height:14px;box-sizing:border-box;background:%s;"></div>' % (spine, accent))
     body.append('</div>')
     # front cover
@@ -210,7 +216,7 @@ brief3_t = '以认知语言学与构式语法为框架的英语句法教程，�
 brief3_p = '《英语认知句法》配套练习册，686道分层题目与完整作答区，覆盖句法核心板块，用于课堂练习与自学自测。'
 
 files = []
-# Set1 ink-paper (Theory 318p -> 16mm/60px spine, w=1648; Practice 377p -> 19mm/72px spine, w=1660)
+# Set1 ink-paper (Theory 306p -> 15.9mm/60px spine, w=1648; Practice 373p -> 19.05mm/72px spine, w=1660)
 files.append(('01_东方文心_理论_三面展开.html', set1_spread('theory', 1648, 60, BG['s1_theory'], '#2E424D', '#55707C', brief1_t, '认知')))
 files.append(('01_东方文心_练习_三面展开.html', set1_spread('practice', 1660, 72, BG['s1_practice'], '#7A3B2E', '#A5684F', brief1_p, '句法')))
 files.append(('01_东方文心_理论_前封A4.html', set1_front('theory', 794, BG['s1_theory'], '#2E424D', '#55707C', '认知')))

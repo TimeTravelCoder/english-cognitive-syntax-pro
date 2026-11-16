@@ -19,7 +19,7 @@ try {
     & $taskNode 'generate_all_schemes.cjs'
     if ($LASTEXITCODE -ne 0) { throw '三大配色生成失败' }
     & $taskPython -u -X utf8 '恢复全部方案书签.py'
-    if ($LASTEXITCODE -ne 0) { throw '配色文字核对或书签恢复失败' }
+    if ($LASTEXITCODE -ne 0) { throw '配色文字核对、书签恢复或最终打印包同步失败' }
     & $taskPython -u -X utf8 '核验精简项目.py'
     if ($LASTEXITCODE -ne 0) { throw '项目核验失败' }
     & $taskPython -u -X utf8 'final_pdf_audit.py'
