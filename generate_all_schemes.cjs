@@ -109,6 +109,116 @@ const schemes = [
       blockquote.practice { background: #fdf8f0; border-left-color: #9c5b28; }
       blockquote.answer { background: #f0f7f3; border-left-color: #3e6b48; }
     `
+  },
+  {
+    folder: '配色方案4_牛津典藏双色',
+    palette: [
+      ['勃艮第酒红', '#6b242b', '#faf6f0', '#dcc2c5'],
+      ['勃艮第酒红', '#6b242b', '#faf6f0', '#dcc2c5'],
+      ['勃艮第酒红', '#6b242b', '#faf6f0', '#dcc2c5'],
+      ['勃艮第酒红', '#6b242b', '#faf6f0', '#dcc2c5'],
+      ['勃艮第酒红', '#6b242b', '#faf6f0', '#dcc2c5'],
+      ['勃艮第酒红', '#6b242b', '#faf6f0', '#dcc2c5'],
+      ['勃艮第酒红', '#6b242b', '#faf6f0', '#dcc2c5'],
+      ['勃艮第酒红', '#6b242b', '#faf6f0', '#dcc2c5'],
+      ['勃艮第酒红', '#6b242b', '#faf6f0', '#dcc2c5'],
+    ],
+    mixedColors: [
+      { accent: '#6b242b', wash: '#faf6f0', line: '#dcc2c5' },
+      { accent: '#233d58', wash: '#f1f4f8', line: '#c2cedb' },
+      { accent: '#8c5327', wash: '#faf4ed', line: '#e3cbb5' },
+      { accent: '#285948', wash: '#eff6f3', line: '#bdd6cd' }
+    ],
+    extraCss: `
+      .cover h1 { background: linear-gradient(100deg, #faf6f0 0%, #fff 100%); border-left-color: #6b242b; }
+      blockquote.theory { border-left-color: #233d58; background: #f1f4f8; }
+      blockquote.practice { background: #faf4ed; border-left-color: #8c5327; }
+      blockquote.answer { background: #eff6f3; border-left-color: #285948; }
+    `
+  },
+  {
+    folder: '配色方案5_句法构成三原色',
+    palette: [
+      ['群青建筑蓝', '#224596', '#eff3fb', '#becbe8'],
+      ['陶土朱', '#b8432b', '#fbf2ef', '#e7c4bc'],
+      ['芥末赭', '#9c6b19', '#faf5ea', '#e4d2ad'],
+      ['群青建筑蓝', '#224596', '#eff3fb', '#becbe8'],
+      ['陶土朱', '#b8432b', '#fbf2ef', '#e7c4bc'],
+      ['芥末赭', '#9c6b19', '#faf5ea', '#e4d2ad'],
+      ['群青建筑蓝', '#224596', '#eff3fb', '#becbe8'],
+      ['陶土朱', '#b8432b', '#fbf2ef', '#e7c4bc'],
+      ['芥末赭', '#9c6b19', '#faf5ea', '#e4d2ad'],
+    ],
+    mixedColors: [
+      { accent: '#224596', wash: '#eff3fb', line: '#becbe8' },
+      { accent: '#b8432b', wash: '#fbf2ef', line: '#e7c4bc' },
+      { accent: '#9c6b19', wash: '#faf5ea', line: '#e4d2ad' },
+      { accent: '#2a5c4a', wash: '#eff6f3', line: '#bad4ca' }
+    ],
+    extraCss: `
+      .cover h1 { background: linear-gradient(100deg, #eff3fb 0%, #fbf2ef 60%, #fff 100%); border-left-color: #224596; }
+      blockquote.theory { border-left-color: #224596; background: #eff3fb; }
+      blockquote.practice { background: #fbf2ef; border-left-color: #b8432b; }
+      blockquote.answer { background: #eff6f3; border-left-color: #2a5c4a; }
+    `
+  },
+  {
+    folder: '配色方案6_博物志自然色谱',
+    palette: [
+      ['松针绿', '#2d5a43', '#eff6f2', '#bcd4c7'],
+      ['苔藓绿', '#446a46', '#f1f7f1', '#c4d8c5'],
+      ['鼠尾青', '#3b6e6c', '#eff6f6', '#bed6d5'],
+      ['海松蓝', '#265466', '#eef4f7', '#bad0da'],
+      ['银杏褐', '#8c6323', '#faf5ec', '#e1d0b3'],
+      ['肉桂棕', '#7d4a31', '#f9f2ee', '#dcc4b8'],
+      ['山楂红', '#843b3e', '#faf1f1', '#dfc0c1'],
+      ['薰衣草灰', '#5c5373', '#f4f2f7', '#ccc7da'],
+      ['橡木炭', '#3e454c', '#f2f4f5', '#c7cdd2'],
+    ],
+    mixedColors: [
+      { accent: '#2d5a43', wash: '#eff6f2', line: '#bcd4c7' },
+      { accent: '#446a46', wash: '#f1f7f1', line: '#c4d8c5' },
+      { accent: '#3b6e6c', wash: '#eff6f6', line: '#bed6d5' },
+      { accent: '#265466', wash: '#eef4f7', line: '#bad0da' },
+      { accent: '#8c6323', wash: '#faf5ec', line: '#e1d0b3' },
+      { accent: '#7d4a31', wash: '#f9f2ee', line: '#dcc4b8' },
+      { accent: '#843b3e', wash: '#faf1f1', line: '#dfc0c1' },
+      { accent: '#5c5373', wash: '#f4f2f7', line: '#ccc7da' },
+      { accent: '#3e454c', wash: '#f2f4f5', line: '#c7cdd2' }
+    ],
+    extraCss: `
+      .cover h1 { background: linear-gradient(100deg, #eff6f2 0%, #faf5ec 60%, #fff 100%); border-left-color: #2d5a43; }
+      blockquote.theory { border-left-color: var(--accent); background: var(--wash); }
+      blockquote.practice { background: #faf5ec; border-left-color: #8c6323; }
+      blockquote.answer { background: #eff6f2; border-left-color: #2d5a43; }
+    `
+  },
+  {
+    folder: '配色方案7_黑白灰单点朱砂',
+    palette: [
+      ['炭黑', '#1f2428', '#f3f4f6', '#cbd5e1'],
+      ['炭黑', '#1f2428', '#f3f4f6', '#cbd5e1'],
+      ['炭黑', '#1f2428', '#f3f4f6', '#cbd5e1'],
+      ['炭黑', '#1f2428', '#f3f4f6', '#cbd5e1'],
+      ['炭黑', '#1f2428', '#f3f4f6', '#cbd5e1'],
+      ['炭黑', '#1f2428', '#f3f4f6', '#cbd5e1'],
+      ['炭黑', '#1f2428', '#f3f4f6', '#cbd5e1'],
+      ['炭黑', '#1f2428', '#f3f4f6', '#cbd5e1'],
+      ['炭黑', '#1f2428', '#f3f4f6', '#cbd5e1'],
+    ],
+    mixedColors: [
+      { accent: '#1f2428', wash: '#f3f4f6', line: '#cbd5e1' },
+      { accent: '#374151', wash: '#f5f6f8', line: '#d1d5db' },
+      { accent: '#4b5563', wash: '#f8fafc', line: '#d8dee6' }
+    ],
+    extraCss: `
+      .cover h1 { background: linear-gradient(100deg, #f3f4f6 0%, #fff 100%); border-left-color: #1f2428; }
+      blockquote.theory { border-left-color: #374151; background: #f3f4f6; }
+      blockquote.practice { background: #f8fafc; border-left-color: #1f2428; }
+      blockquote.answer { background: #f3f4f6; border-left-color: #4b5563; }
+      blockquote.warning { border-left-color: #9e2b25; border-color: #e9c6c4; background: #fdf5f5; }
+      blockquote.warning .callout-label { color: #9e2b25; border-bottom-color: #e9c6c4; }
+    `
   }
 ];
 
@@ -276,7 +386,7 @@ const baseCss = `
   }
 
   await browser.close();
-  console.log('All 3 schemes generated successfully.');
+  console.log(`All ${schemes.length} schemes generated successfully.`);
 })().catch(e => {
   console.error(e);
   process.exit(1);
