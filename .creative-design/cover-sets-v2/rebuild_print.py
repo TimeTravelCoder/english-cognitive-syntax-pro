@@ -21,11 +21,19 @@ for i,family in enumerate(families,1):
             images=list(PdfReader(pdf).pages[0].images)
             biggest=max(images,key=lambda x:x.image.width*x.image.height)
             asset.write_bytes(biggest.data)
-        master=ROOT/'英语认知句法_最终打印包_2026-10-15/05_封面套_打印用'/f'封面套_{kind}_三面展开_打印.pdf'
-        box=PdfReader(master).pages[0].mediabox
-        jobs.append({'html':str(HERE/'html'/f'{family[:2]}_{family.split("_")[1]}_{kind}_三面展开.html'),
-            'temp':str(TMP/f's{i}_{book}.pdf'),'pdf':str(pdf),'width':1660 if book=='practice' else 1648,
-            'target':[float(box.width),float(box.height)]})
+        spine_mm = 19.4 if book == 'practice' else 20.0
+        spine_px = 73 if book == 'practice' else 76
+        total_mm = 420.0 + spine_mm
+        pt_per_mm = 72.0 / 25.4
+        jobs.append({
+            'html': str(HERE/'html'/f'{family[:2]}_{family.split("_")[1]}_{kind}_三面展开.html'),
+            'temp': str(TMP/f's{i}_{book}.pdf'),
+            'pdf': str(pdf),
+            'width': 1588 + spine_px,
+            'spine_px': spine_px,
+            'total_mm': total_mm,
+            'target': [total_mm * pt_per_mm, 297.0 * pt_per_mm],
+        })
 subprocess.run([sys.executable,str(HERE/'gen_html.py')],check=True,stdout=subprocess.DEVNULL)
 manifest=TMP/'jobs.json';manifest.write_text(json.dumps(jobs,ensure_ascii=False),encoding='utf-8')
 if '--reuse-rendered' not in sys.argv:
@@ -35,23 +43,24 @@ for job in jobs:
     reader=PdfReader(job['temp']);assert len(reader.pages)==1
     page=reader.pages[0];page.scale_to(*job['target'])
     writer=PdfWriter();writer.add_page(page)
-    writer.add_metadata({'/Title':Path(job['html']).stem,'/Subject':'Rebuilt with centered spine and master-matched page size'})
+    writer.add_metadata({'/Title':Path(job['html']).stem,'/Subject':'Rebuilt with centered spine and 80g calibrated width'})
     normalized=Path(job['temp']).with_name(Path(job['temp']).stem+'_normalized.pdf')
     with open(normalized,'wb') as f:writer.write(f)
     pdf=Path(job['pdf']);prefix=normalized.with_suffix('')
     import pypdfium2 as pdfium
     doc=pdfium.PdfDocument(str(normalized))
     png_im=doc[0].render(scale=300/72).to_pil()
-    target_w = 5188 if job['width'] == 1660 else 5150
-    if png_im.size != (target_w, 3509):
-        png_im = png_im.resize((target_w, 3509), Image.Resampling.LANCZOS)
+    target_w = round(job['total_mm'] * 300 / 25.4)
+    target_h = round(297.0 * 300 / 25.4)
+    if png_im.size != (target_w, target_h):
+        png_im = png_im.resize((target_w, target_h), Image.Resampling.LANCZOS)
     png_out = prefix.with_suffix('.png')
     png_im.save(png_out, dpi=(300, 300))
     shutil.copy2(normalized,pdf)
     shutil.copy2(png_out,pdf.parent/'三面展开_300dpi.png')
     actual=PdfReader(pdf).pages[0]
-    assert abs(float(actual.mediabox.width)-job['target'][0])<.00001
-    assert abs(float(actual.mediabox.height)-job['target'][1])<.00001
+    assert abs(float(actual.mediabox.width)-job['target'][0])<.001
+    assert abs(float(actual.mediabox.height)-job['target'][1])<.001
     text=actual.extract_text().replace('\n','')
     assert '英语认知句法' in text
     audit.append({'file':str(pdf.relative_to(ROOT)),'points':job['target'],'mm':[round(v*25.4/72,4) for v in job['target']]})
@@ -60,8 +69,8 @@ sheet=Image.new('RGB',(1440,900),'#EEECE6');draw=ImageDraw.Draw(sheet)
 font=ImageFont.truetype('/System/Library/Fonts/STHeiti Light.ttc',20,index=1)
 for j,job in enumerate(jobs):
     im=Image.open(Path(job['pdf']).parent/'三面展开_300dpi.png')
-    # The source HTML defines a 794px back, then a 60/72px spine.
-    scale=im.width/job['width'];left=int(794*scale);right=int((866 if job['width']==1660 else 854)*scale)
+    # The source HTML defines a 794px back, then spine_px spine.
+    scale=im.width/job['width'];left=int(794*scale);right=int((794+job['spine_px'])*scale)
     strip=im.crop((left,0,right,im.height));strip.thumbnail((150,790))
     x=20+j*195;sheet.paste(strip,(x,66));draw.text((x,20),f'{j//2+1:02} '+('练习' if j%2 else '理论'),font=font,fill='#333333')
     if j//2==1:

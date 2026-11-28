@@ -10,7 +10,7 @@ from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from pypdf import PdfReader
-import pymupdf
+import pypdfium2 as pdfium
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -271,7 +271,7 @@ def back(p, style, book):
         p.text(f'{j + 1:02}', x0, 177 + j * 13, 3, acc, 'Helvetica')
         p.text(s, x0 + 15, 177 + j * 13, 3.8, ink, 'Light')
     p.line(x0, 243, 184, 243, acc, 0.25)
-    p.text('9 篇 · 686 个独立作答区' if book else '9 篇 · 结构、意义与运用', x0, 258, 3.7, ink, 'Song')
+    p.text('9 篇 · 696 个独立作答区' if book else '9 篇 · 结构、意义与运用', x0, 258, 3.7, ink, 'Song')
     p.text('ENGLISH COGNITIVE SYNTAX', x0, 276, 2.5, title_col, 'Roman', spacing=0.25)
 
     p.c.restoreState()
@@ -308,7 +308,7 @@ def spine(p, style, book, width):
 
 
 def make_cover(file, style, book, spread):
-    sw = 19.05 if book else 15.9
+    sw = 19.4 if book else 20.0
     width = 420 + sw if spread else 210
     c = canvas.Canvas(str(file), pagesize=(width * mm, H * mm), pageCompression=1)
     c.setTitle('英语认知句法 · ' + ('练习全书' if book else '理论全书') + ' · ' + FAMILIES[style][0])
@@ -329,9 +329,8 @@ def make_cover(file, style, book, spread):
 
 
 def render_png(pdf_path: Path, png_path: Path, dpi: int = 300):
-    doc = pymupdf.open(str(pdf_path))
-    pix = doc[0].get_pixmap(dpi=dpi, alpha=False)
-    pix.save(str(png_path))
+    doc = pdfium.PdfDocument(str(pdf_path))
+    doc[0].render(scale=dpi / 72).to_pil().save(str(png_path), dpi=(dpi, dpi))
     doc.close()
 
 
@@ -384,7 +383,7 @@ def main():
         w = float(page.mediabox.width) / mm
         h = float(page.mediabox.height) / mm
         book = '练习' in str(file)
-        sw = 19.05 if book else 15.9
+        sw = 19.4 if book else 20.0
         expected = (420 + sw) if '三面展开' in file.name else 210
         assert abs(w - expected) < 0.001 and abs(h - 297) < 0.001, (file, w, h)
         text = page.extract_text()
@@ -394,15 +393,15 @@ def main():
 
     (OUT / '尺寸与文字核验.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
     (OUT / '打印说明.txt').write_text(
-        '四套新封面 v5（12-15）/ 2026-11-27\n\n'
+        '四套新封面 v5（12-15）/ 2026-11-28\n\n'
         '每套包括理论与练习双册，每册含前封 A4、三面展开的矢量 PDF 和 300dpi PNG。\n'
         '前封：210 × 297 mm。\n'
-        '理论展开：435.9 × 297 mm；书脊 15.9 mm。\n'
-        '练习展开：439.05 × 297 mm；书脊 19.05 mm。\n'
-        '展开顺序：封底 / 书脊 / 前封。折线自左起位于 210 mm 和 225.9 / 229.05 mm。\n'
+        '理论展开：440.0 × 297 mm；书脊 20.0 mm（适配 80g 纸 387 页）。\n'
+        '练习展开：439.4 × 297 mm；书脊 19.4 mm（适配 80g 纸 380 页，696 题）。\n'
+        '展开顺序：封底 / 书脊 / 前封。折线自左起位于 210 mm 和 230.0 / 229.4 mm。\n'
         'PDF 按 100% 实际大小打印；展开图需使用大于 A3 的纸张或卷筒纸。\n'
         '当前为净尺寸稿，无额外出血和裁切标记。满版印刷交由印店按设备要求加出血。\n'
-        '书脊为沿用项目的预设，装订前按实测厚度调整。\n'
+        '书脊为按 80g 纸页数测算值，装订前按实测厚度微调。\n'
         '可编辑生成源：.creative-design/cover-sets-v5/generate.py。\n',
         encoding='utf-8',
     )

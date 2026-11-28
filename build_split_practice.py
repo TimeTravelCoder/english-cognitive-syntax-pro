@@ -195,8 +195,125 @@ def inject_bookmarks(pdf_path: Path, html_path: Path):
     return len(reader.pages), count
 
 
+def copy_bookmarks(base_pdf_path: Path, colored_pdf_path: Path):
+    base_reader = PdfReader(BytesIO(base_pdf_path.read_bytes()))
+    colored_reader = PdfReader(BytesIO(colored_pdf_path.read_bytes()))
+    assert len(colored_reader.pages) == len(base_reader.pages), (
+        f'{colored_pdf_path.name}: page count mismatch ({len(base_reader.pages)} vs {len(colored_reader.pages)})'
+    )
+
+    def serialize_outline(nodes):
+        items = []
+        for node in nodes:
+            if isinstance(node, list):
+                items.append(serialize_outline(node))
+            else:
+                items.append((node.title, base_reader.get_destination_page_number(node)))
+        return items
+
+    writer = PdfWriter()
+    writer.clone_document_from_reader(colored_reader)
+    if '/Outlines' in writer.root_object:
+        del writer.root_object['/Outlines']
+
+    def copy_serialized(nodes, parent=None):
+        total = 0
+        last = parent
+        for node in nodes:
+            if isinstance(node, list):
+                total += copy_serialized(node, last)
+            else:
+                title, page_idx = node
+                last = writer.add_outline_item(title, page_idx, parent=parent)
+                total += 1
+        return total
+
+    count = copy_serialized(serialize_outline(base_reader.outline))
+    writer.page_mode = '/UseOutlines'
+    buf = BytesIO()
+    writer.write(buf)
+    colored_pdf_path.write_bytes(buf.getvalue())
+    return len(colored_reader.pages), count
+
+
+SPLIT_THEMES = [
+    {
+        'key': 'multicolor',
+        'sub_dir': '多元配色版',
+        'final_dir': '定稿打印版/多元配色修订版',
+        'pkg_sub': '01_多元配色版',
+        'suffix': '多元配色版',
+        'footerColor': '#576d7e',
+        'palette': [
+            ['海蓝', '#205775', '#edf5fa', '#b8d5e5'],
+            ['松绿', '#28685b', '#eef7f2', '#b9d9cb'],
+            ['青碧', '#166777', '#eef8fa', '#b3dce2'],
+            ['紫灰', '#65518a', '#f5f1fa', '#d4c8e7'],
+            ['靛蓝', '#3d5d91', '#f0f4fb', '#c1cfe5'],
+            ['陶红', '#99503c', '#fcf3ef', '#e6c5b8'],
+            ['深青', '#246b69', '#eef8f6', '#badbd6'],
+            ['棕金', '#886222', '#faf6ec', '#e2d1ad'],
+            ['绛紫', '#783852', '#faf0f4', '#deb8c8'],
+        ],
+        'mixedColors': [
+            {'accent': '#1d4e68', 'wash': '#f0f5f9', 'line': '#b4d1e3'},
+            {'accent': '#23594b', 'wash': '#eef6f2', 'line': '#b6d7c9'},
+            {'accent': '#82481e', 'wash': '#faf4ee', 'line': '#e6cbb7'},
+            {'accent': '#533c77', 'wash': '#f5f1fa', 'line': '#cfc1e4'},
+            {'accent': '#1c5e63', 'wash': '#edf7f6', 'line': '#b0d9d6'},
+            {'accent': '#72501a', 'wash': '#faf6eb', 'line': '#e3d2ab'},
+            {'accent': '#783852', 'wash': '#faf0f4', 'line': '#deb8c8'},
+            {'accent': '#2b4c7e', 'wash': '#f0f4fa', 'line': '#b8c9e4'},
+            {'accent': '#3b593f', 'wash': '#eff6f0', 'line': '#bdd4c0'},
+        ],
+        'extraCss': """
+          .cover .kicker { color: #287c7d; }
+          .cover h1 { color: #205775; border-left-color: #c38742; background: linear-gradient(90deg, #edf6f8 0%, #ffffff 85%); }
+          .toc h2 { color: #205775; border-bottom-color: #b8d5e5; }
+          blockquote.theory { border-left-color: var(--accent); background: var(--wash); }
+          blockquote.practice { background: #faf5eb; border-left-color: #96621f; }
+          blockquote.answer { background: #f1f8f3; border-left-color: #386f4a; }
+          tbody tr:nth-child(odd) td { background: #fffaf3; }
+        """,
+    },
+    {
+        'key': 'grayscale',
+        'sub_dir': '黑白灰单点朱砂',
+        'final_dir': '定稿打印版/配色方案7_黑白灰单点朱砂',
+        'pkg_sub': '02_黑白灰单点朱砂版',
+        'suffix': '黑白灰单点朱砂版',
+        'footerColor': '#4b5563',
+        'palette': [
+            ['炭黑', '#1f2428', '#f3f4f6', '#cbd5e1'],
+            ['炭黑', '#1f2428', '#f3f4f6', '#cbd5e1'],
+            ['炭黑', '#1f2428', '#f3f4f6', '#cbd5e1'],
+            ['炭黑', '#1f2428', '#f3f4f6', '#cbd5e1'],
+            ['炭黑', '#1f2428', '#f3f4f6', '#cbd5e1'],
+            ['炭黑', '#1f2428', '#f3f4f6', '#cbd5e1'],
+            ['炭黑', '#1f2428', '#f3f4f6', '#cbd5e1'],
+            ['炭黑', '#1f2428', '#f3f4f6', '#cbd5e1'],
+            ['炭黑', '#1f2428', '#f3f4f6', '#cbd5e1'],
+        ],
+        'mixedColors': [
+            {'accent': '#1f2428', 'wash': '#f3f4f6', 'line': '#cbd5e1'},
+            {'accent': '#374151', 'wash': '#f5f6f8', 'line': '#d1d5db'},
+            {'accent': '#4b5563', 'wash': '#f8fafc', 'line': '#d8dee6'},
+        ],
+        'extraCss': """
+          .cover h1 { background: linear-gradient(100deg, #f3f4f6 0%, #fff 100%); border-left-color: #1f2428; }
+          blockquote.theory { border-left-color: #374151; background: #f3f4f6; }
+          blockquote.practice { background: #f8fafc; border-left-color: #1f2428; }
+          blockquote.answer { background: #f3f4f6; border-left-color: #4b5563; }
+          blockquote.warning { border-left-color: #9e2b25; border-color: #e9c6c4; background: #fdf5f5; }
+          blockquote.warning .callout-label { color: #9e2b25; border-bottom-color: #e9c6c4; }
+        """,
+    },
+]
+
+
 def main():
     q_md, a_md = split_markdown()
+    q_count = len(re.findall(r'class="question-start"', q_md.read_text(encoding='utf-8')))
     configs = [
         {
             'mdPath': str(q_md),
@@ -205,7 +322,7 @@ def main():
             'title': '英语认知句法练习全书（纯习题版）',
             'kicker': 'ENGLISH · COGNITIVE SYNTAX WORKBOOK',
             'sub': '模型训练 · 专项进阶 · 全书纯习题作答本',
-            'meta': '共 9 篇 · 686 道独立练习 · 配套《独立答案解析册》',
+            'meta': f'共 9 篇 · {q_count} 道独立练习 · 配套《独立答案解析册》',
             'withWorksheet': True,
             'pageMap': {},
         },
@@ -232,19 +349,64 @@ def main():
     cfg_file.write_text(json.dumps(configs, ensure_ascii=False, indent=2), encoding='utf-8')
     subprocess.run([NODE_BIN, str(ROOT / 'render_practice_split.cjs'), str(cfg_file)], check=True)
 
-    # Inject bookmarks & report
+    # Inject bookmarks & report on base PDFs
     for c in configs:
         pages, bms = inject_bookmarks(Path(c['outPdf']), Path(c['outHtml']))
-        print(f"Finalized {Path(c['outPdf']).name}: {pages} pages, {bms} bookmarks")
+        print(f"Finalized base {Path(c['outPdf']).name}: {pages} pages, {bms} bookmarks")
 
-    # Sync to final print package and ~/Documents/英语教材/
-    pkg_dst = ROOT / '英语认知句法_最终打印包_2026-10-15/09_题解分离版（纯习题+独立答案）'
-    doc_pkg_dst = Path.home() / 'Documents/英语教材/全套打印包/09_题解分离版（纯习题+独立答案）'
+    # Pass 3: generate multi-color & grayscale print editions
+    scheme_jobs = []
+    for theme in SPLIT_THEMES:
+        for c in configs:
+            fname = Path(c['outPdf']).name
+            hname = Path(c['outHtml']).name
+            scheme_jobs.append({
+                'srcHtml': c['outHtml'],
+                'basePdf': c['outPdf'],
+                'outHtml': str(OUT_DIR / theme['sub_dir'] / hname),
+                'outPdf': str(OUT_DIR / theme['sub_dir'] / fname),
+                'finalPdf': str(ROOT / theme['final_dir'] / fname),
+                'finalHtml': str(ROOT / theme['final_dir'] / hname),
+                'pkgSub': theme['pkg_sub'],
+                'suffix': theme['suffix'],
+                'title': c['title'],
+                'footerColor': theme['footerColor'],
+                'palette': theme['palette'],
+                'mixedColors': theme['mixedColors'],
+                'extraCss': theme['extraCss'],
+            })
+
+    scheme_file = TMP / 'scheme_jobs.json'
+    scheme_file.write_text(json.dumps(scheme_jobs, ensure_ascii=False, indent=2), encoding='utf-8')
+    subprocess.run([NODE_BIN, str(ROOT / 'render_practice_split.cjs'), '--schemes', str(scheme_file)], check=True)
+
+    for job in scheme_jobs:
+        pages, bms = copy_bookmarks(Path(job['basePdf']), Path(job['outPdf']))
+        Path(job['finalPdf']).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(job['outPdf'], job['finalPdf'])
+        shutil.copy2(job['outHtml'], job['finalHtml'])
+        print(f"Finalized {job['suffix']} {Path(job['outPdf']).name}: {pages} pages, {bms} bookmarks")
+
+    # Sync to final print package (only if present) and ~/Documents/英语教材/
+    pkg_root = ROOT / '英语认知句法_最终打印包_2026-10-15'
+    doc_pkg_root = Path.home() / 'Documents/英语教材/全套打印包'
     doc_root = Path.home() / 'Documents/英语教材'
-    for dst in (pkg_dst, doc_pkg_dst):
+    pkg_targets = []
+    if pkg_root.exists():
+        pkg_targets.append(pkg_root / '09_题解分离版（纯习题+独立答案）')
+    if doc_pkg_root.exists():
+        pkg_targets.append(doc_pkg_root / '09_题解分离版（纯习题+独立答案）')
+
+    for dst in pkg_targets:
         dst.mkdir(parents=True, exist_ok=True)
         for c in configs:
             shutil.copy2(c['outPdf'], dst / Path(c['outPdf']).name)
+        for job in scheme_jobs:
+            sub = dst / job['pkgSub']
+            sub.mkdir(parents=True, exist_ok=True)
+            base_stem = Path(job['outPdf']).stem.replace('（纯习题版）', f'（纯习题版·{job["suffix"]}）').replace('（独立答案解析册）', f'（独立答案解析册·{job["suffix"]}）')
+            shutil.copy2(job['outPdf'], sub / f'{base_stem}.pdf')
+
     if doc_root.exists():
         for c in configs:
             shutil.copy2(c['outPdf'], doc_root / Path(c['outPdf']).name)

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from pathlib import Path
 from pypdf import PdfReader
-import re, json
+import re, json, unicodedata
 
 root = Path(__file__).resolve().parent
 out = root / '排版成品'
@@ -12,7 +12,7 @@ for kind in ['理论', '练习']:
     if not p.exists():
         continue
     r = PdfReader(p)
-    texts = [page.extract_text() or '' for page in r.pages]
+    texts = [unicodedata.normalize('NFKC', page.extract_text() or '') for page in r.pages]
     mapping = {}
     blanks = []
     for i, t in enumerate(texts):
@@ -25,8 +25,8 @@ for kind in ['理论', '练习']:
 
     # Also locate every H2 heading (## X.Y ... or ## 附录X：...) for the expanded 2-level TOC
     src = (root / f'【合集】英语认知句法{kind}全书.md').read_text(encoding='utf-8')
-    h2_re = re.compile(r'^## (?:(\d+\.\d+) (.+)|附录([一二三四])[：:](.+))$', re.M)
-    cn_num = {'一': '1', '二': '2', '三': '3', '四': '4'}
+    h2_re = re.compile(r'^## (?:(\d+\.\d+) (.+)|附录([一二三四五六])[：:](.+))$', re.M)
+    cn_num = {'一': '1', '二': '2', '三': '3', '四': '4', '五': '5', '六': '6'}
     last_page = 0
     for m in h2_re.finditer(src):
         if m.group(1):
@@ -59,10 +59,16 @@ for kind in ['理论', '练习']:
                         found = idx
                         break
         else:
+            p_app = re.compile(r'(?m)^\s*' + re.escape(number) + r'\s*[：:]')
             for idx in range(lower, upper):
-                if number in texts[idx] and title_snippet in texts[idx]:
+                if p_app.search(texts[idx]):
                     found = idx
                     break
+            if found is None:
+                for idx in range(lower, upper):
+                    if number in texts[idx] and title_snippet in texts[idx]:
+                        found = idx
+                        break
         if found is None and title_snippet:
             for idx in range(chap_start, upper):
                 if title_snippet in texts[idx]:

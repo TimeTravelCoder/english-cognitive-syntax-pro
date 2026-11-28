@@ -119,51 +119,58 @@ async function renderOne(cfg) {
 
   if (withWorksheet) {
     await page.evaluate(() => {
-      function linesFor(text) {
-        if (/写一段|段落|短文|作文|续写|应用文|120词|80词|60词/.test(text)) return 8;
-        if (/改写|重写|合并|组装|扩写|造句|翻译|译文|写出|修正|纠错|诊断|说明/.test(text)) return 4;
-        return 3;
-      }
-      for (const h2 of document.querySelectorAll('main h2')) {
-        let el = h2.nextElementSibling;
-        while (el && !el.matches('h1,h2')) {
-          if (el.matches('ol')) {
-            const lis = [...el.children].filter(c => c.tagName === 'LI');
-            if (lis.length) {
-              const start = Number(el.getAttribute('start') || 1);
-              const frag = document.createDocumentFragment();
-              lis.forEach((li, idx) => {
-                const wrap = document.createElement('div');
-                wrap.className = 'exercise-item';
-                const ol = document.createElement('ol');
-                ol.setAttribute('start', String(start + idx));
-                ol.append(li);
-                wrap.append(ol);
-                const space = document.createElement('div');
-                space.className = 'answer-space';
-                const lbl = document.createElement('div');
-                lbl.className = 'answer-label';
-                lbl.textContent = '作答区 / YOUR ANSWER';
-                space.append(lbl);
-                const cnt = linesFor(li.textContent || '');
-                for (let k = 0; k < cnt; k++) {
-                  const line = document.createElement('div');
-                  line.className = 'writing-line';
-                  space.append(line);
-                }
-                wrap.append(space);
-                frag.append(wrap);
-              });
-              el.replaceWith(frag);
-              el = h2.nextElementSibling;
-              continue;
-            }
-          }
-          el = el.nextElementSibling;
+      for (const start of [...document.querySelectorAll('.question-start')]) {
+        const item = document.createElement('section');
+        item.className = 'exercise-item';
+        item.id = start.dataset.question;
+        item.dataset.question = start.dataset.question;
+        start.before(item);
+        let node = start;
+        const nodes = [];
+        while (node) {
+          nodes.push(node);
+          if (node.classList?.contains('answer-space')) break;
+          node = node.nextElementSibling;
         }
+        for (const element of nodes) item.append(element);
       }
     });
   }
+
+  await page.evaluate(() => {
+    for (const p of document.querySelectorAll('blockquote p')) {
+      if (!p.innerHTML.trim()) p.remove();
+    }
+    for (const heading of document.querySelectorAll('h2,h3')) {
+      if (!/训练安排|建议练习安排|练习自检清单/.test(heading.textContent)) continue;
+      let node = heading.nextElementSibling;
+      while (node && !node.matches('h1,h2,h3,hr')) {
+        if (node.matches('ul')) node.classList.add('training-plan-list');
+        node = node.nextElementSibling;
+      }
+    }
+    if (document.querySelector('.exercise-item')) {
+      for (const item of [...document.querySelectorAll('.exercise-item')]) {
+        const nodes = [];
+        let node = item.previousElementSibling;
+        while (node && !node.matches('.exercise-item,.exercise-lead,h1,hr')) {
+          nodes.unshift(node);
+          if (node.matches('h2,h3,h4,h5,h6')) break;
+          node = node.previousElementSibling;
+        }
+        if (!nodes.length || !nodes[0].matches('h2,h3,h4,h5,h6')) continue;
+        while (nodes[0].previousElementSibling?.matches('h2,h3,h4,h5,h6')) {
+          nodes.unshift(nodes[0].previousElementSibling);
+        }
+        const height = item.getBoundingClientRect().bottom - nodes[0].getBoundingClientRect().top;
+        if (height > 920) continue;
+        const group = document.createElement('div');
+        group.className = 'exercise-lead';
+        nodes[0].before(group);
+        for (const element of [...nodes, item]) group.append(element);
+      }
+    }
+  });
 
   await page.evaluate(() => document.querySelectorAll('script').forEach(e => e.remove()));
   const finalContent = await page.content();
@@ -186,7 +193,162 @@ async function renderOne(cfg) {
   console.log(`Rendered: ${path.basename(outPdf)}`);
 }
 
+const baseThemeCss = `
+  :root{--accent:#205775;--wash:#edf5fa;--line:#b8d5e5}
+  body{color:#25313d;background:#edf2f4}
+  h1,h2,h3,h4,h5,h6{color:var(--accent)}.step-card{background:var(--wash);border-left-color:var(--accent)}.step-title{color:var(--accent)}.subtopic-lead{color:var(--accent)}.subtopic-lead strong{color:var(--accent)}.subtopic-bar{color:var(--accent)}
+  h2{border-bottom-color:var(--line)}
+  .chapter{border-top-color:var(--accent)}
+  strong{color:var(--accent)}
+  a{color:var(--accent)}
+  .cover .kicker{color:var(--accent)}.cover h1{color:var(--accent);border-left-color:var(--accent);background:linear-gradient(90deg,var(--wash) 0%,#ffffff 85%)}
+  .cover .sub{color:#576d7e}.cover .meta{color:#6e7782}
+  .toc h2{color:var(--accent);border-bottom-color:var(--line)}
+  .toc a{color:var(--accent)}
+  blockquote{border-color:#cbdde9;border-left-color:var(--accent);background:var(--wash)}
+  .callout-label{color:var(--accent);border-bottom-color:var(--line)}
+  blockquote.theory{border-left-color:var(--accent);background:var(--wash)}
+  blockquote.example{border-left-color:#236965;border-color:#c4e2df;background:#f1f8f7}
+  blockquote.example .callout-label{color:#1b5450;border-bottom-color:#c4dedb}
+  blockquote.practice{break-inside:avoid !important;page-break-inside:avoid !important;background:#faf5eb;border-left-color:#96621f;border-color:#ebdcb8}
+  blockquote.practice .callout-label{color:#794e18;border-bottom-color:#e4d3ab}
+  blockquote.warning{border-left-color:#b84e20;border-color:#f2d2c2;background:#fff5ef}
+  blockquote.warning .callout-label{color:#9c3e16;border-bottom-color:#edd0c0}
+  blockquote.answer{break-inside:avoid !important;page-break-inside:avoid !important;background:#f1f8f3;border-left-color:#386f4a;border-color:#c6e4d0}
+  blockquote.answer .callout-label{color:#29593a;border-bottom-color:#c3dfcd}
+  blockquote strong{color:var(--accent)}
+  code{background:#eff2f6;color:#30465a}
+  pre{background:var(--wash);border-color:var(--line)}
+  pre code{color:#25313d;background:none}
+  th,td{border-color:var(--line)}
+  th{background:var(--accent);color:white}th strong,th code{color:white;background:none}
+  tbody tr:nth-child(even) td{background:var(--wash)}
+  .classification-heading{background:var(--accent);color:white}
+  .classification-card{border-color:var(--line);background:#fff}
+  .classification-title{color:var(--accent)}
+  .writing-line{border-bottom-color:#acb8c2}
+  @media print{body{background:white}a{color:var(--accent)}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+`;
+
+async function applySchemes(jobs) {
+  const browser = await chromium.launch({ executablePath: findBrowserExecutable(), headless: true });
+  for (const job of jobs) {
+    const { srcHtml, outHtml, outPdf, title, footerColor, palette, mixedColors, extraCss } = job;
+    fs.mkdirSync(path.dirname(outHtml), { recursive: true });
+    fs.mkdirSync(path.dirname(outPdf), { recursive: true });
+    fs.copyFileSync(srcHtml, outHtml);
+
+    const page = await browser.newPage();
+    await page.goto('file:///' + outHtml.replace(/\\/g, '/').replace(/^\/+/, ''));
+    await page.emulateMedia({ media: 'print' });
+    await page.evaluate(() => document.fonts.ready);
+
+    const before = await page.evaluate(() => ({
+      text: document.querySelector('main').innerText.replace(/\s+/g, ''),
+      items: document.querySelectorAll('.exercise-item').length,
+      spaces: document.querySelectorAll('.answer-space').length,
+      lines: document.querySelectorAll('.writing-line').length,
+      overflow: [...document.querySelectorAll('table,pre,blockquote')].filter(e => e.scrollWidth > e.clientWidth + 3).length
+    }));
+
+    await page.evaluate(({ palette, mixedColors }) => {
+      let chapter = 0;
+      for (const el of document.querySelector('main').children) {
+        if (el.matches('.chapter')) chapter = Number(el.id.replace('sec-', ''));
+        if (chapter) {
+          const [, accent, wash, line] = palette[(chapter - 1) % palette.length];
+          el.style.setProperty('--accent', accent);
+          el.style.setProperty('--wash', wash);
+          el.style.setProperty('--line', line);
+          el.dataset.colorChapter = chapter;
+        }
+      }
+      for (const a of document.querySelectorAll('.toc > a')) {
+        const n = Number(a.hash.replace('#sec-', ''));
+        if (n) a.style.setProperty('--accent', palette[(n - 1) % palette.length][1]);
+      }
+      let h2Idx = 0;
+      for (const h2 of document.querySelectorAll('main h2')) {
+        if (h2.closest('.toc')) continue;
+        const c = mixedColors[h2Idx % mixedColors.length];
+        h2.style.setProperty('--accent', c.accent);
+        h2.style.setProperty('--line', c.line);
+        h2Idx++;
+      }
+      let h3Idx = 0;
+      for (const h3 of document.querySelectorAll('main h3')) {
+        const c = mixedColors[(h3Idx + 2) % mixedColors.length];
+        h3.style.setProperty('--accent', c.accent);
+        h3Idx++;
+      }
+      let bqIdx = 0;
+      for (const bq of document.querySelectorAll('blockquote.theory')) {
+        const c = mixedColors[(bqIdx + 1) % mixedColors.length];
+        bq.style.setProperty('--accent', c.accent);
+        bq.style.setProperty('--wash', c.wash);
+        bqIdx++;
+      }
+      let tblIdx = 0;
+      for (const tbl of document.querySelectorAll('table')) {
+        const c = mixedColors[(tblIdx + 3) % mixedColors.length];
+        tbl.style.setProperty('--accent', c.accent);
+        tbl.style.setProperty('--wash', c.wash);
+        tbl.style.setProperty('--line', c.line);
+        tblIdx++;
+      }
+      let stepIdx = 0;
+      for (const step of document.querySelectorAll('.step-card')) {
+        const c = mixedColors[(stepIdx + 2) % mixedColors.length];
+        step.style.setProperty('--accent', c.accent);
+        step.style.setProperty('--wash', c.wash);
+        stepIdx++;
+      }
+      let subIdx = 0;
+      for (const sub of document.querySelectorAll('.subtopic-lead')) {
+        const c = mixedColors[(subIdx + 4) % mixedColors.length];
+        sub.style.setProperty('--accent', c.accent);
+        subIdx++;
+      }
+    }, { palette, mixedColors });
+
+    await page.addStyleTag({ content: baseThemeCss + '\n' + (extraCss || '') });
+
+    const after = await page.evaluate(() => ({
+      text: document.querySelector('main').innerText.replace(/\s+/g, ''),
+      items: document.querySelectorAll('.exercise-item').length,
+      spaces: document.querySelectorAll('.answer-space').length,
+      lines: document.querySelectorAll('.writing-line').length,
+      overflow: [...document.querySelectorAll('table,pre,blockquote')].filter(e => e.scrollWidth > e.clientWidth + 3).length
+    }));
+
+    if (before.text !== after.text || before.items !== after.items || before.spaces !== after.spaces || before.lines !== after.lines || after.overflow > before.overflow) {
+      throw Error(`Theme mismatch in ${path.basename(outPdf)}: ${JSON.stringify({ before, after })}`);
+    }
+
+    fs.writeFileSync(outHtml, await page.content());
+    await page.pdf({
+      path: outPdf,
+      format: 'A4',
+      printBackground: true,
+      displayHeaderFooter: true,
+      headerTemplate: '<div></div>',
+      footerTemplate: `<div style="width:100%;padding:0 17mm;font-size:8px;color:${footerColor || '#667788'};display:flex;justify-content:space-between"><span>${title}</span><span class="pageNumber"></span></div>`,
+      preferCSSPageSize: true,
+      timeout: 120000,
+      outline: true
+    });
+    await page.close();
+    console.log(`Themed PDF generated: ${outPdf}`);
+  }
+  await browser.close();
+}
+
 (async () => {
+  if (process.argv[2] === '--schemes') {
+    const jobs = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
+    await applySchemes(jobs);
+    return;
+  }
   const cfgPath = process.argv[2];
   const configs = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
   for (const cfg of configs) {
