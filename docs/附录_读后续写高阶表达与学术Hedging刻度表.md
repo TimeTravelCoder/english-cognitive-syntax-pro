@@ -17,10 +17,10 @@
 
 | 情态强度等级 | 认知置信度定位 | 高频动词 / 情态词 / 副词库 | 适用语境与科研写作句干示范 |
 | :--- | :---: | :--- | :--- |
-| **5 级 · 强实证断定（Boosting）** | $pprox 95\%+$ 确证 | `demonstrate, prove, establish, confirm, refute, unequivocally, undeniably` | 仅限统计显著、可重复或逻辑必然的发现：<br>`Randomized trials unequivocally establish that retrieval practice outperforms rereading.` |
-| **4 级 · 稳健支持（Strong Support）** | $pprox 75\%–90\%$ | `indicate, show, reveal, support, point to, strongly suggest, consistent with` | 最常用、最安全的结果陈述层级：<br>`The longitudinal telemetry strongly indicates that baseline latency declined after calibration.` |
-| **3 级 · 中立审慎（Balanced Hedging）** | $pprox 50\%–70\%$ | `suggest, appear to, seem to, tend to, may, plausible, likely` | 跨样本外推或讨论原因机制时必用：<br>`Extended working-memory strain appears to mediate the slowdown in nested clause parsing.` |
-| **2 级 · 保留探索（Tentative）** | $pprox 25\%–45\%$ | `might, could, tentatively suggest, raise the possibility that, conceivably` | 提出尚未经实验验证的新假说：<br>`These preliminary anomalies might reflect an unmeasured interaction across acoustic bands.` |
+| **5 级 · 强实证断定（Boosting）** | $\approx 95\%+$ 确证 | `demonstrate, prove, establish, confirm, refute, unequivocally, undeniably` | 仅限统计显著、可重复或逻辑必然的发现：<br>`Randomized trials unequivocally establish that retrieval practice outperforms rereading.` |
+| **4 级 · 稳健支持（Strong Support）** | $\approx 75\%–90\%$ | `indicate, show, reveal, support, point to, strongly suggest, consistent with` | 最常用、最安全的结果陈述层级：<br>`The longitudinal telemetry strongly indicates that baseline latency declined after calibration.` |
+| **3 级 · 中立审慎（Balanced Hedging）** | $\approx 50\%–70\%$ | `suggest, appear to, seem to, tend to, may, plausible, likely` | 跨样本外推或讨论原因机制时必用：<br>`Extended working-memory strain appears to mediate the slowdown in nested clause parsing.` |
+| **2 级 · 保留探索（Tentative）** | $\approx 25\%–45\%$ | `might, could, tentatively suggest, raise the possibility that, conceivably` | 提出尚未经实验验证的新假说：<br>`These preliminary anomalies might reflect an unmeasured interaction across acoustic bands.` |
 | **1 级 · 严格限定（Bounded Qualification）** | 范围/条件封口 | `only under..., provided that..., within the confines of..., largely confined to...` | 论文 Limitations 与严谨前提锁定（防绝对化攻击）：<br>`The observed gain remains largely confined to intermediate learners under explicit timing pressure.` |
 
 > [!cn-theory]
