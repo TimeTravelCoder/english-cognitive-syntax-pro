@@ -88,7 +88,7 @@
 如需修改 Markdown 源稿并重新生成全套 HTML、8 套主书配色、终审审计及题解分离三色版本，可在配置 Node.js / Python 运行时的环境中执行一键构建脚本：
 
 ```bash
-# macOS / Linux 一键完成全流程 11 步重建、配色生成、终审与题解分离分册构建
+# macOS / Linux 一键完成全流程 12 步重建、配色生成、终审、分册与交互版构建
 bash ./重建两册.sh
 ```
 
@@ -98,4 +98,5 @@ bash ./重建两册.sh
 - [`check_pdf.py`](check_pdf.py) & [`sync_final_toc.cjs`](sync_final_toc.cjs)：含 `NFKC` 部首字形归一化扫描，定位 9 篇主标题及 91/69 个二级小节（含附录一至六与 1.0 前言）精确页码并回填目录。
 - [`bookmark_pdfs.py`](bookmark_pdfs.py)、[`generate_all_schemes.cjs`](generate_all_schemes.cjs) & [`恢复全部方案书签.py`](恢复全部方案书签.py)：生成基础版与 8 套配色方案并恢复全量层级书签（理论 658 个、练习 259 个）。
 - [`build_split_practice.py`](build_split_practice.py) & [`render_practice_split.cjs`](render_practice_split.cjs)：生成《纯习题版》（253p / 155 书签）与《独立答案解析册》（134p / 113 书签）之基础版、多元配色版及黑白灰单点朱砂版。
+- [`build_interactive_html.py`](build_interactive_html.py)：基于最新《练习全书（排版版）.html》构建全量 696 题在线无纸化交互作答版 HTML（含顶部实时进度栏、本地自动保存与 JSON 导入导出）。
 - [`核验精简项目.py`](核验精简项目.py) & [`final_pdf_audit.py`](final_pdf_audit.py)：校验纯 CRLF、题号与作答区唯一性（696 题 / 3,007 线）、书签零失效及 `raw_double_asterisks == []`。

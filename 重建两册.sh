@@ -47,4 +47,7 @@ echo "=== 10. 执行 PDF 终审质量审计 ==="
 echo "=== 11. 生成题解分离版（基础版 / 多元配色版 / 黑白灰单点朱砂版）==="
 "$PY_BIN" build_split_practice.py
 
-echo "=== 重建两册（含分册）完成！全部指标 100% 通过 ==="
+echo "=== 12. 生成在线无纸化交互作答版 HTML ==="
+"$PY_BIN" build_interactive_html.py
+
+echo "=== 重建两册（含分册与交互版）完成！全部指标 100% 通过 ==="
