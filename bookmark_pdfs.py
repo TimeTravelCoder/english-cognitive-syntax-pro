@@ -53,7 +53,14 @@ for kind in ['理论', '练习']:
             pk = pk.rsplit('.', 1)[0]
         return parents.get(pk, parts[number.split('.')[0]])
 
-    head_re = re.compile(r'<h1 id="sec-(\d+)">([^<]+)</h1>|^(#{2,4}) (\d+(?:\.\d+)+) (.+)$|<div class="subtopic-lead" id="s-[\d-]+"[^>]*>.*?<strong>(.*?)</strong>', re.M)
+    head_re = re.compile(
+        r'<h1 id="sec-(\d+)">([^<]+)</h1>|'
+        r'^(#{2,4}) (\d+(?:\.\d+)+) (.+)$|'
+        r'^## (附录[一二三四][：:].+)$|'
+        r'^### (附[一二三四]\.\d+) (.+)$|'
+        r'<div class="subtopic-lead" id="s-[\d-]+"[^>]*>.*?<strong>(.*?)</strong>',
+        re.M
+    )
     for m in head_re.finditer(src):
         if m.group(1):
             key = m.group(1)
@@ -73,8 +80,27 @@ for kind in ['理论', '练习']:
             parent = find_parent(number)
             parents[number] = w.add_outline_item(title, page, parent=parent)
             total += 1
+        elif m.group(6):
+            title = m.group(6).strip()
+            cn_num = {'一': '1', '二': '2', '三': '3', '四': '4'}
+            ak = 's-app-' + cn_num[title[2]]
+            page = int(maps[kind][ak]) - 1 if ak in maps[kind] else last_page
+            last_page = page
+            parents[title[:3]] = w.add_outline_item(title, page, parent=parts['9'])
+            total += 1
+        elif m.group(7):
+            sub_num = m.group(7).strip()
+            title = sub_num + ' ' + m.group(8).strip()
+            snippet = m.group(8).strip()[:8]
+            page = next((i for i in range(last_page, len(texts)) if sub_num in texts[i] and snippet in texts[i]), None)
+            if page is None:
+                page = next((i for i in range(int(maps[kind]['9']) - 1, len(texts)) if sub_num in texts[i]), last_page)
+            last_page = page
+            parent = parents.get('附录' + sub_num[1], parts['9'])
+            parents[sub_num] = w.add_outline_item(title, page, parent=parent)
+            total += 1
         else:
-            clean = re.sub(r'<[^>]+>', '', m.group(6)).strip()
+            clean = re.sub(r'<[^>]+>', '', m.group(9)).strip()
             nm = re.match(r'(\d+(?:\.\d+)+)\s*(.*)$', clean)
             if not nm:
                 continue

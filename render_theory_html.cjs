@@ -363,7 +363,15 @@ blockquote.practice{break-inside:avoid !important;page-break-inside:avoid !impor
 
       const m = /^(\d+(?:\.\d+)+)\s/.exec(h.textContent);
 
-      if (m) h.id = 's-' + m[1].replace(/\./g, '-');
+      if (m) {
+        h.id = 's-' + m[1].replace(/\./g, '-');
+      } else {
+        const cnMap = { '一': '1', '二': '2', '三': '3', '四': '4' };
+        const ma = /^附录([一二三四])[：:]/.exec(h.textContent.trim());
+        const ms = /^附([一二三四])\.(\d+)\s/.exec(h.textContent.trim());
+        if (ma) h.id = 's-app-' + cnMap[ma[1]];
+        else if (ms) h.id = 's-app-' + cnMap[ms[1]] + '-' + ms[2];
+      }
 
     }
 

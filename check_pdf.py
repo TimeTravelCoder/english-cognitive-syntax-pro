@@ -23,29 +23,44 @@ for kind in ['理论', '练习']:
         if len(t.strip()) < 30:
             blanks.append(i + 1)
 
-    # Also locate every H2 heading (## X.Y ...) for the expanded 2-level TOC
+    # Also locate every H2 heading (## X.Y ... or ## 附录X：...) for the expanded 2-level TOC
     src = (root / f'【合集】英语认知句法{kind}全书.md').read_text(encoding='utf-8')
-    h2_re = re.compile(r'^## (\d+\.\d+) (.+)$', re.M)
+    h2_re = re.compile(r'^## (?:(\d+\.\d+) (.+)|附录([一二三四])[：:](.+))$', re.M)
+    cn_num = {'一': '1', '二': '2', '三': '3', '四': '4'}
     last_page = 0
     for m in h2_re.finditer(src):
-        number = m.group(1)
-        title_snippet = m.group(2).strip()[:8]
-        part = number.split('.')[0]
+        if m.group(1):
+            number = m.group(1)
+            title_snippet = m.group(2).strip()[:8]
+            part = number.split('.')[0]
+            key = 's-' + number.replace('.', '-')
+        else:
+            app_idx = cn_num[m.group(3)]
+            number = f'附录{m.group(3)}'
+            title_snippet = m.group(4).strip()[:8]
+            part = '9'
+            key = f's-app-{app_idx}'
         if part not in mapping:
             continue
         chap_start = int(mapping[part]) - 1
         lower = max(chap_start, last_page)
         upper = int(mapping[str(int(part) + 1)]) - 1 if str(int(part) + 1) in mapping else len(texts)
         found = None
-        p1 = re.compile(r'(?m)^\s*' + re.escape(number) + r'(?!\.\d)\s')
-        for idx in range(lower, upper):
-            if p1.search(texts[idx]):
-                found = idx
-                break
-        if found is None:
-            p2 = re.compile(r'(?<![\d\.第见（\(])\b' + re.escape(number) + r'(?!\.\d|\s*节)\s')
+        if m.group(1):
+            p1 = re.compile(r'(?m)^\s*' + re.escape(number) + r'(?!\.\d)\s')
             for idx in range(lower, upper):
-                if p2.search(texts[idx]):
+                if p1.search(texts[idx]):
+                    found = idx
+                    break
+            if found is None:
+                p2 = re.compile(r'(?<![\d\.第见（\(])\b' + re.escape(number) + r'(?!\.\d|\s*节)\s')
+                for idx in range(lower, upper):
+                    if p2.search(texts[idx]):
+                        found = idx
+                        break
+        else:
+            for idx in range(lower, upper):
+                if number in texts[idx] and title_snippet in texts[idx]:
                     found = idx
                     break
         if found is None and title_snippet:
@@ -55,7 +70,7 @@ for kind in ['理论', '练习']:
                     break
         if found is not None:
             last_page = found
-            mapping['s-' + number.replace('.', '-')] = found + 1
+            mapping[key] = found + 1
 
     result[kind] = mapping
     chap_only = {k: v for k, v in mapping.items() if k.isdigit()}
