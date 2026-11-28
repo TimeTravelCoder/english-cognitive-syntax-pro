@@ -25,8 +25,8 @@ for kind in ['理论', '练习']:
 
     # Also locate every H2 heading (## X.Y ... or ## 附录X：...) for the expanded 2-level TOC
     src = (root / f'【合集】英语认知句法{kind}全书.md').read_text(encoding='utf-8')
-    h2_re = re.compile(r'^## (?:(\d+\.\d+) (.+)|附录([一二三四五六])[：:](.+))$', re.M)
-    cn_num = {'一': '1', '二': '2', '三': '3', '四': '4', '五': '5', '六': '6'}
+    h2_re = re.compile(r'^## (?:(\d+\.\d+) (.+)|附录([一二三四五六七八])[：:](.+))$', re.M)
+    cn_num = {'一': '1', '二': '2', '三': '3', '四': '4', '五': '5', '六': '6', '七': '7', '八': '8'}
     last_page = 0
     for m in h2_re.finditer(src):
         if m.group(1):

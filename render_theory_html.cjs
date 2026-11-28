@@ -366,9 +366,9 @@ blockquote.practice{break-inside:avoid !important;page-break-inside:avoid !impor
       if (m) {
         h.id = 's-' + m[1].replace(/\./g, '-');
       } else {
-        const cnMap = { '一': '1', '二': '2', '三': '3', '四': '4', '五': '5', '六': '6' };
-        const ma = /^附录([一二三四五六])[：:]/.exec(h.textContent.trim());
-        const ms = /^附([一二三四五六])\.(\d+)\s/.exec(h.textContent.trim());
+        const cnMap = { '一': '1', '二': '2', '三': '3', '四': '4', '五': '5', '六': '6', '七': '7', '八': '8' };
+        const ma = /^附录([一二三四五六七八])[：:]/.exec(h.textContent.trim());
+        const ms = /^附([一二三四五六七八])\.(\d+)\s/.exec(h.textContent.trim());
         if (ma) h.id = 's-app-' + cnMap[ma[1]];
         else if (ms) h.id = 's-app-' + cnMap[ms[1]] + '-' + ms[2];
       }
@@ -707,6 +707,33 @@ blockquote.practice{break-inside:avoid !important;page-break-inside:avoid !impor
 
       node.replaceWith(frag);
 
+    }
+
+    // 4. Add direct internal jump anchors in Appendix 6 & 7 location columns
+    const cnIdxMap = { '一': '1', '二': '2', '三': '3', '四': '4', '五': '5', '六': '6', '七': '7', '八': '8' };
+    for (const appId of ['s-app-6', 's-app-7']) {
+      const appH2 = document.getElementById(appId);
+      if (!appH2) continue;
+      let el = appH2.nextElementSibling;
+      while (el && !el.matches('h1, h2')) {
+        if (el.tagName === 'TABLE') {
+          for (const row of el.querySelectorAll('tbody tr')) {
+            const locCell = row.cells[row.cells.length - 1];
+            if (!locCell || locCell.querySelector('a')) continue;
+            locCell.innerHTML = locCell.innerHTML.replace(/(\d+(?:\.\d+)+)|附([一二三四五六七八])\.(\d+)/g, (full, secRef, appCn, appSub) => {
+              let tid = '';
+              if (secRef) tid = 's-' + secRef.replace(/\./g, '-');
+              else if (appCn && cnIdxMap[appCn]) tid = 's-app-' + cnIdxMap[appCn] + '-' + appSub;
+              if (tid && document.getElementById(tid)) {
+                linkedCount++;
+                return `<a href="#${tid}">${full}</a>`;
+              }
+              return full;
+            });
+          }
+        }
+        el = el.nextElementSibling;
+      }
     }
 
     return linkedCount;
