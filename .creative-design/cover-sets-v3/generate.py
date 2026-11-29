@@ -191,7 +191,7 @@ def spine(p,style,book,width):
     p.line(width*.25,254,width*.75,254,ink,.3)
 
 def make_cover(file,style,book,spread):
-    sw=20.0 if book else 18.5
+    sw=20.0 if book else 19.2
     width=420+sw if spread else 210
     c=canvas.Canvas(str(file),pagesize=(width*mm,H*mm),pageCompression=1)
     c.setTitle('英语认知句法 · '+('练习全书' if book else '理论全书')+' · '+FAMILIES[style][0])
@@ -239,14 +239,14 @@ def main():
     report=[]
     for file in files:
         reader=PdfReader(file);page=reader.pages[0];w=float(page.mediabox.width)/mm;h=float(page.mediabox.height)/mm
-        book='练习' in str(file);sw=20.0 if book else 18.5
+        book='练习' in str(file);sw=20.0 if book else 19.2
         expected=(420+sw) if '三面展开' in file.name else 210
         assert abs(w-expected)<.001 and abs(h-297)<.001,(file,w,h)
         text=page.extract_text();assert all(ch in text for ch in '英语认知句法')
         assert ('练习全书' if book else '理论全书') in text.replace('\n','')
         report.append({'file':str(file.relative_to(OUT)),'mm':[round(w,4),round(h,4)],'pages':len(reader.pages)})
     (OUT/'尺寸与文字核验.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
-    (OUT/'打印说明.txt').write_text('四套新封面 v3（04-07）/ 2026-11-29\n\n每套包括理论与练习双册，每册含前封 A4、三面展开的矢量 PDF 和 300dpi PNG。\n前封：210 × 297 mm。\n理论展开：438.5 × 297 mm；书脊 18.5 mm（适配 80g 纸 362 页，共 10 篇）。\n练习展开：440.0 × 297 mm；书脊 20.0 mm（适配 80g 纸 391 页，722 题）。\n展开顺序：封底 / 书脊 / 前封。折线自左起位于 210 mm 和 228.5 / 230.0 mm。\nPDF 按 100% 实际大小打印；展开图需使用大于 A3 的纸张或卷筒纸。\n当前为净尺寸稿，无额外出血和裁切标记。满版印刷交由印店按设备要求加出血。\n书脊为按 80g 纸页数测算值，装订前按实测厚度微调。\n深色典藏的金色为普通色值模拟，不包含烫金工艺。\n可编辑生成源：.creative-design/cover-sets-v3/generate.py。\n',encoding='utf-8')
+    (OUT/'打印说明.txt').write_text('四套新封面 v3（04-07）/ 2026-11-29\n\n每套包括理论与练习双册，每册含前封 A4、三面展开的矢量 PDF 和 300dpi PNG。\n前封：210 × 297 mm。\n理论展开：439.2 × 297 mm；书脊 19.2 mm（适配 80g 纸 375 页，共 10 篇含附录一至九）。\n练习展开：440.0 × 297 mm；书脊 20.0 mm（适配 80g 纸 391 页，722 题）。\n展开顺序：封底 / 书脊 / 前封。折线自左起位于 210 mm 和 229.2 / 230.0 mm。\nPDF 按 100% 实际大小打印；展开图需使用大于 A3 的纸张或卷筒纸。\n当前为净尺寸稿，无额外出血和裁切标记。满版印刷交由印店按设备要求加出血。\n书脊为按 80g 纸页数测算值，装订前按实测厚度微调。\n深色典藏的金色为普通色值模拟，不包含烫金工艺。\n可编辑生成源：.creative-design/cover-sets-v3/generate.py。\n',encoding='utf-8')
     print(f'Created {len(files)} covers + proof, 300dpi PNGs, overview and validation: {OUT}',flush=True)
 
 if __name__=='__main__':main()

@@ -56,8 +56,8 @@ for kind in ['理论', '练习']:
     head_re = re.compile(
         r'<h1 id="sec-(\d+)">([^<]+)</h1>|'
         r'^(#{2,4}) (\d+(?:\.\d+)+) (.+)$|'
-        r'^## (附录[一二三四五六七八][：:].+)$|'
-        r'^### (附[一二三四五六七八]\.\d+) (.+)$|'
+        r'^## (附录[一二三四五六七八九][：:].+)$|'
+        r'^### (附[一二三四五六七八九]\.\d+) (.+)$|'
         r'<div class="subtopic-lead" id="s-[\d-]+"[^>]*>.*?<strong>(.*?)</strong>',
         re.M
     )
@@ -82,7 +82,7 @@ for kind in ['理论', '练习']:
             total += 1
         elif m.group(6):
             title = m.group(6).strip()
-            cn_num = {'一': '1', '二': '2', '三': '3', '四': '4', '五': '5', '六': '6', '七': '7', '八': '8'}
+            cn_num = {'一': '1', '二': '2', '三': '3', '四': '4', '五': '5', '六': '6', '七': '7', '八': '8', '九': '9'}
             ak = 's-app-' + cn_num[title[2]]
             page = int(maps[kind][ak]) - 1 if ak in maps[kind] else last_page
             last_page = page

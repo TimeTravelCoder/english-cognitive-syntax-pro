@@ -366,9 +366,9 @@ blockquote.practice{break-inside:avoid !important;page-break-inside:avoid !impor
       if (m) {
         h.id = 's-' + m[1].replace(/\./g, '-');
       } else {
-        const cnMap = { '一': '1', '二': '2', '三': '3', '四': '4', '五': '5', '六': '6', '七': '7', '八': '8' };
-        const ma = /^附录([一二三四五六七八])[：:]/.exec(h.textContent.trim());
-        const ms = /^附([一二三四五六七八])\.(\d+)\s/.exec(h.textContent.trim());
+        const cnMap = { '一': '1', '二': '2', '三': '3', '四': '4', '五': '5', '六': '6', '七': '7', '八': '8', '九': '9' };
+        const ma = /^附录([一二三四五六七八九])[：:]/.exec(h.textContent.trim());
+        const ms = /^附([一二三四五六七八九])\.(\d+)\s/.exec(h.textContent.trim());
         if (ma) h.id = 's-app-' + cnMap[ma[1]];
         else if (ms) h.id = 's-app-' + cnMap[ms[1]] + '-' + ms[2];
       }
@@ -711,8 +711,8 @@ blockquote.practice{break-inside:avoid !important;page-break-inside:avoid !impor
 
     }
 
-    // 4. Optimize Appendix tables/callouts and add direct internal jump anchors across all Appendices (1..8)
-    const cnIdxMap = { '一': '1', '二': '2', '三': '3', '四': '4', '五': '5', '六': '6', '七': '7', '八': '8' };
+    // 4. Optimize Appendix tables/callouts and add direct internal jump anchors across all Appendices (1..9)
+    const cnIdxMap = { '一': '1', '二': '2', '三': '3', '四': '4', '五': '5', '六': '6', '七': '7', '八': '8', '九': '9' };
     const linkSectionTokensInHtml = (elTarget) => {
       if (!elTarget) return;
       const w = document.createTreeWalker(elTarget, NodeFilter.SHOW_TEXT);
@@ -724,7 +724,7 @@ blockquote.practice{break-inside:avoid !important;page-break-inside:avoid !impor
       }
       for (const tn of tNodes) {
         const txt = tn.textContent;
-        const re = /(\d+(?:\.\d+)+)|附([一二三四五六七八])\.(\d+)/g;
+        const re = /(\d+(?:\.\d+)+)|附([一二三四五六七八九])\.(\d+)/g;
         let m;
         const hits = [];
         while ((m = re.exec(txt)) !== null) {
@@ -789,7 +789,7 @@ blockquote.practice{break-inside:avoid !important;page-break-inside:avoid !impor
               }
             });
           }
-          if (curApp === 's-app-5' || curApp === 's-app-6' || curApp === 's-app-7' || curApp === 's-app-8') {
+          if (curApp === 's-app-5' || curApp === 's-app-6' || curApp === 's-app-7' || curApp === 's-app-8' || curApp === 's-app-9') {
             for (const row of el.querySelectorAll('tbody tr')) {
               linkSectionTokensInHtml(row.cells[row.cells.length - 1]);
               if (curApp === 's-app-5' && row.cells.length > 2) linkSectionTokensInHtml(row.cells[2]);

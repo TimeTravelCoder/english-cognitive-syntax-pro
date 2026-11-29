@@ -308,7 +308,7 @@ def spine(p, style, book, width):
 
 
 def make_cover(file, style, book, spread):
-    sw = 20.0 if book else 18.5
+    sw = 20.0 if book else 19.2
     width = 420 + sw if spread else 210
     c = canvas.Canvas(str(file), pagesize=(width * mm, H * mm), pageCompression=1)
     c.setTitle('英语认知句法 · ' + ('练习全书' if book else '理论全书') + ' · ' + FAMILIES[style][0])
@@ -383,7 +383,7 @@ def main():
         w = float(page.mediabox.width) / mm
         h = float(page.mediabox.height) / mm
         book = '练习' in str(file)
-        sw = 20.0 if book else 18.5
+        sw = 20.0 if book else 19.2
         expected = (420 + sw) if '三面展开' in file.name else 210
         assert abs(w - expected) < 0.001 and abs(h - 297) < 0.001, (file, w, h)
         text = page.extract_text()
@@ -396,9 +396,9 @@ def main():
         '四套新封面 v5（12-15）/ 2026-11-29\n\n'
         '每套包括理论与练习双册，每册含前封 A4、三面展开的矢量 PDF 和 300dpi PNG。\n'
         '前封：210 × 297 mm。\n'
-        '理论展开：438.5 × 297 mm；书脊 18.5 mm（适配 80g 纸 362 页，共 10 篇）。\n'
+        '理论展开：439.2 × 297 mm；书脊 19.2 mm（适配 80g 纸 375 页，共 10 篇含附录一至九）。\n'
         '练习展开：440.0 × 297 mm；书脊 20.0 mm（适配 80g 纸 391 页，722 题）。\n'
-        '展开顺序：封底 / 书脊 / 前封。折线自左起位于 210 mm 和 228.5 / 230.0 mm。\n'
+        '展开顺序：封底 / 书脊 / 前封。折线自左起位于 210 mm 和 229.2 / 230.0 mm。\n'
         'PDF 按 100% 实际大小打印；展开图需使用大于 A3 的纸张或卷筒纸。\n'
         '当前为净尺寸稿，无额外出血和裁切标记。满版印刷交由印店按设备要求加出血。\n'
         '书脊为按 80g 纸页数测算值，装订前按实测厚度微调。\n'
