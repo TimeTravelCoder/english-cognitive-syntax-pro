@@ -3,7 +3,7 @@ from io import BytesIO
 import re
 from pypdf import PdfReader, PdfWriter
 
-root = Path(__file__).resolve().parent
+root = Path(__file__).resolve().parent.parent
 
 schemes = [
     '定稿打印版/多元配色修订版',

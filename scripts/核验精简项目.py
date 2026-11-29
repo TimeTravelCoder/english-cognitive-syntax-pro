@@ -3,7 +3,7 @@ from hashlib import sha256
 import json, re
 from pypdf import PdfReader
 
-root = Path(__file__).resolve().parent
+root = Path(__file__).resolve().parent.parent
 def flat(nodes):
     for node in nodes:
         if isinstance(node, list):

@@ -19,7 +19,7 @@ function findBrowserExecutable() {
   return candidates.find(p => fs.existsSync(p));
 }
 
-const root = __dirname;
+const root = path.resolve(__dirname, '..');
 
 const schemes = [
   {
