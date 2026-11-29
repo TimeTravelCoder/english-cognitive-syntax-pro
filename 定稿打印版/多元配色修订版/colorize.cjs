@@ -25,6 +25,7 @@ const palette=[
  ['深青','#246b69','#eef8f6','#badbd6'],
  ['棕金','#886222','#faf6ec','#e2d1ad'],
  ['绛紫','#783852','#faf0f4','#deb8c8'],
+ ['玄青','#2b4c6b','#eef4f9','#b7cbe0'],
 ];
 
 const css=`

@@ -9,6 +9,7 @@ import json
 import re
 import shutil
 import subprocess
+import unicodedata
 from html.parser import HTMLParser
 from pypdf import PdfReader, PdfWriter
 
@@ -121,32 +122,63 @@ def parse_headings(html_text: str):
     return p.items
 
 
+def _norm_nfkc(text: str) -> str:
+    return unicodedata.normalize('NFKC', text or '')
+
+
+def _find_chapter_pages(texts):
+    ch_map = {}
+    for idx, t in enumerate(texts):
+        if idx >= 2:
+            m = re.match(r'\s*第\s*(\d+)\s*篇\s*[：:]', t)
+            if m and m.group(1) not in ch_map:
+                ch_map[m.group(1)] = idx + 1
+    return ch_map
+
+
 def extract_page_map(pdf_path: Path, html_path: Path):
     items = parse_headings(html_path.read_text(encoding='utf-8'))
-    h1s = [(hid.replace('sec-', ''), text) for tag, hid, text in items if tag == 'h1']
     h2s = [text for tag, _, text in items if tag == 'h2']
 
     reader = PdfReader(BytesIO(pdf_path.read_bytes()))
-    page_texts = [re.sub(r'\s+', '', p.extract_text() or '') for p in reader.pages]
+    texts = [_norm_nfkc(p.extract_text()) for p in reader.pages]
+    ch_map = _find_chapter_pages(texts)
 
-    ch_map = {}
     h2_map = {}
-    for num, title in h1s:
-        needle = re.sub(r'\s+', '', title)
-        for pno, pt in enumerate(page_texts, start=1):
-            if pno <= 2:
-                continue
-            if needle in pt:
-                ch_map[num] = pno
-                break
+    last_idx = 0
     for title in h2s:
-        needle = re.sub(r'\s+', '', title)
-        for pno, pt in enumerate(page_texts, start=1):
-            if pno <= 2:
-                continue
-            if needle in pt:
-                h2_map[title] = pno
+        m = re.match(r'^(\d+\.\d+)\s+(.+)$', title.strip())
+        if not m:
+            continue
+        number = m.group(1)
+        part = number.split('.')[0]
+        if part not in ch_map:
+            continue
+        rest = re.sub(r'（[^）]*）|\([^)]*\)', '', m.group(2)).strip()
+        snippet = re.sub(r'\s+', '', rest)[:6]
+        chap_start = ch_map[part] - 1
+        lower = max(chap_start, last_idx)
+        upper = ch_map[str(int(part) + 1)] - 1 if str(int(part) + 1) in ch_map else len(texts)
+        found = None
+        p1 = re.compile(r'(?m)^\s*' + re.escape(number) + r'(?!\.\d)\s')
+        for idx in range(lower, upper):
+            if p1.search(texts[idx]):
+                found = idx
                 break
+        if found is None:
+            p2 = re.compile(r'(?<![\d\.第见（\(])' + re.escape(number) + r'(?!\.\d|\s*节)\s')
+            for idx in range(lower, upper):
+                if p2.search(texts[idx]):
+                    found = idx
+                    break
+        if found is None and snippet:
+            for idx in range(chap_start, upper):
+                if snippet in re.sub(r'\s+', '', texts[idx]):
+                    found = idx
+                    break
+        if found is not None:
+            last_idx = found
+            h2_map[title] = found + 1
     return {'chapters': ch_map, 'h2': h2_map}
 
 
@@ -155,7 +187,9 @@ def inject_bookmarks(pdf_path: Path, html_path: Path):
     headings = [(int(tag[1]), text) for tag, _, text in items]
 
     reader = PdfReader(BytesIO(pdf_path.read_bytes()))
-    page_texts = [re.sub(r'\s+', '', p.extract_text() or '') for p in reader.pages]
+    texts = [_norm_nfkc(p.extract_text()) for p in reader.pages]
+    compact_texts = [re.sub(r'\s+', '', t) for t in texts]
+    ch_map = _find_chapter_pages(texts)
 
     writer = PdfWriter()
     writer.clone_document_from_reader(reader)
@@ -164,17 +198,37 @@ def inject_bookmarks(pdf_path: Path, html_path: Path):
 
     parents = {0: None}
     last_page = 2
+    chap_upper = len(texts)
     count = 0
     for lvl, title in headings:
-        needle = re.sub(r'\s+', '', title)
+        norm_title = _norm_nfkc(title).strip()
         found = None
-        for pno in range(last_page, len(page_texts)):
-            if needle in page_texts[pno]:
-                found = pno
-                break
+        if lvl == 1:
+            m_ch = re.match(r'^第\s*(\d+)\s*篇\s*[：:]', norm_title)
+            if m_ch and m_ch.group(1) in ch_map:
+                ch_num = m_ch.group(1)
+                found = ch_map[ch_num] - 1
+                next_num = str(int(ch_num) + 1)
+                chap_upper = ch_map[next_num] - 1 if next_num in ch_map else len(texts)
         if found is None:
-            for pno in range(2, len(page_texts)):
-                if needle in page_texts[pno]:
+            m_num = re.match(r'^(\d+(?:\.\d+)+)\s+(.+)$', norm_title)
+            if m_num:
+                num = m_num.group(1)
+                pat = re.compile(r'(?m)^\s*' + re.escape(num) + r'(?!\.\d)\s')
+                for pno in range(last_page, chap_upper):
+                    if pat.search(texts[pno]):
+                        found = pno
+                        break
+        if found is None:
+            needle = re.sub(r'\s+', '', norm_title)
+            for pno in range(last_page, chap_upper):
+                if needle in compact_texts[pno]:
+                    found = pno
+                    break
+        if found is None:
+            needle = re.sub(r'\s+', '', norm_title)
+            for pno in range(last_page, len(compact_texts)):
+                if needle in compact_texts[pno]:
                     found = pno
                     break
         if found is None:
