@@ -53,6 +53,12 @@
       "#783852",
       "#faf0f4",
       "#deb8c8"
+    ],
+    [
+      "玄青",
+      "#2b4c6b",
+      "#eef4f9",
+      "#b7cbe0"
     ]
   ],
   "qa": {
@@ -65,9 +71,9 @@
     },
     "练习": {
       "contentUnchanged": true,
-      "items": 696,
-      "spaces": 696,
-      "lines": 3007,
+      "items": 722,
+      "spaces": 722,
+      "lines": 3072,
       "overflow": 0
     }
   }

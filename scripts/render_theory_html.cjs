@@ -1,6 +1,6 @@
 const fs = require('fs'), path = require('path'), os = require('os');
 
-const root = __dirname;
+const root = path.resolve(__dirname, '..');
 const deps = process.env.NODE_PATH || [
   path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'),
   'C:/Users/Ming/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'
@@ -457,6 +457,8 @@ blockquote.practice{break-inside:avoid !important;page-break-inside:avoid !impor
 
   await page.addStyleTag({ content: '.structure-map{text-align:left}.structure-map table{font-size:10pt;line-height:1.65;table-layout:fixed}.structure-map th:first-child{width:22%}.structure-map th:nth-child(2){width:43%}.structure-map p{font-size:10pt}.volume-navigation{font-size:10pt}li{margin:.24em 0}p{margin:.54em 0}blockquote{break-inside:auto;orphans:3;widows:3;margin:0.85em 0;padding:10px 16px}hr{margin:1.1em 0}h2{margin:1.45em 0 .58em}.subtopic-lead{margin:1.0em 0 .4em}.diagram-caption{break-after:avoid}.diagram-caption+div{margin-top:.5em}.subtopic-lead{break-after:avoid;page-break-after:avoid}.subtopic-lead+p{break-after:avoid;page-break-after:avoid}p:has(+table),p:has(+.diagram){break-after:avoid;page-break-after:avoid}table{break-inside:auto;margin:0.8em 0}tr{break-inside:avoid;page-break-inside:avoid}th,td{padding:5.5px 8px;font-size:9pt;line-height:1.52}' });
 
+  await page.addStyleTag({ content: 'table.appendix-table{font-size:8.6pt;line-height:1.44;margin:.6em 0}table.appendix-table th,table.appendix-table td{padding:4.5px 6.5px;font-size:8.6pt;line-height:1.44}table.appendix-table th{white-space:nowrap;overflow-wrap:normal;word-break:keep-all}table.appendix-table th.col-wrap{white-space:normal;word-break:keep-all}table.appendix-table th.col-narrow{white-space:nowrap;text-align:center;min-width:44px;width:48px}table.appendix-table td.col-narrow{text-align:center;min-width:44px}table.appendix-table th.col-badge,table.appendix-table td.col-badge{white-space:nowrap;text-align:center;min-width:50px;width:54px}table.appendix-table th.col-label{white-space:nowrap;min-width:86px;word-break:keep-all}table.appendix-table td.col-label{min-width:86px}table.appendix-table th.col-mid{min-width:96px;word-break:keep-all}table.appendix-table td.col-mid{min-width:96px}table.appendix-pair-table{table-layout:fixed;font-size:8.2pt;line-height:1.38;margin:.4em 0 .65em}table.appendix-pair-table th,table.appendix-pair-table td{padding:3.5px 5px;font-size:8.2pt;line-height:1.38}table.appendix-pair-table th:nth-child(1),table.appendix-pair-table th:nth-child(5),table.appendix-pair-table td:nth-child(1),table.appendix-pair-table td:nth-child(5){width:5.5%;text-align:center;white-space:nowrap}table.appendix-pair-freq th:nth-child(2),table.appendix-pair-freq th:nth-child(6){width:16.5%}table.appendix-pair-freq th:nth-child(3),table.appendix-pair-freq th:nth-child(7),table.appendix-pair-freq td:nth-child(3),table.appendix-pair-freq td:nth-child(7){width:6.5%;text-align:center;white-space:nowrap}table.appendix-pair-freq th:nth-child(4),table.appendix-pair-freq th:nth-child(8){width:21.5%}table.appendix-pair-morph th:nth-child(2),table.appendix-pair-morph th:nth-child(6){width:11%}table.appendix-pair-morph th:nth-child(3),table.appendix-pair-morph th:nth-child(7){width:19%}table.appendix-pair-morph th:nth-child(4),table.appendix-pair-morph th:nth-child(8){width:14.5%}table.appendix-dense-5{font-size:8pt;line-height:1.34;margin:.32em 0}table.appendix-dense-5 th,table.appendix-dense-5 td{padding:2.8px 5px;font-size:8pt;line-height:1.34}table.appendix-example-table td:last-child em{display:block;font-style:normal;color:#3c4f60;margin:3px 0;line-height:1.46}table.appendix-example-table td:last-child code:last-child{display:inline-block;font-size:7.9pt;padding:1px 6px;margin-top:1px;border-radius:3px;border:1px solid #d2dfe8;background:#f3f7fa;color:#2b5470}h4.appendix-h4{margin:.8em 0 .35em;font-size:10.2pt;color:#205771;break-after:avoid;page-break-after:avoid}blockquote.appendix-compact{margin:.55em 0;padding:8px 14px;font-size:9.6pt;line-height:1.52}blockquote.appendix-compact p,blockquote.appendix-compact li{margin:.24em 0;line-height:1.5}' });
+
 
 
   // Volume navigation and bidirectional cross-book links (Theory <-> Practice)
@@ -517,7 +519,7 @@ blockquote.practice{break-inside:avoid !important;page-break-inside:avoid !impor
 
         const c2 = row.cells[2];
 
-        const m0 = /第\s*([1-9])\s*篇/.exec(c0?.textContent || '');
+        const m0 = /第\s*(10|[1-9])\s*篇/.exec(c0?.textContent || '');
 
         if (m0 && !c0.querySelector('a')) {
 
@@ -529,7 +531,7 @@ blockquote.practice{break-inside:avoid !important;page-break-inside:avoid !impor
 
         if (c2 && !c2.querySelector('a')) {
 
-          c2.innerHTML = c2.innerHTML.replace(/练习第\s*([1-9])\s*篇/, (full, ch) => {
+          c2.innerHTML = c2.innerHTML.replace(/练习第\s*(10|[1-9])\s*篇/, (full, ch) => {
 
             linkedCount++;
 
@@ -565,7 +567,7 @@ blockquote.practice{break-inside:avoid !important;page-break-inside:avoid !impor
 
       const blockText = parent.closest('blockquote,p,li')?.textContent || '';
 
-      const chMatch = /练习(?:全书)?\s*第\s*([1-9])\s*篇/.exec(blockText) || /^(\d+)\./.exec((blockText.match(/(\d+\.\d+)/) || [])[1] || '');
+      const chMatch = /练习(?:全书)?\s*第\s*(10|[1-9])\s*篇/.exec(blockText) || /^(\d+)\./.exec((blockText.match(/(\d+\.\d+)/) || [])[1] || '');
 
       const defaultPracCh = chMatch ? chMatch[1] : null;
 
@@ -591,7 +593,7 @@ blockquote.practice{break-inside:avoid !important;page-break-inside:avoid !impor
 
       // 3a. Explicit book chapter references: 练习全书第X篇 / 练习第X篇 / 理论第X篇 / 本书第X篇
 
-      for (const m of text.matchAll(/(练习(?:全书)?|理论(?:全书)?|本书)\s*第\s*([1-9])\s*篇/g)) {
+      for (const m of text.matchAll(/(练习(?:全书)?|理论(?:全书)?|本书)\s*第\s*(10|[1-9])\s*篇/g)) {
 
         const isPrac = m[1].startsWith('练习');
 
@@ -709,27 +711,89 @@ blockquote.practice{break-inside:avoid !important;page-break-inside:avoid !impor
 
     }
 
-    // 4. Add direct internal jump anchors in Appendix 6 & 7 location columns
+    // 4. Optimize Appendix tables/callouts and add direct internal jump anchors across all Appendices (1..8)
     const cnIdxMap = { '一': '1', '二': '2', '三': '3', '四': '4', '五': '5', '六': '6', '七': '7', '八': '8' };
-    for (const appId of ['s-app-6', 's-app-7']) {
-      const appH2 = document.getElementById(appId);
-      if (!appH2) continue;
-      let el = appH2.nextElementSibling;
-      while (el && !el.matches('h1, h2')) {
+    const linkSectionTokensInHtml = (elTarget) => {
+      if (!elTarget) return;
+      const w = document.createTreeWalker(elTarget, NodeFilter.SHOW_TEXT);
+      const tNodes = [];
+      while (w.nextNode()) {
+        const p = w.currentNode.parentElement;
+        if (!p || p.closest('a,mjx-container,script,style')) continue;
+        tNodes.push(w.currentNode);
+      }
+      for (const tn of tNodes) {
+        const txt = tn.textContent;
+        const re = /(\d+(?:\.\d+)+)|附([一二三四五六七八])\.(\d+)/g;
+        let m;
+        const hits = [];
+        while ((m = re.exec(txt)) !== null) {
+          let tid = '';
+          if (m[1]) tid = 's-' + m[1].replace(/\./g, '-');
+          else if (m[2] && cnIdxMap[m[2]]) tid = 's-app-' + cnIdxMap[m[2]] + '-' + m[3];
+          if (tid && document.getElementById(tid)) {
+            hits.push({ index: m.index, len: m[0].length, text: m[0], href: '#' + tid });
+          }
+        }
+        if (!hits.length) continue;
+        const frag = document.createDocumentFragment();
+        let cur = 0;
+        for (const h of hits) {
+          frag.append(txt.slice(cur, h.index));
+          const a = document.createElement('a');
+          a.href = h.href;
+          a.textContent = h.text;
+          frag.append(a);
+          cur = h.index + h.len;
+          linkedCount++;
+        }
+        frag.append(txt.slice(cur));
+        tn.replaceWith(frag);
+      }
+    };
+
+    const appStart = document.getElementById('s-app-1');
+    if (appStart) {
+      let curApp = '';
+      let el = appStart;
+      while (el) {
+        if (el.matches('h2') && /^s-app-\d+$/.test(el.id)) curApp = el.id;
+        if (el.matches('h4')) el.classList.add('appendix-h4');
+        if (el.matches('blockquote')) {
+          el.classList.add('appendix-compact');
+          linkSectionTokensInHtml(el);
+        }
         if (el.tagName === 'TABLE') {
-          for (const row of el.querySelectorAll('tbody tr')) {
-            const locCell = row.cells[row.cells.length - 1];
-            if (!locCell || locCell.querySelector('a')) continue;
-            locCell.innerHTML = locCell.innerHTML.replace(/(\d+(?:\.\d+)+)|附([一二三四五六七八])\.(\d+)/g, (full, secRef, appCn, appSub) => {
-              let tid = '';
-              if (secRef) tid = 's-' + secRef.replace(/\./g, '-');
-              else if (appCn && cnIdxMap[appCn]) tid = 's-app-' + cnIdxMap[appCn] + '-' + appSub;
-              if (tid && document.getElementById(tid)) {
-                linkedCount++;
-                return `<a href="#${tid}">${full}</a>`;
+          el.classList.add('appendix-table');
+          if (curApp === 's-app-5') el.classList.add('appendix-dense-5');
+          const ths = [...el.querySelectorAll('thead th')];
+          if (ths.length === 8) {
+            el.classList.add('appendix-pair-table');
+            if (ths[2]?.textContent.trim() === '考频') el.classList.add('appendix-pair-freq');
+            else el.classList.add('appendix-pair-morph');
+          } else {
+            if (ths.some(th => /高阶复合例句/.test(th.textContent))) el.classList.add('appendix-example-table');
+            ths.forEach((th, ci) => {
+              const t = th.textContent.trim();
+              let cls = '';
+              if (/^(序号|组别|定位)$/.test(t)) cls = 'col-narrow';
+              else if (/^(考频)$/.test(t)) cls = 'col-badge';
+              else if (/^(同形词|死锁介词|表达维度|语义维度|分类维度|形态群类别|变化规律特点|认知置信度定位|情态强度等级|逻辑关系类别|核心区分维度|语法维度|句法阵营)$/.test(t)) cls = 'col-label';
+              else if (t.length <= 10) cls = 'col-mid';
+              else th.classList.add('col-wrap');
+              if (cls) {
+                th.classList.add(cls);
+                for (const r of el.querySelectorAll('tbody tr')) {
+                  if (r.cells[ci]) r.cells[ci].classList.add(cls);
+                }
               }
-              return full;
             });
+          }
+          if (curApp === 's-app-5' || curApp === 's-app-6' || curApp === 's-app-7' || curApp === 's-app-8') {
+            for (const row of el.querySelectorAll('tbody tr')) {
+              linkSectionTokensInHtml(row.cells[row.cells.length - 1]);
+              if (curApp === 's-app-5' && row.cells.length > 2) linkSectionTokensInHtml(row.cells[2]);
+            }
           }
         }
         el = el.nextElementSibling;

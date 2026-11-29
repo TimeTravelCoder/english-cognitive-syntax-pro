@@ -3,7 +3,7 @@ from io import BytesIO
 from pypdf import PdfReader
 import json, re
 
-out = Path('排版成品')
+out = Path(__file__).resolve().parent.parent / '排版成品'
 results = {}
 
 for kind in ['理论', '练习']:

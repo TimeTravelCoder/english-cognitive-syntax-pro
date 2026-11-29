@@ -3,7 +3,7 @@ from hashlib import sha256
 import json, re
 from pypdf import PdfReader
 
-root = Path(__file__).resolve().parent
+root = Path(__file__).resolve().parent.parent
 def flat(nodes):
     for node in nodes:
         if isinstance(node, list):
@@ -19,7 +19,7 @@ for kind in ('理论', '练习'):
     assert raw.count(b'\n') == raw.count(b'\r\n'), f'{kind}: 裸LF'
     assert raw.count(b'\r') == raw.count(b'\r\n'), f'{kind}: 裸CR'
     chapters = len(re.findall(r'<h1 id="sec-\d+">', text))
-    assert chapters in (8, 9)
+    assert chapters in (8, 9, 10)
     if kind == '练习':
         assert len(ids) == len(set(ids)) == text.count('class="answer-space"')
     data = {'源稿SHA256': sha256(raw).hexdigest(), '篇数': chapters,

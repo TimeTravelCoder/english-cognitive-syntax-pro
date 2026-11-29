@@ -3,7 +3,7 @@ from pathlib import Path
 from pypdf import PdfReader
 import re, json, unicodedata
 
-root = Path(__file__).resolve().parent
+root = Path(__file__).resolve().parent.parent
 out = root / '排版成品'
 result = {}
 
@@ -38,7 +38,7 @@ for kind in ['理论', '练习']:
             app_idx = cn_num[m.group(3)]
             number = f'附录{m.group(3)}'
             title_snippet = m.group(4).strip()[:8]
-            part = '9'
+            part = '10' if '10' in mapping else '9'
             key = f's-app-{app_idx}'
         if part not in mapping:
             continue

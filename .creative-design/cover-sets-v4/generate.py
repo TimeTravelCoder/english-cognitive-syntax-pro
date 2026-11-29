@@ -315,7 +315,7 @@ def back(p, style, book):
         p.text(f'{j + 1:02}', x0, 177 + j * 13, 3, acc, 'Helvetica')
         p.text(s, x0 + 15, 177 + j * 13, 3.8, ink, 'Light')
     p.line(x0, 243, 186, 243, acc, 0.25)
-    p.text('9 篇 · 696 个独立作答区' if book else '9 篇 · 结构、意义与运用', x0, 258, 3.7, ink, 'Song')
+    p.text('9 篇 · 722 个独立作答区' if book else '10 篇 · 结构、意义、运用与工具总录', x0, 258, 3.7, ink, 'Song')
     p.text('ENGLISH COGNITIVE SYNTAX', x0, 279, 2.5, base, 'Roman', spacing=0.25)
 
     p.c.restoreState()
@@ -352,7 +352,7 @@ def spine(p, style, book, width):
 
 
 def make_cover(file, style, book, spread):
-    sw = 19.4 if book else 20.0
+    sw = 20.0 if book else 18.5
     width = 420 + sw if spread else 210
     c = canvas.Canvas(str(file), pagesize=(width * mm, H * mm), pageCompression=1)
     c.setTitle('英语认知句法 · ' + ('练习全书' if book else '理论全书') + ' · ' + FAMILIES[style][0])
@@ -430,7 +430,7 @@ def main():
         w = float(page.mediabox.width) / mm
         h = float(page.mediabox.height) / mm
         book = '练习' in str(file)
-        sw = 19.4 if book else 20.0
+        sw = 20.0 if book else 18.5
         expected = (420 + sw) if '三面展开' in file.name else 210
         assert abs(w - expected) < 0.001 and abs(h - 297) < 0.001, (file, w, h)
         text = page.extract_text()
@@ -440,12 +440,12 @@ def main():
 
     (OUT / '尺寸与文字核验.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
     (OUT / '打印说明.txt').write_text(
-        '四套新封面 v4（08-11）/ 2026-11-28\n\n'
+        '四套新封面 v4（08-11）/ 2026-11-29\n\n'
         '每套包括理论与练习双册，每册含前封 A4、三面展开的矢量 PDF 和 300dpi PNG。\n'
         '前封：210 × 297 mm。\n'
-        '理论展开：440.0 × 297 mm；书脊 20.0 mm（适配 80g 纸 387 页）。\n'
-        '练习展开：439.4 × 297 mm；书脊 19.4 mm（适配 80g 纸 380 页，696 题）。\n'
-        '展开顺序：封底 / 书脊 / 前封。折线自左起位于 210 mm 和 230.0 / 229.4 mm。\n'
+        '理论展开：438.5 × 297 mm；书脊 18.5 mm（适配 80g 纸 362 页，共 10 篇）。\n'
+        '练习展开：440.0 × 297 mm；书脊 20.0 mm（适配 80g 纸 391 页，722 题）。\n'
+        '展开顺序：封底 / 书脊 / 前封。折线自左起位于 210 mm 和 228.5 / 230.0 mm。\n'
         'PDF 按 100% 实际大小打印；展开图需使用大于 A3 的纸张或卷筒纸。\n'
         '当前为净尺寸稿，无额外出血和裁切标记。满版印刷交由印店按设备要求加出血。\n'
         '书脊为按 80g 纸页数测算值，装订前按实测厚度微调。\n'

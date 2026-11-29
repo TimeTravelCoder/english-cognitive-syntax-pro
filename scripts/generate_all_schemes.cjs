@@ -19,7 +19,7 @@ function findBrowserExecutable() {
   return candidates.find(p => fs.existsSync(p));
 }
 
-const root = __dirname;
+const root = path.resolve(__dirname, '..');
 
 const schemes = [
   {
@@ -34,6 +34,7 @@ const schemes = [
       ['灰紫', '#553c9a', '#f5f1fa', '#d0c3eb'],
       ['暖驼', '#744210', '#faf3eb', '#e6caa6'],
       ['绛梅', '#7b345a', '#faf0f5', '#e2bfd1'],
+      ['苍青', '#2e5773', '#eef5f9', '#b8cfe0'],
     ],
     mixedColors: [
       { accent: '#2b6cb0', wash: '#edf4fb', line: '#b6d1ed' },
@@ -65,6 +66,7 @@ const schemes = [
       ['苍翠', '#256660', '#eff7f6', '#bbd9d5'],
       ['烟墨蓝', '#3a506b', '#f1f4f7', '#c5d0dc'],
       ['胭脂褐', '#7a3e48', '#faf1f2', '#dfc0c5'],
+      ['青黛', '#2c4f6b', '#eff4f8', '#baccd9'],
     ],
     mixedColors: [
       { accent: '#225a70', wash: '#eef5f8', line: '#bcd5e0' },
@@ -174,6 +176,7 @@ const schemes = [
       ['山楂红', '#843b3e', '#faf1f1', '#dfc0c1'],
       ['薰衣草灰', '#5c5373', '#f4f2f7', '#ccc7da'],
       ['橡木炭', '#3e454c', '#f2f4f5', '#c7cdd2'],
+      ['靛青岩', '#2b4d63', '#eff4f7', '#b9cbd6'],
     ],
     mixedColors: [
       { accent: '#2d5a43', wash: '#eff6f2', line: '#bcd4c7' },
