@@ -170,8 +170,8 @@
     },
     {
       "路径": "README.md",
-      "字节": 13820,
-      "SHA256": "972951fd2eee1ca4357e13255080d17dbaff48fd635eb7bcfadf9ee236b0c227"
+      "字节": 14307,
+      "SHA256": "38dde4e7524604aa103caefab0fe3b6024baee171ef4b2a8334e7c6a414171a1"
     },
     {
       "路径": "__pycache__/build_split_practice.cpython-312.pyc",
@@ -1335,8 +1335,8 @@
     },
     {
       "路径": "推送文档.md",
-      "字节": 12016,
-      "SHA256": "056ba18e97d4500e9254331e85bd010e5ee392a66c1e7a5f9a4807f7211764c6"
+      "字节": 12969,
+      "SHA256": "945fe3e6ff42446ff79fb5d5314d35ded2f61fb6ce6ef9cb4c00ed8c9babc905"
     },
     {
       "路径": "核验精简项目.py",
