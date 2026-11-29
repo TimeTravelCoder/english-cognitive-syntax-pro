@@ -1,5 +1,5 @@
 {
-  "版本": "2026-11-29 习题全书深度升级定稿版（feat/practice-curriculum-overhaul · 目录结构重构：scripts/ + docs/历史归档/）",
+  "版本": "2026-11-29 习题全书深度升级定稿版（feat/practice-curriculum-overhaul · 392p/390p · 730题 · 含项目根目录直达HTML与PDF及全分支对比README）",
   "清单说明": "列出除清单自身、.git 与 .gitignore 临时目录之外的全部工程文件与交付成品，含字节数与 SHA256 校验和",
   "文件总数": 277,
   "文件": [
@@ -170,8 +170,8 @@
     },
     {
       "路径": "README.md",
-      "字节": 15986,
-      "SHA256": "935aeca8f35fdcdf0c5be5085ba7b034f62c9c496b89e72ae178acb4924512ff"
+      "字节": 18565,
+      "SHA256": "093f4fddc6371d274cfdf1df0954728646313369ce567bce53fda88936e4395e"
     },
     {
       "路径": "docs/archive/deep_audit.py",
