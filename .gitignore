@@ -2,6 +2,7 @@
 *.tmp.pdf
 *.zip
 .DS_Store
+__pycache__/
 .workbuddy/
 备份/
 

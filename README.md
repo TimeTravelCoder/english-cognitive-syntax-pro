@@ -46,7 +46,8 @@
 ```text
 ├── 【合集】英语认知句法理论全书.md          # 理论全书唯一 Markdown 源稿（UTF-8 + CRLF）
 ├── 【合集】英语认知句法练习全书.md          # 练习全书唯一 Markdown 源稿（UTF-8 + CRLF）
-├── docs/                                    # 独立附录速查文档副本（含不规则动词/词缀与术语索引）
+├── docs/                                    # 独立附录速查文档副本与历史记录归档（docs/历史归档/）
+├── scripts/                                 # 全套自动化排版、分册、交互、配色与质检脚本（12 项）
 ├── 排版成品/                                # 基础学术版 + 题解分离版（HTML + PDF + page-map.json）
 │   ├── 英语认知句法理论全书（排版版）.pdf
 │   ├── 英语认知句法练习全书（排版版）.pdf
@@ -94,12 +95,12 @@ bash ./重建两册.sh
 
 ### 核心管线脚本说明
 
-- [`render_theory_html.cjs`](render_theory_html.cjs) / [`render_practice_html.cjs`](render_practice_html.cjs)：解析 Markdown 源稿，执行 MathJax 公式排版、50 幅 Mermaid/SVG 图表矢量化、练习册 696 个作答区封装、全展开目录生成与双向互链注入。
-- [`check_pdf.py`](check_pdf.py) & [`sync_final_toc.cjs`](sync_final_toc.cjs)：含 `NFKC` 部首字形归一化扫描，定位 9 篇主标题及 93/70 个二级小节（含附录一至八与 1.0 前言）精确页码并回填目录。
-- [`bookmark_pdfs.py`](bookmark_pdfs.py)、[`generate_all_schemes.cjs`](generate_all_schemes.cjs) & [`恢复全部方案书签.py`](恢复全部方案书签.py)：生成基础版与 8 套配色方案并恢复全量层级书签（理论 666 个、练习 262 个）。
-- [`build_split_practice.py`](build_split_practice.py) & [`render_practice_split.cjs`](render_practice_split.cjs)：生成《纯习题版》（254p / 158 书签）与《独立答案解析册》（134p / 113 书签）之基础版、多元配色版及黑白灰单点朱砂版。
-- [`build_interactive_html.py`](build_interactive_html.py)：基于最新《练习全书（排版版）.html》构建全量 696 题在线无纸化交互作答版 HTML（含顶部实时进度栏、本地自动保存与 JSON 导入导出）。
-- [`核验精简项目.py`](核验精简项目.py) & [`final_pdf_audit.py`](final_pdf_audit.py)：校验纯 CRLF、题号与作答区唯一性（696 题 / 3,007 线）、书签零失效及 `raw_double_asterisks == []`。
+- [`scripts/render_theory_html.cjs`](scripts/render_theory_html.cjs) / [`scripts/render_practice_html.cjs`](scripts/render_practice_html.cjs)：解析 Markdown 源稿，执行 MathJax 公式排版、50 幅 Mermaid/SVG 图表矢量化、练习册 696 个作答区封装、全展开目录生成与双向互链注入。
+- [`scripts/check_pdf.py`](scripts/check_pdf.py) & [`scripts/sync_final_toc.cjs`](scripts/sync_final_toc.cjs)：含 `NFKC` 部首字形归一化扫描，定位 9 篇主标题及 93/70 个二级小节（含附录一至八与 1.0 前言）精确页码并回填目录。
+- [`scripts/bookmark_pdfs.py`](scripts/bookmark_pdfs.py)、[`scripts/generate_all_schemes.cjs`](scripts/generate_all_schemes.cjs) & [`scripts/恢复全部方案书签.py`](scripts/恢复全部方案书签.py)：生成基础版与 8 套配色方案并恢复全量层级书签（理论 666 个、练习 262 个）。
+- [`scripts/build_split_practice.py`](scripts/build_split_practice.py) & [`scripts/render_practice_split.cjs`](scripts/render_practice_split.cjs)：生成《纯习题版》（254p / 158 书签）与《独立答案解析册》（134p / 113 书签）之基础版、多元配色版及黑白灰单点朱砂版。
+- [`scripts/build_interactive_html.py`](scripts/build_interactive_html.py)：基于最新《练习全书（排版版）.html》构建全量 696 题在线无纸化交互作答版 HTML（含顶部实时进度栏、本地自动保存与 JSON 导入导出）。
+- [`scripts/核验精简项目.py`](scripts/核验精简项目.py) & [`scripts/final_pdf_audit.py`](scripts/final_pdf_audit.py)：校验纯 CRLF、题号与作答区唯一性（696 题 / 3,007 线）、书签零失效及 `raw_double_asterisks == []`。
 
 ---
 

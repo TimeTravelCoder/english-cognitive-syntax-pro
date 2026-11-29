@@ -19,10 +19,11 @@ function findBrowserExecutable() {
 }
 
 (async () => {
-  const maps = JSON.parse(fs.readFileSync(path.join(__dirname, '排版成品/page-map.json'), 'utf8'));
+  const root = path.resolve(root, '..');
+  const maps = JSON.parse(fs.readFileSync(path.join(root, '排版成品/page-map.json'), 'utf8'));
   for (const kind of ['理论', '练习']) {
     const title = `英语认知句法${kind}全书`;
-    const file = path.resolve(__dirname, `排版成品/${title}（排版版）.html`);
+    const file = path.resolve(root, `排版成品/${title}（排版版）.html`);
     const b = await chromium.launch({
       executablePath: findBrowserExecutable(),
       headless: true
@@ -58,10 +59,10 @@ function findBrowserExecutable() {
     await p.evaluate(() => document.fonts.ready);
     const updatedHtml = await p.content();
     fs.writeFileSync(file, updatedHtml);
-    fs.writeFileSync(path.resolve(__dirname, `定稿打印版/多元配色修订版/${title}（排版版）.html`), updatedHtml);
+    fs.writeFileSync(path.resolve(root, `定稿打印版/多元配色修订版/${title}（排版版）.html`), updatedHtml);
     await p.emulateMedia({ media: 'print' });
     await p.pdf({
-      path: path.resolve(__dirname, `排版成品/${title}（排版版）.pdf`),
+      path: path.resolve(root, `排版成品/${title}（排版版）.pdf`),
       format: 'A4',
       printBackground: true,
       displayHeaderFooter: true,

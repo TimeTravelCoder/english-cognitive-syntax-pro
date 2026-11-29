@@ -4,7 +4,7 @@ import re, json
 from io import BytesIO
 from pypdf import PdfReader, PdfWriter
 
-root = Path(__file__).resolve().parent
+root = Path(__file__).resolve().parent.parent
 out = root / '排版成品'
 maps = json.loads((out / 'page-map.json').read_text(encoding='utf-8'))
 
