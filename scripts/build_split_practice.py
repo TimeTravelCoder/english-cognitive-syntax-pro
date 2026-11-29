@@ -13,7 +13,7 @@ import unicodedata
 from html.parser import HTMLParser
 from pypdf import PdfReader, PdfWriter
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / '【合集】英语认知句法练习全书.md'
 TMP = ROOT / 'tmp/split_practice'
 TMP.mkdir(parents=True, exist_ok=True)
@@ -395,13 +395,13 @@ def main():
 
     cfg_file = TMP / 'configs.json'
     cfg_file.write_text(json.dumps(configs, ensure_ascii=False, indent=2), encoding='utf-8')
-    subprocess.run([NODE_BIN, str(ROOT / 'render_practice_split.cjs'), str(cfg_file)], check=True)
+    subprocess.run([NODE_BIN, str(ROOT / 'scripts/render_practice_split.cjs'), str(cfg_file)], check=True)
 
     # Pass 2: fill real page numbers
     for c in configs:
         c['pageMap'] = extract_page_map(Path(c['outPdf']), Path(c['outHtml']))
     cfg_file.write_text(json.dumps(configs, ensure_ascii=False, indent=2), encoding='utf-8')
-    subprocess.run([NODE_BIN, str(ROOT / 'render_practice_split.cjs'), str(cfg_file)], check=True)
+    subprocess.run([NODE_BIN, str(ROOT / 'scripts/render_practice_split.cjs'), str(cfg_file)], check=True)
 
     # Inject bookmarks & report on base PDFs
     for c in configs:
@@ -432,7 +432,7 @@ def main():
 
     scheme_file = TMP / 'scheme_jobs.json'
     scheme_file.write_text(json.dumps(scheme_jobs, ensure_ascii=False, indent=2), encoding='utf-8')
-    subprocess.run([NODE_BIN, str(ROOT / 'render_practice_split.cjs'), '--schemes', str(scheme_file)], check=True)
+    subprocess.run([NODE_BIN, str(ROOT / 'scripts/render_practice_split.cjs'), '--schemes', str(scheme_file)], check=True)
 
     for job in scheme_jobs:
         pages, bms = copy_bookmarks(Path(job['basePdf']), Path(job['outPdf']))

@@ -1,6 +1,6 @@
 const fs = require('fs'), path = require('path'), os = require('os');
 
-const root = __dirname;
+const root = path.resolve(__dirname, '..');
 const deps = process.env.NODE_PATH || [
   path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'),
   'C:/Users/Ming/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'

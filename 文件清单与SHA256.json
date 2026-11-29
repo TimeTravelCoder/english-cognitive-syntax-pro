@@ -1,7 +1,7 @@
 {
-  "版本": "2026-11-29 理论精简分支定稿版（10篇理论362p/633书签 · 9篇练习391p/260书签/722题 · 18.5mm/20.0mm封面）",
+  "版本": "2026-11-29 理论精简分支定稿版（目录结构重构：scripts/ + docs/历史归档/ · 10篇362p + 9篇391p/722题）",
   "清单说明": "列出除清单自身、.git 与 .gitignore 临时目录之外的全部工程文件与交付成品，含字节数与 SHA256 校验和",
-  "文件总数": 279,
+  "文件总数": 278,
   "文件": [
     {
       "路径": ".creative-design/cover-sets-v2/asset-manifest.json",
@@ -165,38 +165,13 @@
     },
     {
       "路径": ".gitignore",
-      "字节": 535,
-      "SHA256": "87f07efe97aec3c09f1328eebafa66a8ef9c39ccfaf22d8c8e0c15af85ead652"
+      "字节": 548,
+      "SHA256": "ab72648330f25dea9e8832d530e31aba3a081e7ba82780e4a9a160e7a9685c8d"
     },
     {
       "路径": "README.md",
-      "字节": 14307,
-      "SHA256": "38dde4e7524604aa103caefab0fe3b6024baee171ef4b2a8334e7c6a414171a1"
-    },
-    {
-      "路径": "__pycache__/build_split_practice.cpython-312.pyc",
-      "字节": 22216,
-      "SHA256": "92f2c48a05253f4bdcf445dd82060ac52e64f4fa9e19589a3a76e5323d30326d"
-    },
-    {
-      "路径": "bookmark_pdfs.py",
-      "字节": 5743,
-      "SHA256": "9d054b90043c6a62b959081cc6ef895d63e3304209973b496bf636d9d90a0b74"
-    },
-    {
-      "路径": "build_interactive_html.py",
-      "字节": 16349,
-      "SHA256": "1a23016e1028d1cafb3186a42ba146132ec3347f0d66b873a0d8222d511448bd"
-    },
-    {
-      "路径": "build_split_practice.py",
-      "字节": 19859,
-      "SHA256": "73d9ff54c6e8574785acd65d2e8d9c737fe9a734fc8a78836c782f3350f822e9"
-    },
-    {
-      "路径": "check_pdf.py",
-      "字节": 3533,
-      "SHA256": "b8950c5c40e99e60858f3d933783fc56a95de79ba9f08b06962256afb301c876"
+      "字节": 14627,
+      "SHA256": "5559523459b88bc015aa8ebd4cabe45d2a3027a3beca42ffe957acc4e24250cf"
     },
     {
       "路径": "docs/archive/deep_audit.py",
@@ -227,6 +202,31 @@
       "路径": "docs/archive/集中排查总报告.json",
       "字节": 8743,
       "SHA256": "e4d2825b846c469d64fc34c1bd5113bd428f7649c909de9ebd33cee3cc7fe738"
+    },
+    {
+      "路径": "docs/历史归档/HTML结构核对.json",
+      "字节": 292,
+      "SHA256": "ac5741a7404aec9016621d45548d3a3f23ddf8e55a71ce6f1a4de7e85cce8e8c"
+    },
+    {
+      "路径": "docs/历史归档/PDF核对.json",
+      "字节": 1625,
+      "SHA256": "ea9d61734bdbf11b60b0d8f19f8d063bc1e80cd8585e7fa20c94b64003df659c"
+    },
+    {
+      "路径": "docs/历史归档/习题表述修订与定语从句扩充记录_2026-10-11.md",
+      "字节": 2046,
+      "SHA256": "5019c21a210e2eb687a4ece34541bbad606262c91ba7bf1ded6cab74058dfa9d"
+    },
+    {
+      "路径": "docs/历史归档/修订明细.json",
+      "字节": 38919,
+      "SHA256": "612ea011b5df2d28293701a1757d6990dc9ec2db73fafc3009765dc2d4af1cd1"
+    },
+    {
+      "路径": "docs/历史归档/源稿核对.json",
+      "字节": 578,
+      "SHA256": "27bb587dbda320705fbfe807e680514114b04793195b6eb75ffdbf979eeca903"
     },
     {
       "路径": "docs/附录_全书核心认知句法术语总索引.md",
@@ -267,16 +267,6 @@
       "路径": "docs/附录_高频不规则动词与学术词缀速查表.md",
       "字节": 10436,
       "SHA256": "1b0c6d9d132b1b32cf579bdd1f7c5a8639f3eba1be6d557ede07547de0e6d867"
-    },
-    {
-      "路径": "final_pdf_audit.py",
-      "字节": 1428,
-      "SHA256": "706f3c02f4d1fe8991b091684f1b7d08d3ad71d7e0432f6cc2f223aa1cbdad9f"
-    },
-    {
-      "路径": "generate_all_schemes.cjs",
-      "字节": 18674,
-      "SHA256": "8b9337cc6ee8858f192fd48ee014cd048a7b6de9896aaf4a3982290ca77dfd17"
     },
     {
       "路径": "output/pdf/四套新封面_2026-11-16/04_深色典藏/理论/三面展开_300dpi.png",
@@ -819,24 +809,64 @@
       "SHA256": "6fa2e5616f5a2fff8700721d3ead3f06404d73dc9af5d05d39566efceaa2a9d3"
     },
     {
-      "路径": "render_practice_html.cjs",
-      "字节": 21318,
-      "SHA256": "252c3e1aa3d198338e4f40dbbf8c6f56fda64e8de56f25f481257b3937ca710a"
+      "路径": "scripts/bookmark_pdfs.py",
+      "字节": 5750,
+      "SHA256": "b17591557e7c85c24e9857d7ee072e9bdf913bdf800107e9cfc27425ca492bac"
     },
     {
-      "路径": "render_practice_split.cjs",
-      "字节": 23328,
-      "SHA256": "cc75d460df0473cf3f156b468c2d0990d2fdeda894b7538dd7f6a18f96459707"
+      "路径": "scripts/build_interactive_html.py",
+      "字节": 16356,
+      "SHA256": "6c5cb2554366f329b634cbeed79be905b3009540586a733049b1e902f86f9bb5"
     },
     {
-      "路径": "render_theory_html.cjs",
-      "字节": 35887,
-      "SHA256": "0cdc262b304e348e365a1969f90c3b80b23b43f4ac8d21ee77cb5901474fad9f"
+      "路径": "scripts/build_split_practice.py",
+      "字节": 19890,
+      "SHA256": "449c04ba70b7287d7fe649881c5d720a1615430b505d7c6a96037fe6f48abe96"
     },
     {
-      "路径": "sync_final_toc.cjs",
-      "字节": 3299,
-      "SHA256": "74b1ced58e520c5375dcabc5f856e24eebc45cba04bca8fc1dc948af468ef124"
+      "路径": "scripts/check_pdf.py",
+      "字节": 3540,
+      "SHA256": "3f0540911f04d00e6fe54df21e313d51d59b7e6812b44730473b4082d5b7d0dc"
+    },
+    {
+      "路径": "scripts/final_pdf_audit.py",
+      "字节": 1463,
+      "SHA256": "67f47a7304ed874c3d728fba67ce1db2785034af27223d0d236b31d881bd6687"
+    },
+    {
+      "路径": "scripts/generate_all_schemes.cjs",
+      "字节": 18694,
+      "SHA256": "02a418880cd454ec503438f795492d9096d28f01ae0c53fcdf06c902a745085b"
+    },
+    {
+      "路径": "scripts/render_practice_html.cjs",
+      "字节": 21338,
+      "SHA256": "840bd0e6f78ab5e9385ffa3a284a33f0fb35d954ad594f4540211f03c0ae2085"
+    },
+    {
+      "路径": "scripts/render_practice_split.cjs",
+      "字节": 23348,
+      "SHA256": "eb586af0af85f4e5938a32a2d6b0370dced9d7c22a18ea2ffd5c13dd7cce72af"
+    },
+    {
+      "路径": "scripts/render_theory_html.cjs",
+      "字节": 35907,
+      "SHA256": "07d6fe28fad8fc3dba0a15bb76b9ef53df6736ae277dcdec4218902d2d459dc1"
+    },
+    {
+      "路径": "scripts/sync_final_toc.cjs",
+      "字节": 3325,
+      "SHA256": "d8c656e38f4e727c4f320ad5f81857f2c495c866e5942f9ea6bdf14660d44e27"
+    },
+    {
+      "路径": "scripts/恢复全部方案书签.py",
+      "字节": 6237,
+      "SHA256": "9f55c24eae6072eeec80b9dfd3e70ccfa565b1d090870a622934b81e68eb207f"
+    },
+    {
+      "路径": "scripts/核验精简项目.py",
+      "字节": 1562,
+      "SHA256": "17e09cc97d280ee1da42675399b1d195f87c51b1f62e25ba1571448f4dd1dd3f"
     },
     {
       "路径": "tmp/pdfs/mathjax.js",
@@ -985,38 +1015,13 @@
     },
     {
       "路径": "交接文档_排版接续与工程规范.md",
-      "字节": 13113,
-      "SHA256": "ed810a7611196bb2a50453106518f2fe8db4612dc130178a9102914daceaf27f"
-    },
-    {
-      "路径": "定稿打印版/多元配色修订版/HTML结构核对.json",
-      "字节": 292,
-      "SHA256": "ac5741a7404aec9016621d45548d3a3f23ddf8e55a71ce6f1a4de7e85cce8e8c"
-    },
-    {
-      "路径": "定稿打印版/多元配色修订版/PDF核对.json",
-      "字节": 1625,
-      "SHA256": "ea9d61734bdbf11b60b0d8f19f8d063bc1e80cd8585e7fa20c94b64003df659c"
+      "字节": 13072,
+      "SHA256": "0de1899b620483f57f6242618bc0bb8d07d473ff284fabc63d187e2b9d850662"
     },
     {
       "路径": "定稿打印版/多元配色修订版/colorize.cjs",
       "字节": 11723,
       "SHA256": "8b03938f568a681764aae5b991d60dc7b7d94df9cb1467528ad57aeae3fd942c"
-    },
-    {
-      "路径": "定稿打印版/多元配色修订版/习题表述修订与定语从句扩充记录_2026-10-11.md",
-      "字节": 2046,
-      "SHA256": "5019c21a210e2eb687a4ece34541bbad606262c91ba7bf1ded6cab74058dfa9d"
-    },
-    {
-      "路径": "定稿打印版/多元配色修订版/修订明细.json",
-      "字节": 38919,
-      "SHA256": "612ea011b5df2d28293701a1757d6990dc9ec2db73fafc3009765dc2d4af1cd1"
-    },
-    {
-      "路径": "定稿打印版/多元配色修订版/源稿核对.json",
-      "字节": 578,
-      "SHA256": "27bb587dbda320705fbfe807e680514114b04793195b6eb75ffdbf979eeca903"
     },
     {
       "路径": "定稿打印版/多元配色修订版/英语认知句法理论全书（排版版）.html",
@@ -1224,11 +1229,6 @@
       "SHA256": "67a98f2328a376af49261fa966543219217a30f0345e68afce8e25187629ca72"
     },
     {
-      "路径": "恢复全部方案书签.py",
-      "字节": 6230,
-      "SHA256": "2ec8cb7b05e9a199fdcfa7088744f0d3d4076e574a6003497b367e3277fa3d5a"
-    },
-    {
       "路径": "排版成品/page-map.json",
       "字节": 3205,
       "SHA256": "9ded24b32413f0ebbc09c1ba794b6e33b2b798a45ebbed9eac16274d35bf1093"
@@ -1335,13 +1335,8 @@
     },
     {
       "路径": "推送文档.md",
-      "字节": 12975,
-      "SHA256": "556dd0fc16cd3315276a925f360769f652b0f9d27546b8aeaca43af01ddb2f97"
-    },
-    {
-      "路径": "核验精简项目.py",
-      "字节": 1555,
-      "SHA256": "6fc3f498aebfd7ec08f83285ab41afabfff9552393be422ed449ae9902452716"
+      "字节": 14312,
+      "SHA256": "9d42ca79dae009b6620f0f402873fb0b61d8ac73d9ad1052c84233e506f6a5bd"
     },
     {
       "路径": "英语认知句法理论全书（排版版）.html",
@@ -1390,13 +1385,13 @@
     },
     {
       "路径": "重建两册.ps1",
-      "字节": 2087,
-      "SHA256": "c8a434f0e3576f732ceadea9549d13d0ba4211d6f89d4bcd061c536905a8341f"
+      "字节": 2425,
+      "SHA256": "9979405500d476f3b6e2bbea4a0448080911ffa10a02450b62f478cbf418b474"
     },
     {
       "路径": "重建两册.sh",
-      "字节": 3101,
-      "SHA256": "0ae2247a60203c74de0ebb83c122af7a72051213627829f07f7bd5fb3d4423fa"
+      "字节": 3189,
+      "SHA256": "0c4b1ec32c77b9346742ea6365af139dc7cf6a71d9327561a86e441d4ac9211d"
     }
   ]
 }

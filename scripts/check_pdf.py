@@ -3,7 +3,7 @@ from pathlib import Path
 from pypdf import PdfReader
 import re, json, unicodedata
 
-root = Path(__file__).resolve().parent
+root = Path(__file__).resolve().parent.parent
 out = root / '排版成品'
 result = {}
 

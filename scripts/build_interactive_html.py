@@ -6,7 +6,7 @@ writing area into an auto-saved interactive textarea with a fixed top progress t
 from pathlib import Path
 import re
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / '排版成品/英语认知句法练习全书（排版版）.html'
 OUT = ROOT / '排版成品/英语认知句法练习全书（在线无纸化交互版）.html'
 
