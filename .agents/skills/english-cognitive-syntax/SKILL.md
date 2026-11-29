@@ -1,13 +1,6 @@
 ---
 name: english-cognitive-syntax
-description: >-
-  Systematic tutor and analytical engine based on the 10-part English Cognitive Syntax framework
-  (PCCM phrase chunking, argument constructions, prepositional chains, encoding/decoding engines,
-  Gaokao/academic writing, real-time listening/speaking, C-E translation, and 9 function-word/valency toolboxes).
-  Use this skill whenever the user wants to systematically learn English grammar or syntax theory,
-  dissect or parse English sentences and long/complex passages, break down English knowledge points
-  or confusing vocabulary/prepositions/conjunctions/comparatives, diagnose Chinglish or sentence errors,
-  upgrade English writing or C-E/E-C translation, or practice with AI-generated targeted drills.
+description: "英语认知句法系统导学与知识点拆解引擎（涵盖10篇核心理论与9大功能词/配价工具箱）。当用户要求系统学习英语语法或句法理论、拆解英文长难句与篇章结构、辨析英语知识点/介词/连词/非谓语/从句/比较级、批改润色中式英语、进行中英互译（高考/四六级/考研/雅思托福/学术论文），或需要生成针对性英语练习题时必须触发。Systematic tutor and parser for English cognitive syntax, sentence deconstruction, grammar/vocabulary breakdown, writing upgrade, and targeted drills."
 ---
 
 # 英语认知句法学习与知识点拆解系统 (English Cognitive Syntax Tutor)
@@ -31,27 +24,31 @@ description: >-
 
 ---
 
-## 二、 渐进式检索与知识模块路由（先查后讲，零猜测）
+## 二、 双模自适应检索机制（兼容本地 Agent 与豆包/云端无脚本环境）
 
-切勿一次性读取全部参考文件。请优先运行检索脚本定位精确章节或词条，再用 `read_file` 读取对应单文件模块（所有模块均已优化至单次完整读取阈值内，零截断）：
+切勿一次性读取全部 28 个参考文件，请根据当前运行环境自动选择以下检索方式，再按需读取对应的单文件模块（所有模块均已控制在 `< 46 KB` 且 `< 800 行` 内，单次读取零截断）：
 
-### 1. 极速命令行检索脚本
+### 模式 A：本地终端环境（WorkBuddy / Antigravity / Claude Code / Codex / Cursor 等）
 
-使用 [query_theory.py](./scripts/query_theory.py) 秒级定位理论章节、概念或功能词/动词配价：
+若当前环境支持执行 Shell/Python 命令，优先调用本技能目录下的 [query_theory.py](./scripts/query_theory.py)（设 `<SKILL_DIR>` 为当前 `SKILL.md` 所在文件夹路径）：
 
 ```bash
 # 1) 按章节编号提取完整理论原文（如 2.4、4.2.2、5.2、9.6、附七.1、附录九）
-python3 .agents/skills/english-cognitive-syntax/scripts/query_theory.py --section "4.2.2"
+python3 "<SKILL_DIR>/scripts/query_theory.py" --section "4.2.2"
 
 # 2) 查具体英文词条（介词/连词/疑问词/同形词/动词配价/名词化/比较级，优先命中第10篇工具箱）
-python3 .agents/skills/english-cognitive-syntax/scripts/query_theory.py --word "explain"
+python3 "<SKILL_DIR>/scripts/query_theory.py" --word "explain"
 
 # 3) 多关键词全文与标题检索（如 "独立主格 伴随"、"花园幽径"、"主位推进"）
-python3 .agents/skills/english-cognitive-syntax/scripts/query_theory.py --search "独立主格"
+python3 "<SKILL_DIR>/scripts/query_theory.py" --search "独立主格"
 
 # 4) 浏览或过滤全书四级目录树
-python3 .agents/skills/english-cognitive-syntax/scripts/query_theory.py --toc "介词"
+python3 "<SKILL_DIR>/scripts/query_theory.py" --toc "介词"
 ```
+
+### 模式 B：云端技能包 / 网页端知识库环境（豆包 Doubao / 扣子 Coze / Claude Web / ChatGPT 等）
+
+若当前环境**不支持运行本地 Python 脚本**，请跳过脚本调用，**直接按下方「模块化参考库按需路由表」读取 `./references/` 中对应的 `.md` 文件**；如需精确定位子章节行号，先查阅 [00_全局导航与章节索引.md](./references/00_全局导航与章节索引.md)。
 
 ### 2. 模块化参考库按需路由表
 

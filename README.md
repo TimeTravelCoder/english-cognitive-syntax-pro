@@ -1,87 +1,72 @@
-# 英语认知句法体系 · AI 学习与拆解专用 Skill 分支 (`english-cognitive-syntax`)
+# 英语认知句法体系 · 全平台通用 AI Skill 分支 (`english-cognitive-syntax`)
 
-> 本分支（`skill`）为 **《英语认知句法理论全书》（10 篇核心理论 + 附录一至九全景工具箱）** 的纯净轻量化 **AI Skill 专享分支**。已移除全部排版工程脚本、印刷 PDF/HTML 与封面资产，仅保留开箱即用的 `.agents/skills/english-cognitive-syntax/` 技能包与必要说明文档。
-
----
-
-## 一、 核心能力与五大使用场景
-
-加载本 Skill 后，AI 助手将严格遵循**向心短语组块（PCCM）、限定谓语唯一宪法、右分支修饰拓扑与语法隐喻压缩**四大底层准则，提供五种交互工作流：
-
-1. **系统学习英语理论（闯关导学）**：按 **A 类（高考拔高）** / **B 类（四六级·考研·雅思托福）** / **C 类（科研学术与双语工作）** 三条通关路线渐进式导学，用“认知直觉 + 最小正误对比组（`*` vs `✅`）+ 随堂微测”替代死记硬背。
-2. **长难句深度拆解（D0–D3 四阶解剖）**：按 `标点边界预扫 → 穿透介词链提取主句核心骨架 → 右向修饰依附拓扑树 → 名词化解压与竹节顺译` 四步精准拆解任意复杂英文长句，并萃取可复用高分句模。
-3. **英语知识点 / 易混词五维溯源**：结合正文模型与第 10 篇九大工具箱（133 介词、60 疑问词、88 连词、18 同形词、24 组易错名词化、动词配价红线、学术 Hedging 刻度、比较级全景构式），从认知图式、配价约束、中式红线与语体分层深度剖析任意语法点或词汇。
-4. **病句排雷、写作升格与中英双向互译**：对照 R1–R10 十大句法红线与六类错因，提供“基础合规版 → 进阶右分支版 → 高阶名词化/动作显影版”三阶重构。
-5. **AI 实时靶向出题与批改闭环**：无需静态题库，根据当前学习章节或薄弱点实时生成梯度练习并在作答后逐题溯源批改。
+> 本分支（`skill`）为 **《英语认知句法理论全书》（10 篇核心理论 + 附录一至九全景工具箱）** 的纯净轻量化 **全平台 AI Skill 专享分支**。全面适配 **WorkBuddy、豆包（Doubao）、Antigravity、Claude Code、OpenAI Codex、Cursor、扣子（Coze）** 等本地智能体与云端知识库平台。
 
 ---
 
-## 二、 分支目录结构
+## 一、 全平台一键接入指南（WorkBuddy / 豆包 / Antigravity / Claude / Codex）
+
+### 1. 一键自动部署与生成豆包导入包（最省心）
+
+在 `skill` 分支根目录下运行内置脚本 [`install_skill.sh`](./install_skill.sh)：
+
+```bash
+bash ./install_skill.sh
+```
+
+该脚本会自动完成两件事：
+1. **自动识别你电脑上已安装的本地 AI 客户端**（如 **WorkBuddy** `~/.workbuddy/skills/`、**Antigravity** `~/.gemini/config/skills/`、**Claude Code** `~/.claude/skills/`、**Codex** `~/.codex/skills/`、**Cursor** `~/.cursor/skills/`），将 `english-cognitive-syntax` 同步安装到位；
+2. **自动生成纯净 UTF-8 技能压缩包** `dist/english-cognitive-syntax.zip`（剔除 `.DS_Store` 与 `__MACOSX` 隐藏文件），可直接拖入**豆包桌面端**或云端平台。
+
+> 也可指定单一目标，例如仅安装到 WorkBuddy：`bash ./install_skill.sh --workbuddy`；仅生成豆包 ZIP 包：`bash ./install_skill.sh --zip`。
+
+---
+
+### 2. 各大平台具体使用方式
+
+| 平台名称 | 接入方式 | 操作步骤 |
+| :--- | :--- | :--- |
+| **WorkBuddy** | 全局或项目级直读 | 运行 `bash ./install_skill.sh --workbuddy` 安装至 `~/.workbuddy/skills/english-cognitive-syntax`（或复制到项目 `.workbuddy/skills/`），对话输入“带我学英语认知句法”或“拆解这句长难句”即可自动触发。 |
+| **豆包（Doubao PC 客户端）** | 上传 `.zip` 技能包 | 1. 运行 `bash ./install_skill.sh --zip` 生成 `dist/english-cognitive-syntax.zip`；<br>2. 打开豆包桌面端 → 进入 **「技能 / 我的技能」** → 点击 **「新建 / 上传技能」**，拖入该 `.zip` 即可一键识别 `SKILL.md` 与全部 28 个理论参考模块。 |
+| **豆包（网页版 / App 智能体） / 扣子 Coze** | 人设指令 + Markdown 知识库 | 1. 新建豆包智能体，将 [`SKILL.md`](./.agents/skills/english-cognitive-syntax/SKILL.md) 正文粘贴进 **「人设与回复逻辑」**；<br>2. 将 `references/` 目录下的 `.md` 模块批量上传至智能体 **「知识库」**（纯 Markdown 层级切片精度最高，零 PDF 乱码）。 |
+| **Antigravity (AGY)** | 工作区自动识别 / 全局技能 | 打开本仓库即自动加载 `.agents/skills/english-cognitive-syntax/`；全局使用运行 `bash ./install_skill.sh --antigravity`。 |
+| **Claude Code / Codex / Cursor** | 标准 Agent Skills 目录 | 运行 `bash ./install_skill.sh` 自动同步至 `~/.claude/skills/`、`~/.codex/skills/`、`~/.cursor/skills/`；网页版 Claude Projects / ChatGPT Projects 同样可上传 `SKILL.md` + `references/*.md`。 |
+
+---
+
+## 二、 核心能力与五大使用场景
+
+加载本 Skill 后，无论在本地终端 Agent（自动启用 Python 秒级查词脚本加速）还是在豆包等云端无脚本环境（自动切换纯文档路由直读），均提供统一的高标准认知句法服务：
+
+1. **系统学习英语理论（闯关导学）**：按 **A 类（高考拔高）** / **B 类（四六级·考研·雅思托福）** / **C 类（科研学术与双语工作）** 三条通关路线渐进导学，以“认知直觉 + 最小正误对比组（`*` vs `✅`）+ 随堂微测”替代死记硬背。
+2. **长难句深度拆解（D0–D3 四阶解剖）**：按 `标点边界预扫 → 穿透介词链提取主句核心骨架 → 右向修饰依附拓扑树 → 名词化解压与竹节顺译` 四步拆解任意复杂长句，并萃取可复用高分句模。
+3. **英语知识点 / 易混词五维溯源**：联动正文与第 10 篇九大工具箱（133 介词、60 疑问词、88 连词、18 同形词、24 组易错名词化、动词配价红线、学术 Hedging 刻度、比较级全景构式），从认知图式、配价约束、中式红线与语体分层深度剖析。
+4. **病句排雷、写作升格与中英双向互译**：对照 R1–R10 十大句法红线与六类错因，输出“基础合规版 → 进阶右分支版 → 高阶名词化/动作显影版”三阶重构。
+5. **AI 实时靶向出题与批改闭环**：按所学模型实时生成梯度练习，待作答后逐题溯源认知错因。
+
+---
+
+## 三、 分支极简文件结构
 
 ```text
 .
-├── .agents/
-│   └── skills/
-│       └── english-cognitive-syntax/
-│           ├── SKILL.md                  # Skill 主指令文件（渐进式加载路由 + 五大教学拆解 SOP）
-│           ├── scripts/
-│           │   └── query_theory.py       # 零依赖 Python 章节/功能词/配价极速检索工具
-│           └── references/               # 10 篇理论 + 附录一至九模块化知识库（共 28 个单次可读 Markdown）
-│               ├── 00_全局导航与章节索引.md
-│               ├── 01_体系总纲与学习路径.md
-│               ├── 02A–02E (第2篇：短语组块、非限定、构式、时体情态、疑问、一致、比较、标点)
-│               ├── 03A–03B (第3篇：介词意象图式、名词配价锁死、右向组装与断链瘦身)
-│               ├── 04A–04D (第4篇：四大基础造句模型、名词化与关系动词、右分支伴随、语篇语步)
-│               ├── 05A–05B (第5篇：D0–D3 长难句逆向解码、阅读六大题型、篇章图谱与花园幽径消歧)
-│               ├── 06A–06B (第6篇：高考应用文、读后续写三维动作链与马丁评价理论)
-│               ├── 07A–07C (第7篇：口语 P0–P4 实时编码、韵律意群、听力预测解码与训练诊断)
-│               ├── 08_跨学科高阶句法_科研工程流与语料库实证.md
-│               ├── 09_中英互译_双向认知转换与十大红线.md
-│               └── 10A–10F (第10篇工具箱：附录一至附录九全景词表、配价红线与高阶例句库)
-├── README.md                             # 本分支使用与安装指南
-└── 推送文档.md                            # Git 全中文提交与远程推送登记档案
+├── .agents/skills/english-cognitive-syntax/
+│   ├── SKILL.md                     # 双模自适应主指令（中英双语触发元数据 + 28模块路由 + 5大SOP）
+│   ├── scripts/
+│   │   └── query_theory.py          # 本地 Agent 极速检索脚本（支持 --section / --word / --search / --toc）
+│   └── references/                  # 10 篇理论 + 附录一至九模块化知识库（共 28 个单次可读 Markdown）
+│       ├── 00_全局导航与章节索引.md
+│       ├── 01_体系总纲与学习路径.md
+│       ├── 02A–02E (第2篇：短语组块、非限定、构式、时体情态、疑问、一致、比较、标点)
+│       ├── 03A–03B (第3篇：介词意象图式、名词配价锁死、右向组装与断链瘦身)
+│       ├── 04A–04D (第4篇：四大基础造句模型、名词化与关系动词、右分支伴随、语篇语步)
+│       ├── 05A–05B (第5篇：D0–D3 长难句逆向解码、阅读六大题型、篇章图谱与花园幽径消歧)
+│       ├── 06A–06B (第6篇：高考应用文、读后续写三维动作链与马丁评价理论)
+│       ├── 07A–07C (第7篇：口语 P0–P4 实时编码、韵律意群、听力预测解码与训练诊断)
+│       ├── 08_跨学科高阶句法_科研工程流与语料库实证.md
+│       ├── 09_中英互译_双向认知转换与十大红线.md
+│       └── 10A–10F (第10篇工具箱：附录一至附录九全景词表、配价红线与高阶例句库)
+├── install_skill.sh                 # 多平台一键安装（WorkBuddy/AGY/Claude/Codex）与豆包 ZIP 打包脚本
+├── README.md                        # 全平台接入与使用指南
+└── 推送文档.md                       # Git 全中文提交与远程推送登记档案
 ```
-
----
-
-## 三、 快速启用与安装方式
-
-### 1. 项目内直接使用（自动识别）
-在 **Antigravity**（以及支持 `.agents/skills/` 规范的智能体环境）中打开本仓库（处于 `skill` 分支），系统会自动发现并挂载 `english-cognitive-syntax` 技能，直接对话即可触发：
-- *“按 B 类考研/雅思路线带我从第 2 篇开始学认知句法”*
-- *“帮我用 D0–D3 法拆解这句英文长难句：...”*
-- *“帮我深度拆解独立主格和分词伴随状语的区别，并出 3 道排雷题考我”*
-- *“帮我检查这句英文有没有中式配价红线，并升格为学术论文语体：...”*
-
-### 2. 安装为全局 Skill（跨任意工作区随时调用）
-若希望在电脑上的任何项目中随时召唤该英语学习与拆解助手，可将技能目录软链接或复制到全局配置目录：
-
-```bash
-mkdir -p ~/.gemini/config/skills
-cp -R ".agents/skills/english-cognitive-syntax" ~/.gemini/config/skills/
-```
-
-### 3. 命令行直接速查理论与词条
-也可直接在终端调用内置零依赖检索脚本查阅理论小节或功能词配价：
-
-```bash
-# 按小节号提取理论原文
-python3 .agents/skills/english-cognitive-syntax/scripts/query_theory.py --section "4.4"
-
-# 检索具体英文词条（介词/连词/同形词/动词配价/比较级）
-python3 .agents/skills/english-cognitive-syntax/scripts/query_theory.py --word "explain"
-
-# 多关键词全文检索
-python3 .agents/skills/english-cognitive-syntax/scripts/query_theory.py --search "花园幽径"
-```
-
----
-
-## 四、 仓库分支导航
-
-| 分支名称 | 核心定位与保留内容 |
-| :--- | :--- |
-| **`skill`（当前分支）** | **纯轻量化 AI Skill 专享分支**：仅保留 `.agents/skills/english-cognitive-syntax/`（10 篇理论 + 附录一至九模块化 Markdown 与检索脚本），零 PDF/排版工程冗余，专用于 AI 伴学、长句解剖与实时靶向训练 |
-| `理论精简分支` | 双册排版成品与唯一源稿定稿分支（含理论全书、练习全书、8 套配色 PDF、题解分离版、在线交互版与 15 套封面） |
-| `feat/practice-curriculum-overhaul` | 练习册课程体系重铸分支 |
-| `main` | 全量增补基线主干分支 |
