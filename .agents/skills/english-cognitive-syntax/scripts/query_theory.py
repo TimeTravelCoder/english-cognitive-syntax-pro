@@ -83,7 +83,7 @@ def cmd_word(word: str):
             if re.match(r"^#{1,4}\s+", line):
                 cur_h = line.strip()
             elif rx_code.search(line) or rx_bold.search(line):
-                priority = 0 if p.name.startswith("10") else 1
+                priority = 0 if p.name.startswith("11") else 1
                 hits.append((priority, p.name, idx, cur_h, line.strip()))
 
     if not hits:
