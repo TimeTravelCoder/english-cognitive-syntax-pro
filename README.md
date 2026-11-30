@@ -113,10 +113,13 @@ AI 会先确认你的目标路线（**A 类高考拔高** / **B 类四六级·�
 > - `我想备战考研英语阅读和写作（B类路线），请按英语认知句法体系帮我制定学习计划，并先带我学第 2 篇的 PCCM 短语向心组块模型。`
 > - `带我系统学习第 3 篇“介词修饰链”，重点讲清串联挂接和并联挂接的区别，讲完出 3 道题考我。`
 
-### 2. 英文长难句深度拆解（D0–D3 四阶括号解剖法）
-严格执行 **D0 标点切口预扫 → D1 穿透介词链提取唯一限定谓语主干 → D2 右向修饰依附中心词（Head）拓扑表 → D3 名词化解压、竹节顺译与高分句模萃取**：
-> - `请用认知句法 D0–D3 四阶解剖法拆解这句长难句，标明每个介词短语和非谓语分别挂在哪个中心词上，并提炼可复用的写作句型：[粘贴英文长句]`
-> - `这句话我读到一半卡壳了（好像有花园幽径陷阱或比较省略），帮我用第 5 篇和附录七的模型拆开讲透：[粘贴英文句子]`
+### 2. 粘贴单句 & 上传多格式试卷（PDF / Word / MD / TXT / 图片）长难句精拆
+同时支持**直接复制粘贴句子**与**整份上传高考/四六级/考研/雅托试卷或英文文献（`.pdf` / `.docx` / `.doc` / `.md` / `.txt` / 扫描拍照卷）**：
+- **整卷自动雷达快筛**：上传试卷后自动扫描全卷句子复杂度，输出 **《全卷核心长难句与句法考点雷达表》**（标明篇目定位、词数与难点标签），并联动阅读选项/完形/语法填空设空点破命题设坑切口；
+- **单句 D0–D3 四阶解剖**：严格执行 **D0 标点切口预扫 → D1 穿透介词链提取唯一限定谓语主干 → D2 右向修饰依附中心词（Head）拓扑表 → D3 名词化解压、竹节顺译与高分句模萃取**：
+> - `【粘贴单句】请用认知句法 D0–D3 四阶解剖法拆解这句长难句，标明每个介词短语和非谓语分别挂在哪个中心词上，并提炼可复用的写作句型：[粘贴英文长句]`
+> - `【上传整份 PDF/Word/MD/TXT 试卷】我上传了一套英语真题卷，请先用认知句法雷达扫描全卷最难的 Top 8 长难句列表，再逐句做 D0–D3 深度拆解，并指出题目是怎么利用这些长难句设坑的。`
+> - `【指定试卷某篇】请帮我精拆刚上传的这份 Word/PDF 试卷里“阅读理解 C 篇”的所有长难句和对应题眼。`
 
 ### 3. 语法点 / 易混词 / 功能词五维认知溯源
 联动正文与第 11 篇九大工具箱，从 **①认知意象图式 → ②句法配价锁死公式 → ③中式英语高危红线（`*`） → ④语体与考频刻度（`★/★★/★★★`） → ⑤一题验真** 五步彻底讲透：
@@ -176,9 +179,9 @@ AI 会先确认你的目标路线（**A 类高考拔高** / **B 类四六级·�
 
 ---
 
-## 六、 本地命令行极速检索引擎（`query_theory.py`）
+## 六、 本地命令行极速检索与多格式试卷扫描引擎
 
-除交由 AI 自动调用外，学习者也可直接在终端运行零依赖 Python 脚本秒级查词、查语法或提取章节：
+除交由 AI 自动调用外，学习者也可直接在终端运行内置的两款零依赖 Python 工具：
 
 ```bash
 # 1. 按章节编号提取完整 Markdown 理论原文（支持节号或附录号，如 2.4、4.4、10.2、附六.6、附录七）
@@ -190,8 +193,8 @@ python3 skills/english-cognitive-syntax/scripts/query_theory.py --word "explain"
 # 3. 多关键词跨篇章全文与标题精准检索（空格分隔多关键词）
 python3 skills/english-cognitive-syntax/scripts/query_theory.py --search "独立主格 伴随"
 
-# 4. 浏览或正则过滤全书四级章节目录树
-python3 skills/english-cognitive-syntax/scripts/query_theory.py --toc "比较|名词化"
+# 4. 【多格式试卷长难句雷达】一键扫描 PDF / Word(.docx/.doc) / Markdown / TXT 试卷中的高难度长难句
+python3 skills/english-cognitive-syntax/scripts/extract_exam_sentences.py --file "真题试卷.pdf" --mode radar --top 10
 ```
 
 ---
@@ -202,12 +205,13 @@ python3 skills/english-cognitive-syntax/scripts/query_theory.py --toc "比较|�
 
 ```text
 english-cognitive-syntax-pro (branch: skill)
-├── english-cognitive-syntax.zip          # ★ 现成标准技能压缩包（465KB，免敲命令直接拖入豆包/Claude/WorkBuddy）
+├── english-cognitive-syntax.zip          # ★ 现成标准技能压缩包（免敲命令直接拖入豆包/Claude/WorkBuddy）
 ├── skills/                               # ★ 非隐藏可见源码主目录（Mac访达/Windows资源管理器直接可见）
 │   └── english-cognitive-syntax/
-│       ├── SKILL.md                      # 双模自适应核心指令（中英双语触发元数据 + 模块路由 + 5大SOP）
+│       ├── SKILL.md                      # 双模自适应核心指令（含粘贴单句与多格式试卷解析工作流）
 │       ├── scripts/
-│       │   └── query_theory.py           # 零依赖章节/词条/配价极速检索 CLI
+│       │   ├── query_theory.py           # 零依赖章节/词条/配价极速检索 CLI
+│       │   └── extract_exam_sentences.py # 零依赖多格式试卷(PDF/Word/MD/TXT)提取与长难句复杂度雷达
 │       └── references/                   # 11 篇理论 + 附录一至九模块化知识库（00–11F 共 31 个文件）
 ├── .agents/
 │   └── skills.json                       # Antigravity 工作区自动挂载配置（指向 ./skills，零重复文件）

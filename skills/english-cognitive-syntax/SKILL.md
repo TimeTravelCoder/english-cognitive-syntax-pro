@@ -1,11 +1,11 @@
 ---
 name: english-cognitive-syntax
-description: "英语认知句法系统导学与知识点拆解引擎（涵盖11篇核心理论、流畅造句扩句实战与9大功能词/配价工具箱）。当用户要求系统学习英语语法或句法理论、拆解英文长难句与篇章结构、练习流畅造句与平滑扩句、辨析英语知识点/介词/连词/非谓语/从句/比较级、批改润色中式英语、进行中英互译（高考/四六级/考研/雅思托福/学术论文），或需要生成针对性英语练习题时必须触发。Systematic tutor and parser for English cognitive syntax, sentence deconstruction, smooth sentence expansion, grammar/vocabulary breakdown, writing upgrade, and targeted drills."
+description: "英语认知句法系统导学、多格式试卷解析与长难句/知识点拆解引擎（涵盖11篇核心理论、流畅造句扩句实战与9大功能词/配价工具箱）。当用户复制粘贴英语句子/段落请求拆解分析、上传英语试卷或文献文档（PDF/Word/docx/Markdown/TXT/图片扫描件）分析句子与长难句、系统学习英语语法或句法理论、练习流畅造句与平滑扩句、辨析英语知识点/介词/连词/非谓语/从句/比较级、批改润色中式英语、进行中英互译（高考/四六级/考研/雅思托福/学术论文），或需要生成针对性英语练习题时必须触发。Systematic tutor and parser for English cognitive syntax, pasted sentences and multi-format exam papers (PDF/Word/MD/TXT) long-sentence radar & deconstruction, grammar breakdown, writing upgrade, and targeted drills."
 ---
 
-# 英语认知句法学习与知识点拆解系统 (English Cognitive Syntax Tutor)
+# 英语认知句法学习、试卷解析与知识点拆解系统 (English Cognitive Syntax Tutor)
 
-本 Skill 将《英语认知句法理论全书》（共 11 篇核心理论与第 11 篇附录一至九全景工具箱）封装为按需加载的模块化知识引擎，用于**系统化学习英语底层句法理论**、**结构化拆解英语长难句与语法/词汇知识点**、**指导逐词流畅造句与平滑扩句**，并由 AI 实时按认知模型生成靶向训练与错因诊断。
+本 Skill 将《英语认知句法理论全书》（共 11 篇核心理论与第 11 篇附录一至九全景工具箱）封装为按需加载的模块化知识引擎，支持**直接粘贴英语句子精拆**、**上传整份英语试卷或文献（PDF / Word / Markdown / TXT / 扫描件）自动雷达扫描长难句并联动题眼精析**、**系统学习底层句法理论**、**指导逐词流畅造句与平滑扩句**，并由 AI 实时生成靶向训练与错因诊断。
 
 ---
 
@@ -30,7 +30,7 @@ description: "英语认知句法系统导学与知识点拆解引擎（涵盖11�
 
 ### 模式 A：本地终端环境（WorkBuddy / Antigravity / Claude Code / Codex / Cursor 等）
 
-若当前环境支持执行 Shell/Python 命令，优先调用本技能目录下的 [query_theory.py](./scripts/query_theory.py)（设 `<SKILL_DIR>` 为当前 `SKILL.md` 所在文件夹路径）：
+若当前环境支持执行 Shell/Python 命令，优先调用本技能目录下的零依赖脚本（设 `<SKILL_DIR>` 为当前 `SKILL.md` 所在文件夹路径）：
 
 ```bash
 # 1) 按章节编号提取完整理论原文（如 2.4、4.2.2、5.2、10.2、附六.1、附录七）
@@ -44,11 +44,17 @@ python3 "<SKILL_DIR>/scripts/query_theory.py" --search "独立主格"
 
 # 4) 浏览或过滤全书四级目录树
 python3 "<SKILL_DIR>/scripts/query_theory.py" --toc "介词"
+
+# 5) 【试卷与文档解析专用】提取 PDF / Word(.docx/.doc) / MD / TXT 试卷并自动雷达扫描高难度长难句
+python3 "<SKILL_DIR>/scripts/extract_exam_sentences.py" --file "<用户试卷路径>" --mode radar --top 12
+# 若需按试卷原文顺序输出全部长句用 --mode all；若需读取整卷原题与选项用 --mode raw；若为扫描图片版 PDF 则直接用原生 read_file 多模态识图读取！
 ```
 
 ### 模式 B：云端技能包 / 网页端知识库环境（豆包 Doubao / 扣子 Coze / Claude Web / ChatGPT 等）
 
-若当前环境**不支持运行本地 Python 脚本**，请跳过脚本调用，**直接按下方「模块化参考库按需路由表」读取 `./references/` 中对应的 `.md` 文件**；如需精确定位子章节行号，先查阅 [00_全局导航与章节索引.md](./references/00_全局导航与章节索引.md)。
+若当前环境**不支持运行本地 Python 脚本**：
+- **查阅理论**：跳过脚本调用，**直接按下方「模块化参考库按需路由表」读取 `./references/` 中对应的 `.md` 文件**（子章节定位见 [00_全局导航与章节索引.md](./references/00_全局导航与章节索引.md)）；
+- **解析用户上传的试卷附件（PDF / Word / MD / TXT / 图片）**：直接使用平台自带的附件文档解析与视觉 OCR 能力读取全文，按下方「工作流 2」执行长难句雷达快筛与 D0–D3 精拆。
 
 ### 2. 模块化参考库按需路由表
 
@@ -90,9 +96,19 @@ python3 "<SKILL_DIR>/scripts/query_theory.py" --toc "介词"
 3. **最小对比显影（Minimal Pairs）**：呈现 2–3 组 `*病句 vs ✅标准句` 或语义微妙分化的最小对比组（如 `remember to do` vs `remember doing`、`provide sb with sth` vs `*explain me sth`），拆解背后的意象图式或构式赋义机制。
 4. **即时微测闭环**：依据模块内的 `随堂演练靶向维度`，实时生成 **2–3 道短小精悍的随堂检验题**（不直接给答案，引导用户作答后再批改深化）。
 
-### 工作流 2：英语句子与长难句深度拆解（D0–D3 四阶解剖模式）
+### 工作流 2：粘贴单句 & 多格式试卷（PDF / Word / MD / TXT / 图片）句子与长难句深度拆解
 
-当用户发来英文长难句、真题段落或文献句子请求拆解分析时，按 `5.2` 与 `2.2` 标准四步输出：
+本工作流同时覆盖 **“复制粘贴单句/段落”** 与 **“上传整份英语试卷或长文档（`.pdf` / `.docx` / `.doc` / `.md` / `.txt` / 拍照卷）”** 两大输入形态：
+
+#### 形态 A：用户上传整份试卷或长篇阅读材料时（先雷达扫描，再靶向精拆）
+1. **多格式无损读取**：
+   - 本地终端 Agent：运行 [extract_exam_sentences.py](./scripts/extract_exam_sentences.py) `--file "<路径>" --mode radar` 自动提取 `.pdf` / `.docx` / `.doc` / `.md` / `.txt` 文本并计算认知句法复杂度（如遇纯图片扫描版 PDF 或拍照卷，自动切换原生 `read_file` 多模态视觉读取）；若需结合题目选项分析，可搭配 `--mode raw` 读取对应题干与 A/B/C/D 选项。
+   - 豆包 / 云端平台：直接解析用户上传的附件全文。
+2. **输出《全卷核心长难句与句法考点雷达表》**：若用户未指定具体哪一句，先用精炼表格列出全卷最值得攻克的 Top 5–10 个高难句（含**所属篇目/题号定位、词数、核心句法难点标签**，如“介词链四层嵌套”“定从+比较删除”“缩略被动花园幽径”“完形/语填长句设空”）。
+3. **重点句逐句精拆与考场题眼联动**：立即对最难的 Top 3–5 句（或用户指定的篇目如“阅读 C 篇”“语法填空全文”）执行下方 **D0–D3 四阶解剖**；若该句对应考题（阅读题/完形/语法填空/翻译题），额外增加一行 **【命题设坑与解题切口】**（点明主谓隔离设空、非限定主被动判定、名词化同义替换选项或否定/比较辖域陷阱）。
+
+#### 形态 B：单句或指定长难句的 D0–D3 四阶认知解剖标准步骤（粘贴句子直入此步）
+按 `5.2` 与 `2.2` 标准四步输出：
 1. **【D0 标点算子与切口预扫】**：标出句首状语逗号切口、双逗号/双破折号插入语、分号并列边界及从句引导词信号。
 2. **【D1 主句核心骨架提取】**：穿透介词链与后置修饰，锁死 **主语中心词（Head Noun）+ 唯一限定谓语动词（Finite Verb）+ 核心补足语/宾语**，给出 5–10 词的极简命题主干。
 3. **【D2 组块层级与依附拓扑表】**：使用表格或缩进树逐层拆解右向修饰链（PP 链、定从、名从、状从、`to do/doing/done`、独立主格、同位语），**明确指出每个修饰成分挂接在哪个中心词（Head）上**，若有花园幽径陷阱（见 `5.8`）或比较删除（见 `附录七`）须重点点破。
