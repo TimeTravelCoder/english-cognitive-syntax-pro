@@ -271,7 +271,7 @@ def back(p, style, book):
         p.text(f'{j + 1:02}', x0, 177 + j * 13, 3, acc, 'Helvetica')
         p.text(s, x0 + 15, 177 + j * 13, 3.8, ink, 'Light')
     p.line(x0, 243, 184, 243, acc, 0.25)
-    p.text('10 篇 · 770 个独立作答区' if book else '11 篇 · 结构、意义、综合与工具总录', x0, 258, 3.7, ink, 'Song')
+    p.text('10 篇 · 776 个独立作答区' if book else '11 篇 · 结构、意义、综合与工具总录', x0, 258, 3.7, ink, 'Song')
     p.text('ENGLISH COGNITIVE SYNTAX', x0, 276, 2.5, title_col, 'Roman', spacing=0.25)
 
     p.c.restoreState()
@@ -308,7 +308,7 @@ def spine(p, style, book, width):
 
 
 def make_cover(file, style, book, spread):
-    sw = 21.3 if book else 20.1
+    sw = 21.5 if book else 20.4
     width = 420 + sw if spread else 210
     c = canvas.Canvas(str(file), pagesize=(width * mm, H * mm), pageCompression=1)
     c.setTitle('英语认知句法 · ' + ('练习全书' if book else '理论全书') + ' · ' + FAMILIES[style][0])
@@ -383,7 +383,7 @@ def main():
         w = float(page.mediabox.width) / mm
         h = float(page.mediabox.height) / mm
         book = '练习' in str(file)
-        sw = 21.3 if book else 20.1
+        sw = 21.5 if book else 20.4
         expected = (420 + sw) if '三面展开' in file.name else 210
         assert abs(w - expected) < 0.001 and abs(h - 297) < 0.001, (file, w, h)
         text = page.extract_text()
@@ -396,9 +396,9 @@ def main():
         '四套新封面 v5（12-15）/ 2026-11-30\n\n'
         '每套包括理论与练习双册，每册含前封 A4、三面展开的矢量 PDF 和 300dpi PNG。\n'
         '前封：210 × 297 mm。\n'
-        '理论展开：440.1 × 297 mm；书脊 20.1 mm（适配 80g 纸 393 页，共 11 篇含综合应用与附录一至九）。\n'
-        '练习展开：441.3 × 297 mm；书脊 21.3 mm（适配 80g 纸 418 页，共 10 篇，770 题）。\n'
-        '展开顺序：封底 / 书脊 / 前封。折线自左起位于 210 mm 和 230.1 / 231.3 mm。\n'
+        '理论展开：440.4 × 297 mm；书脊 20.4 mm（适配 80g 纸 399 页，共 11 篇含综合应用与附录一至九）。\n'
+        '练习展开：441.5 × 297 mm；书脊 21.5 mm（适配 80g 纸 421 页，共 10 篇，776 题）。\n'
+        '展开顺序：封底 / 书脊 / 前封。折线自左起位于 210 mm 和 230.4 / 231.5 mm。\n'
         'PDF 按 100% 实际大小打印；展开图需使用大于 A3 的纸张或卷筒纸。\n'
         '当前为净尺寸稿，无额外出血和裁切标记。满版印刷交由印店按设备要求加出血。\n'
         '书脊为按 80g 纸页数测算值，装订前按实测厚度微调。\n'
