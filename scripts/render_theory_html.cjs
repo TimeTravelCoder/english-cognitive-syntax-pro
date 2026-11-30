@@ -519,7 +519,7 @@ blockquote.practice{break-inside:avoid !important;page-break-inside:avoid !impor
 
         const c2 = row.cells[2];
 
-        const m0 = /第\s*(10|[1-9])\s*篇/.exec(c0?.textContent || '');
+        const m0 = /第\s*(1[01]|[1-9])\s*篇/.exec(c0?.textContent || '');
 
         if (m0 && !c0.querySelector('a')) {
 
@@ -531,7 +531,7 @@ blockquote.practice{break-inside:avoid !important;page-break-inside:avoid !impor
 
         if (c2 && !c2.querySelector('a')) {
 
-          c2.innerHTML = c2.innerHTML.replace(/练习第\s*(10|[1-9])\s*篇/, (full, ch) => {
+          c2.innerHTML = c2.innerHTML.replace(/练习第\s*(1[01]|[1-9])\s*篇/, (full, ch) => {
 
             linkedCount++;
 
@@ -567,7 +567,7 @@ blockquote.practice{break-inside:avoid !important;page-break-inside:avoid !impor
 
       const blockText = parent.closest('blockquote,p,li')?.textContent || '';
 
-      const chMatch = /练习(?:全书)?\s*第\s*(10|[1-9])\s*篇/.exec(blockText) || /^(\d+)\./.exec((blockText.match(/(\d+\.\d+)/) || [])[1] || '');
+      const chMatch = /练习(?:全书)?\s*第\s*(1[01]|[1-9])\s*篇/.exec(blockText) || /^(\d+)\./.exec((blockText.match(/(\d+\.\d+)/) || [])[1] || '');
 
       const defaultPracCh = chMatch ? chMatch[1] : null;
 
@@ -593,7 +593,7 @@ blockquote.practice{break-inside:avoid !important;page-break-inside:avoid !impor
 
       // 3a. Explicit book chapter references: 练习全书第X篇 / 练习第X篇 / 理论第X篇 / 本书第X篇
 
-      for (const m of text.matchAll(/(练习(?:全书)?|理论(?:全书)?|本书)\s*第\s*(10|[1-9])\s*篇/g)) {
+      for (const m of text.matchAll(/(练习(?:全书)?|理论(?:全书)?|本书)\s*第\s*(1[01]|[1-9])\s*篇/g)) {
 
         const isPrac = m[1].startsWith('练习');
 

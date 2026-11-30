@@ -34,6 +34,7 @@ ANSWER_HEADINGS = {
     '7': '## 7.6 参考答案与听说认知精解（第 1—30 题）',
     '8': '## 8.5 参考答案与跨学科精解',
     '9': '## 9.6 参考译文、多维评分标准与转换逻辑图解',
+    '10': '## 10.6 参考答案与流式造句精解',
 }
 
 
@@ -45,7 +46,7 @@ def split_markdown():
     chapters = parts[1:]
 
     q_chunks = [preamble]
-    a_chunks = ['# 英语认知句法练习全书（独立答案解析册）\n\n> 本册汇集全书第 1–9 篇全部参考答案、示范文本、评分标准与认知精解，与《英语认知句法练习全书（纯习题版）》1:1 镜面对照。\n\n']
+    a_chunks = ['# 英语认知句法练习全书（独立答案解析册）\n\n> 本册汇集全书第 1–10 篇全部参考答案、示范文本、评分标准与认知精解，与《英语认知句法练习全书（纯习题版）》1:1 镜面对照。\n\n']
 
     for ch in chapters:
         m = re.match(r'<h1 id="sec-(\d+)">([^<]+)</h1>', ch)
@@ -376,7 +377,7 @@ def main():
             'title': '英语认知句法练习全书（纯习题版）',
             'kicker': 'ENGLISH · COGNITIVE SYNTAX WORKBOOK',
             'sub': '模型训练 · 专项进阶 · 全书纯习题作答本',
-            'meta': f'共 9 篇 · {q_count} 道独立练习 · 配套《独立答案解析册》',
+            'meta': f'共 10 篇 · {q_count} 道独立练习 · 配套《独立答案解析册》',
             'withWorksheet': True,
             'pageMap': {},
         },
@@ -387,7 +388,7 @@ def main():
             'title': '英语认知句法练习全书（独立答案解析册）',
             'kicker': 'ENGLISH · COGNITIVE SYNTAX ANSWER KEY',
             'sub': '参考答案 · 示范文本 · 评分标准与认知精解',
-            'meta': '共 9 篇 · 1:1 镜面对照《纯习题版》',
+            'meta': '共 10 篇 · 1:1 镜面对照《纯习题版》',
             'withWorksheet': False,
             'pageMap': {},
         },

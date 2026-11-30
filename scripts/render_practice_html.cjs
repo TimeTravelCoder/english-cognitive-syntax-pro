@@ -171,7 +171,7 @@ const extraPrintCss = `mjx-container svg{max-width:100%;height:auto} mjx-contain
       const parent = node.parentElement;
       if (!parent || parent.closest('a,code,pre,svg,mjx-container,script,style,h1,h2,h3,h4,h5,h6,.toc,.cover,.subtopic-lead')) continue;
       const refs = /对应理论/.test(parent.closest('blockquote,p')?.textContent || '');
-      const re = /(理论|练习)(?:全书)?第\s*(10|[1-9])\s*篇|(理论|练习)全书\s*(\d+(?:\.\d+)+)\s*节?/g;
+      const re = /(理论|练习)(?:全书)?第\s*(1[01]|[1-9])\s*篇|(理论|练习)全书\s*(\d+(?:\.\d+)+)\s*节?/g;
       let matches = [...node.textContent.matchAll(re)].map(m => ({
         index: m.index,
         text: m[0],
@@ -207,7 +207,7 @@ const extraPrintCss = `mjx-container svg{max-width:100%;height:auto} mjx-contain
       if (!/理论全书/.test(table.querySelector('thead')?.textContent || '')) continue;
       for (const row of table.querySelectorAll('tbody tr')) {
         const cell = row.cells[0];
-        const m = /第\s*(10|[1-9])\s*篇/.exec(cell?.textContent || '');
+        const m = /第\s*(1[01]|[1-9])\s*篇/.exec(cell?.textContent || '');
         if (m) cell.innerHTML = `<a href="${files['理论']}#sec-${m[1]}">${cell.textContent}</a>`;
       }
     }

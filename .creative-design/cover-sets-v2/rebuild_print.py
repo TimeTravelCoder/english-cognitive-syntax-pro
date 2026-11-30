@@ -21,8 +21,8 @@ for i,family in enumerate(families,1):
             images=list(PdfReader(pdf).pages[0].images)
             biggest=max(images,key=lambda x:x.image.width*x.image.height)
             asset.write_bytes(biggest.data)
-        spine_mm = 20.0 if book == 'practice' else 19.2
-        spine_px = 76 if book == 'practice' else 73
+        spine_mm = 21.0 if book == 'practice' else 19.8
+        spine_px = 79 if book == 'practice' else 75
         total_mm = 420.0 + spine_mm
         pt_per_mm = 72.0 / 25.4
         jobs.append({
