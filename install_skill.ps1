@@ -14,7 +14,7 @@ param(
 $ErrorActionPreference = "Stop"
 $RepoRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 $SkillName = "english-cognitive-syntax"
-$SkillSrc = Join-Path $RepoRoot ".agents\skills\$SkillName"
+$SkillSrc = Join-Path $RepoRoot "skills\$SkillName"
 
 if (-not (Test-Path (Join-Path $SkillSrc "SKILL.md"))) {
     Write-Error "未找到 $SkillSrc\SKILL.md"
@@ -33,7 +33,7 @@ function Install-SkillToDir([string]$Label, [string]$TargetBase) {
 
 function Build-SkillZip([string]$OutDir) {
     if ([string]::IsNullOrWhiteSpace($OutDir)) {
-        $OutDir = Join-Path $RepoRoot "dist"
+        $OutDir = $RepoRoot
     }
     New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
     $ZipPath = Join-Path $OutDir "$SkillName.zip"

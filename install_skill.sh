@@ -4,7 +4,7 @@ set -euo pipefail
 # 英语认知句法 Skill 跨平台一键安装与豆包 ZIP 打包脚本 (macOS / Linux)
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILL_NAME="english-cognitive-syntax"
-SKILL_SRC="$REPO_ROOT/.agents/skills/$SKILL_NAME"
+SKILL_SRC="$REPO_ROOT/skills/$SKILL_NAME"
 
 if [[ ! -f "$SKILL_SRC/SKILL.md" ]]; then
   echo "错误：未找到 $SKILL_SRC/SKILL.md" >&2
@@ -23,7 +23,7 @@ install_to_dir() {
 }
 
 build_zip() {
-  local out_dir="${1:-$REPO_ROOT/dist}"
+  local out_dir="${1:-$REPO_ROOT}"
   local zip_path="$out_dir/$SKILL_NAME.zip"
   mkdir -p "$out_dir"
   python3 - "$SKILL_SRC" "$zip_path" "$SKILL_NAME" <<'PY'
@@ -61,7 +61,7 @@ usage() {
   --cursor        仅安装到 Cursor (~/.cursor/skills/)
   --trae          仅安装到 Trae (~/.trae/skills/)
   --windsurf      仅安装到 Windsurf (~/.codeium/windsurf/skills/)
-  --zip [DIR]     仅生成豆包(Doubao) / 云端平台导入专用 english-cognitive-syntax.zip（默认输出到 ./dist/）
+  --zip [DIR]     仅生成豆包(Doubao) / 云端平台导入专用 english-cognitive-syntax.zip（默认输出到仓库根目录 ./）
   -h, --help      查看帮助
 EOF
 }
