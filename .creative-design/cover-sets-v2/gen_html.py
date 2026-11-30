@@ -209,26 +209,26 @@ def set3_front(book, w, bg, main, accent, seal, vol_en):
 
 # ---- content ----
 brief1_t = '本书以认知语言学与构式语法为理论框架，系统讲解英语句法体系的形成机制、流式造句方法与使用情境。'
-brief1_p = '本书为《英语认知句法·理论全书》配套练习册，776个分层作答区配完整答题线，供课堂精讲与自学自测使用。'
+brief1_p = '本书为《英语认知句法·理论全书》配套练习册，790个分层作答区配完整答题线，供课堂精讲与自学自测使用。'
 brief2_t = '以认知语法与构式语法为主线，逐层讲解英语句法体系的构成机制、综合应用与使用情境，兼顾理论体系与表达流畅度。'
-brief2_p = '与《英语认知句法·理论全书》配套的分层练习册，覆盖全书核心板块，776个分层训练与完整作答区用于巩固与自测。'
+brief2_p = '与《英语认知句法·理论全书》配套的分层练习册，覆盖全书核心板块，790个分层训练与完整作答区用于巩固与自测。'
 brief3_t = '以认知语言学与构式语法为框架的英语句法教程，系统讲解句法体系、流式造句与使用情境，供课堂精讲与自学使用。'
-brief3_p = '《英语认知句法》配套练习册，776个分层作答区与详尽解析，覆盖句法与综合应用全板块，用于课堂练习与自学自测。'
+brief3_p = '《英语认知句法》配套练习册，790个分层作答区与详尽解析，覆盖句法与综合应用全板块，用于课堂练习与自学自测。'
 
 files = []
-# Set1 ink-paper (Theory 399p -> 20.4mm/77px spine, w=1665; Practice 421p -> 21.5mm/81px spine, w=1669)
-files.append(('01_东方文心_理论_三面展开.html', set1_spread('theory', 1665, 77, BG['s1_theory'], '#2E424D', '#55707C', brief1_t, '认知')))
-files.append(('01_东方文心_练习_三面展开.html', set1_spread('practice', 1669, 81, BG['s1_practice'], '#7A3B2E', '#A5684F', brief1_p, '句法')))
+# Set1 ink-paper (Theory 403p -> 20.6mm/78px spine, w=1666; Practice 429p -> 21.9mm/83px spine, w=1671)
+files.append(('01_东方文心_理论_三面展开.html', set1_spread('theory', 1666, 78, BG['s1_theory'], '#2E424D', '#55707C', brief1_t, '认知')))
+files.append(('01_东方文心_练习_三面展开.html', set1_spread('practice', 1671, 83, BG['s1_practice'], '#7A3B2E', '#A5684F', brief1_p, '句法')))
 files.append(('01_东方文心_理论_前封A4.html', set1_front('theory', 794, BG['s1_theory'], '#2E424D', '#55707C', '认知')))
 files.append(('01_东方文心_练习_前封A4.html', set1_front('practice', 794, BG['s1_practice'], '#7A3B2E', '#A5684F', '句法')))
 # Set2 swiss
-files.append(('02_瑞士编辑_理论_三面展开.html', set2_spread('theory', 1665, 77, BG['s2_theory'], '#1D3557', '#D62828', brief2_t)))
-files.append(('02_瑞士编辑_练习_三面展开.html', set2_spread('practice', 1669, 81, BG['s2_practice'], '#1F4A3D', '#D62828', brief2_p)))
+files.append(('02_瑞士编辑_理论_三面展开.html', set2_spread('theory', 1666, 78, BG['s2_theory'], '#1D3557', '#D62828', brief2_t)))
+files.append(('02_瑞士编辑_练习_三面展开.html', set2_spread('practice', 1671, 83, BG['s2_practice'], '#1F4A3D', '#D62828', brief2_p)))
 files.append(('02_瑞士编辑_理论_前封A4.html', set2_front('theory', 794, BG['s2_theory'], '#1D3557', '#D62828')))
 files.append(('02_瑞士编辑_练习_前封A4.html', set2_front('practice', 794, BG['s2_practice'], '#1F4A3D', '#D62828')))
 # Set3 archive
-files.append(('03_档案标本_理论_三面展开.html', set3_spread('theory', 1665, 77, BG['s3_theory'], '#3D4466', '#9E2B25', brief3_t, '认知', 'THEORY')))
-files.append(('03_档案标本_练习_三面展开.html', set3_spread('practice', 1669, 81, BG['s3_practice'], '#4A5D4A', '#9E2B25', brief3_p, '句法', 'PRACTICE')))
+files.append(('03_档案标本_理论_三面展开.html', set3_spread('theory', 1666, 78, BG['s3_theory'], '#3D4466', '#9E2B25', brief3_t, '认知', 'THEORY')))
+files.append(('03_档案标本_练习_三面展开.html', set3_spread('practice', 1671, 83, BG['s3_practice'], '#4A5D4A', '#9E2B25', brief3_p, '句法', 'PRACTICE')))
 files.append(('03_档案标本_理论_前封A4.html', set3_front('theory', 794, BG['s3_theory'], '#3D4466', '#9E2B25', '认知', 'THEORY')))
 files.append(('03_档案标本_练习_前封A4.html', set3_front('practice', 794, BG['s3_practice'], '#4A5D4A', '#9E2B25', '句法', 'PRACTICE')))
 
