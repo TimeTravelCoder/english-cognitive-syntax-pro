@@ -38,6 +38,21 @@ CLAUSE_TRIGGERS = {
     "provided", "providing", "supposing", "given", "considering",
 }
 
+# A participle followed by a prepositional phrase can delay the main verb.
+# This surface pattern nominates a sentence for review; it does not parse it.
+REDUCED_RELATIVE_CUE = re.compile(
+    r"\b(?:[a-z]+ed|given|known|seen|taken|written|built|found)\s+"
+    r"(?:by|for|in|on|at|near|past|through|with|to)\s+"
+    r"(?:(?:the|a|an|his|her|their|our|its)\s+)?[a-z]+(?:\s+[a-z]+){0,2}\s+"
+    r"(?:is|are|was|were|has|have|had|can|could|will|would|fell|went|came|began|became|[a-z]+ed)\b",
+    re.I,
+)
+INVERSION_CUE = re.compile(
+    r"^\W*(?:rarely|seldom|never|hardly|scarcely|not only)\s+"
+    r"(?:do|does|did|is|are|was|were|has|have|had|can|could|will|would)\b",
+    re.I,
+)
+
 
 def read_text_smart(data: bytes) -> str:
     for enc in ("utf-8-sig", "utf-8", "gb18030", "utf-16", "latin-1"):
@@ -226,7 +241,7 @@ def split_english_sentences(text: str) -> list[tuple[str, str]]:
         # Strip leading question numbers like "21." or "[Page 2]"
         sent = re.sub(r"^\[Page\s+\d+\]\s*", "", sent).strip()
         en_words = re.findall(r"[A-Za-z]+(?:'[A-Za-z]+)?", sent)
-        if len(en_words) < 8:
+        if not en_words:
             continue
         # Filter out lines that are predominantly Chinese directions
         cjk_chars = len(re.findall(r"[\u4e00-\u9fff]", sent))
@@ -247,19 +262,21 @@ def analyze_sentence(sent: str) -> tuple[float, int, list[str]]:
 
     prep_cnt = sum(1 for w in lower_words if w in PREPOSITIONS)
     clause_cnt = sum(1 for w in lower_words if w in CLAUSE_TRIGGERS)
-    ing_cnt = sum(1 for w in lower_words if len(w) > 5 and w.endswith("ing"))
+    participle_cue = bool(re.search(r",\s*[a-z]+(?:ing|ed)\b", sent, re.I))
     comma_cnt = sent.count(",") + sent.count(";")
     dash_cnt = sent.count("—") + sent.count("--")
 
     tags: list[str] = []
     if prep_cnt >= 4:
-        tags.append(f"介词修饰链×{prep_cnt}")
+        tags.append(f"介词表命中 {prep_cnt} 处")
     if clause_cnt >= 2:
-        tags.append(f"多层从句引导×{clause_cnt}")
+        tags.append(f"可能的从句引导词 {clause_cnt} 处")
     elif clause_cnt == 1:
-        tags.append("从句复合")
-    if ing_cnt >= 2 or re.search(r",\s*[A-Za-z]+(?:ing|ed)\b", sent):
-        tags.append("非限定/伴随或独立主格")
+        tags.append("可能的从句引导词")
+    if participle_cue:
+        tags.append("逗号后 -ing/-ed 形式")
+    if REDUCED_RELATIVE_CUE.search(sent):
+        tags.append("核对后置分词与主句谓语")
     if dash_cnt >= 1 or re.search(r",\s*[^,]{3,45},\s*", sent):
         tags.append("插入语/同位切口")
     if re.search(r"\b(?:more|less|fewer|higher|lower|greater|better|worse|rather)\b.*\bthan\b|\bas\s+\w+\s+as\b", sent, re.I):
@@ -269,7 +286,7 @@ def analyze_sentence(sent: str) -> tuple[float, int, list[str]]:
     if "___" in sent or re.search(r"\(\s*\d+\s*\)", sent):
         tags.append("考题设空句")
 
-    score = wc * 1.0 + prep_cnt * 2.2 + clause_cnt * 4.0 + comma_cnt * 1.8 + dash_cnt * 3.5 + ing_cnt * 1.5
+    score = wc + prep_cnt * 2.2 + clause_cnt * 4.0 + comma_cnt * 1.8 + dash_cnt * 3.5 + participle_cue * 1.5
     return round(score, 1), wc, tags
 
 
@@ -303,29 +320,34 @@ def main():
         return
 
     sents = split_english_sentences(raw_text)
-    analyzed = []
+    long_sentences = []
+    short_candidates = []
+    fallback = []
     for idx, (sec, s) in enumerate(sents, 1):
         score, wc, tags = analyze_sentence(s)
+        row = (score, idx, sec, wc, tags, s)
         if wc >= args.min_words:
-            analyzed.append((score, idx, sec, wc, tags, s))
-
-    if not analyzed:
-        # Lower threshold automatically if input was just 1-2 short sentences
-        for idx, (sec, s) in enumerate(sents, 1):
-            score, wc, tags = analyze_sentence(s)
-            analyzed.append((score, idx, sec, wc, tags, s))
+            long_sentences.append(row)
+        elif args.mode == "radar" and (REDUCED_RELATIVE_CUE.search(s) or INVERSION_CUE.search(s)):
+            short_candidates.append(row)
+        elif wc >= 8 or (args.text and len(sents) == 1):
+            fallback.append(row)
 
     if args.mode == "radar":
-        analyzed.sort(key=lambda x: (-x[0], x[1]))
-        selected = analyzed[: args.top]
-        print(f"=== 《{source_title}》全卷长难句认知雷达扫描（共检出 {len(analyzed)} 句 ≥{args.min_words} 词，展示 Top {len(selected)}）===\n")
+        ranked = sorted(long_sentences + short_candidates or fallback, key=lambda x: (-x[0], x[1]))
+        selected = ranked[:max(0, args.top)]
+        # Keep a short structural candidate visible even on a paper full of long sentences.
+        if len(selected) >= 2 and short_candidates and all(row[3] >= args.min_words for row in selected):
+            selected[-1] = max(short_candidates, key=lambda row: row[0])
+        print(f"=== 《{source_title}》句法初筛（≥{args.min_words} 词 {len(long_sentences)} 句，"
+              f"短句结构候选 {len(short_candidates)} 句，展示 {len(selected)} 句）===\n")
     else:
-        selected = analyzed
+        selected = long_sentences or fallback
         print(f"=== 《{source_title}》按原文顺序长难句清单（共 {len(selected)} 句）===\n")
 
     for rank, (score, orig_idx, sec, wc, tags, s) in enumerate(selected, 1):
-        tag_str = " | ".join(tags) if tags else "基础复合主干"
-        print(f"[{rank}] 定位:{sec} (原序#{orig_idx}) | 词数:{wc} | 复杂度:{score} | 句法特征: {tag_str}")
+        tag_str = " | ".join(tags) if tags else "无显著形式线索"
+        print(f"[{rank}] 定位:{sec} (原序#{orig_idx}) | 词数:{wc} | 初筛分:{score} | 待复核线索: {tag_str}")
         print(f"    {s}\n")
 
 
