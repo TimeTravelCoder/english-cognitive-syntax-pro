@@ -69,7 +69,7 @@
 | <strong>Appraisal Theory</strong>（评价理论） | Martin 提出的语篇评价系统，分为态度（情感/判断/鉴赏）、介入与级差三大维度。 | 6.7 |
 | <strong>Argument Structure</strong>（论元结构） | 核心动词对其必选参与者（主语、宾语、必选补语）的配价与语义角色网格要求。 | 2.11 |
 | <strong>Aspect</strong>（体） | 与“时（Tense）”分离的内部时间视角：完成体（`have done`）与进行体（`be doing`）。 | 2.13.1 |
-| <strong>Boundedness</strong>（有界性 / 离散性） | 区分可数实体（有边界离散）与不可数物质/抽象概念（无界匀质）的认知属性。 | 2.15.3 |
+| <strong>Boundedness</strong>（有界性 / 离散性） | 区分可数实体（有边界离散）与不可数物质/抽象概念（无界匀质）的认知属性。 | 2.12.3 |
 | <strong>CARS Model</strong>（建立研究领地语步模型） | Swales 提出的学术引言三步法：确立领地 → 指出研究空白（Gap）→ 填补空白。 | 4.10 |
 | <strong>Cleft Construction</strong>（分裂句 / 强调句） | `It is/was X that/who...`，通过分裂命题把单一焦点成分推上高光位置。 | 2.15.6 / 4.6 |
 | <strong>Comma Splice</strong>（逗号粘连） | 仅用逗号（或逗号+`however/therefore`）非法连接两个完整独立小句的严重病句。 | 2.19.2 / 附三.3 |
@@ -82,7 +82,7 @@
 | <strong>Finite / Non-finite</strong>（限定 / 非限定） | 限定动词携带绝对时态与人称数协议；非限定动词（`to do / doing / done`）去时态化，只保留相对时序。 | 2.4 / 2.7 |
 | <strong>Garden-Path Sentence</strong>（花园幽径句） | 局部歧义诱使读者先选错句法路径、读到后面被迫回溯重解析的长难句（如缩减定从 `The horse raced past the barn fell.`）。 | 5.8 |
 | <strong>Grammatical Metaphor</strong>（语法隐喻） | Halliday 概念，典型表现是将动词过程“名词化”包装成抽象事物（如 `decide → decision`）。 | 4.4 |
-| <strong>Grounding</strong>（语境锚定） | Langacker 概念：通过冠词/指示词锁定名词所指，通过时态/情态将事件锚定在现实轴上。 | 2.15.1 / 2.13 |
+| <strong>Grounding</strong>（语境锚定） | Langacker 概念：通过冠词/指示词锁定名词所指，通过时态/情态将事件锚定在现实轴上。 | 2.12.1 / 2.13 |
 | <strong>Horn Scale & Polarity Inversion</strong>（Horn 等级标尺与极性反转） | `no more...than`（双向归零“同样都不”）与 `not more...than`（客观数学上限 $\le$）的语用反转机制。 | 2.18.3 / 附七.1 |
 | <strong>Idiomaticity & Collocation Chunk</strong>（自然度与强搭配语块） | 摆脱“中文+基础词”直译拼凑，直接成串调用母语固定搭配（`iron out kinks / stem from` 等）。 | 8.4 / 10.4.3 |
 | <strong>Hypotaxis vs Parataxis</strong>（形合 vs 意合） | 英语重形合（靠连词、介词、从句显性搭桥）；汉语重意合（靠语义与时间顺序流水并列）。 | 9.1 / 9.2 |
