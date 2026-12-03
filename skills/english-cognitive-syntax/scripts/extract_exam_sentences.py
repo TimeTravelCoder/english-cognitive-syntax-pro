@@ -238,8 +238,12 @@ def split_english_sentences(text: str) -> list[tuple[str, str]]:
     results: list[tuple[str, str]] = []
     seen: set[str] = set()
     for sec, sent in candidates:
-        # Strip leading question numbers like "21." or "[Page 2]"
+        # Strip [Page N], leading question numbers ("21.", "(21)", "21、"), and inline Chinese prompts
         sent = re.sub(r"^\[Page\s+\d+\]\s*", "", sent).strip()
+        sent = re.sub(r"^(?:\(\d{1,3}\)|\[\d{1,3}\]|\d{1,3}[.)、])\s*", "", sent).strip()
+        m_cn_lead = re.match(r"^([^A-Za-z]*[\u4e00-\u9fff][^。：:？！?!]*[。：:？！?!])\s*(?=[A-Z\"'“(])", sent)
+        if m_cn_lead:
+            sent = sent[m_cn_lead.end():].strip()
         en_words = re.findall(r"[A-Za-z]+(?:'[A-Za-z]+)?", sent)
         if not en_words:
             continue

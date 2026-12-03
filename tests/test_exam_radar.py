@@ -37,3 +37,17 @@ class ExamRadarTests(unittest.TestCase):
         output = scan(source, "--mode", "all", "--min-words", "1")
         self.assertLess(output.index(sentences[0]), output.index(sentences[1]))
         self.assertEqual(scan(source, "--mode", "raw").rstrip(), source)
+
+    def test_leading_question_number_and_chinese_prompt_stripped(self):
+        mixed = (
+            "21. 根据短文内容选择最佳答案。 "
+            "The officers themselves also dropped off cards to local residents containing similar information."
+        )
+        output = scan(mixed, "--top", "1")
+        self.assertIn("The officers themselves also dropped off cards", output)
+        self.assertNotIn("21.", output)
+        self.assertNotIn("根据短文内容", output)
+
+
+if __name__ == "__main__":
+    unittest.main()

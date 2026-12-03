@@ -1,116 +1,61 @@
-# 英语认知句法体系 · 全平台通用 AI Skill 专享版 (`english-cognitive-syntax`)
+# 英语认知句法学习技能
 
-> **English Cognitive Syntax System: Universal AI Agent Skill Edition (11-Part Complete Theory & 9 Linguistic Toolboxes)**  
-> 一套将 **《英语认知句法理论全书》（11 大篇章 · 97 个二级小节 · 附录一至九全景功能词与配价工具总录）** 无损纯化并重构为 **32 个按需查阅的参考文件** 的跨平台 AI 导学、长难句解剖、知识点溯源、流式扩句造句与实时靶向训练技能包。
+把读不懂的英文句子、写到一半的草稿或整份试卷交给 AI，按《英语认知句法理论全书》学习拆句、造句和翻译。可以只问一个词在本句中的意思，也可以指定章节、要求完整分析或练习。
 
-> [!TIP]
-> **📦 免敲命令 · 一键直接下载技能包（465 KB 纯净 UTF-8 标准包）**：  
-> 👉 **[点击此处直接下载 `english-cognitive-syntax.zip`](https://github.com/TimeTravelCoder/english-cognitive-syntax-pro/raw/skill/english-cognitive-syntax.zip)**  
-> - **豆包 PC 客户端 / Claude 网页端 / 扣子（Coze）**：下载后**无需解压**，直接拖入软件的 **「上传技能 / 导入技能」** 窗口即可使用！  
-> - **WorkBuddy / 本地文件夹手动安装**：下载后解压得到可见的 `english-cognitive-syntax/` 文件夹，直接拖入 `~/.workbuddy/skills/`（或任意项目的 `skills/` 目录）即刻生效！
+**[下载当前技能包（ZIP）](https://raw.githubusercontent.com/TimeTravelCoder/english-cognitive-syntax-pro/skill/english-cognitive-syntax.zip)** · [查看教学指令](./skills/english-cognitive-syntax/SKILL.md) · [按章节查教材](./skills/english-cognitive-syntax/references/00_全局导航与章节索引.md)
 
----
+## 一、从一个问题开始
 
-## 一、 分支定位与核心技术规格
+| 可以直接问 | 回答示例 |
+| --- | --- |
+| `I think she knows.` 为什么可以有两个限定动词？ | `think` 是主句谓语，`knows` 是宾语从句谓语。加回可省略的 `that`，就能看到分句边界。 |
+| `I saw the man with binoculars.` 谁拿着望远镜？ | 可能是我用它看人，也可能是那个人拿着它。需要上下文才能选定读法。 |
+| `Mia likes tea, while Leo prefers coffee.` 这里的 `while` 怎么译？ | 译作“而”。前后两个分句对照两个人的饮品偏好。 |
+| `The rule forced us to wait.` 只要译文。 | 这条规定让我们不得不等。 |
 
-本分支（`skill`）是专为 **AI 智能体伴学与深度语言拆解** 打造的纯净轻量化分支。剥离了主干与排版分支中的全部印刷级 PDF、HTML、封面设计及 Node.js 排版管线，采用 **非隐藏可见目录 `skills/english-cognitive-syntax/` + `.agents/skills.json` 自动挂载清单 + 根目录预打包 [`english-cognitive-syntax.zip`](./english-cognitive-syntax.zip)** 三合一设计，无论是鼠标点击下载还是终端脚本部署均 **100% 下载即用**。
+想进一步练习时，可以接着问“请按第 5.2 节拆最后一句”。其中 `The rule` 是主语（D1），`forced us to wait` 是谓语及其必要补足成分（D2）。这个例句只用这两层就能讲清。
 
-| 维度 | 核心参数与架构设计说明 |
-| :--- | :--- |
-| **技能唯一标识** | `english-cognitive-syntax`（源码位于可见目录 [`skills/english-cognitive-syntax/`](./skills/english-cognitive-syntax)，并通过 [`.agents/skills.json`](./.agents/skills.json) 自动注册工作区发现） |
-| **理论覆盖规模** | **全书 11 篇完整理论**（第 1–9 篇底层句法与读写听说译 + **第 10 篇全体系流畅造句与六层平滑扩句实战** + **第 11 篇附录一至九全景工具箱**），涵盖 **97 个二级小节、317 个三级小节、319 个四级子项**，学术正文与例句 **100% 零删减** |
-| **渐进式模块切分** | 拆分为 **32 个 Markdown 文件**（导航索引、30 个教材专题模块、综合诊断卡），可按任务查阅相关章节 |
-| **格式纯化增强** | 彻底清除印刷分页符与 HTML 排版容器；将原书第 11 篇 11 张双栏紧凑表展开为**单行单词条标准 Markdown 表**，确保正则/向量检索零串行干扰；统一采用国际语言学标注（`*` 语法红线 / `?` 边缘存疑 / `#` 语义异常 / `✅` 地道示范） |
-| **双模自适应检索** | **本地终端模式**：内置零依赖 [`query_theory.py`](./skills/english-cognitive-syntax/scripts/query_theory.py) 秒级查章节、查词条配价、查目录树；<br>**云端/无脚本模式**：内置模块路由矩阵与精确行号索引，在无 Python 环境的云端平台自动平滑回退为纯文档直读 |
-| **全平台兼容生态** | 原生支持 **WorkBuddy、豆包（Doubao PC 端与网页智能体）、Antigravity、Claude Code、OpenAI Codex、Cursor、Trae、Windsurf、Cline / Roo Code、扣子（Coze）、NotebookLM** |
-| **开箱即用体积** | 源码纯文本 `~1.0 MB` + 根目录现成直传包 [`english-cognitive-syntax.zip`](./english-cognitive-syntax.zip)（`465 KB`），零外部依赖、无需配置 API Key 或环境变量 |
+## 二、教材和工具
 
----
+`skill` 分支包含 32 个 Markdown 参考文件：1 份导航、30 个教材模块和 1 张综合诊断卡。第 1–10 篇覆盖句法基础、阅读、写作、听说、翻译与扩句，第 11 篇收录九个附录。学习时按问题读取相关章节。出题时，AI 根据所学内容和错因生成练习。
 
-## 二、 技能运行与渐进式加载架构
+| 任务 | 技能如何处理 |
+| --- | --- |
+| 查理论或词条 | 本地可按节号、词条或关键词查询；知识库环境可直接按索引阅读对应 Markdown。[检索脚本](./skills/english-cognitive-syntax/scripts/query_theory.py) |
+| 分析试卷 | 脚本按词数和表面结构选出候选句，AI 回看原文、题干和选项，确认谓语、修饰关系及难点。[试卷脚本](./skills/english-cognitive-syntax/scripts/extract_exam_sentences.py) |
+| 批改或翻译 | 根据用户目标给出修订或译文。要求解释时说明依据，能归入教材六类错因的按类反馈，拼写等其他问题单独说明。[综合诊断卡](./skills/english-cognitive-syntax/references/12_全书十大红线R1-R10_六类错因与十条金律终检卡.md) |
 
-```mermaid
-flowchart TD
-  U["用户自然语言输入<br/>学理论 / 拆长难句 / 辨易混词 / 流式扩句 / 改病句 / 随堂刷题"] --> S["SKILL.md 核心总控指令<br/>中英双语意图触发 + 四大认知句法宪法约束"]
-  S --> ENV{"运行环境自适应检测"}
-  ENV -->|"本地终端 Agent<br/>(WorkBuddy / AGY / Claude / Codex / Cursor)"| PY["scripts/query_theory.py<br/>秒级定位章节 / 功能词配价 / 多关键词检索"]
-  ENV -->|"云端技能包 / 知识库环境<br/>(豆包 Doubao / 扣子 Coze / Web Projects)"| IDX["内置模块路由表<br/>+ 00_全局导航与章节索引.md"]
-  PY --> REF["按需精准加载单一模块 (references/01..11F.md)<br/>单文件 < 46KB · 零上下文浪费 · 零幻觉"]
-  IDX --> REF
-  REF --> OUT["结构化认知输出与闭环训练<br/>底层图式直觉 · D0-D3 拓扑树 · *正误最小对比对 · AI 动态生成微测题"]
-```
+## 三、安装与更新
 
----
+**已有 ZIP**：支持导入技能包的客户端可直接导入 ZIP。手动安装时解压，将整个 `english-cognitive-syntax/` 文件夹放入目标技能目录，保留 `SKILL.md`、`references/` 和 `scripts/` 的相对位置。使用文档知识库时，把 `SKILL.md` 正文设为指令，并导入参考文件；文档检索可独立于 Python 脚本使用。
 
-## 三、 全平台快速安装指南（四种方式任选其一）
+**从源码安装**：首次使用先获取 `skill` 分支并进入仓库。已有该分支的本地副本时，可在仓库根目录直接选用下表参数。
 
-### 方式 1：纯鼠标零命令下载即用（豆包 / Claude 网页端 / 手动拖拽首选）
-
-1. 直接点击下载本分支根目录现成打包好的 **[`english-cognitive-syntax.zip`](https://github.com/TimeTravelCoder/english-cognitive-syntax-pro/raw/skill/english-cognitive-syntax.zip)**（顶层即为 `english-cognitive-syntax/SKILL.md`，已剔除一切系统隐藏垃圾文件）；
-2. **在豆包 PC 客户端导入**：打开豆包 → 左侧进入 **「技能 / 我的技能」** → 点击右上角 **「新建 / 上传技能」** → 直接把下载的 `english-cognitive-syntax.zip` 拖入窗口即可；
-3. **在本地客户端手动放入**：将 `english-cognitive-syntax.zip` 解压，把里面的 `english-cognitive-syntax` 文件夹拖入 `~/.workbuddy/skills/`（WorkBuddy）或 `~/.gemini/config/skills/`（Antigravity）即可。
-
----
-
-### 方式 2：复制一句话发给 AI 助手自动安装（本地智能体最省心）
-
-在 **WorkBuddy、Antigravity、Claude Code、Codex、Cursor、Trae** 等支持命令行的 AI 对话框中，直接粘贴下面这段话发送即可：
-
-```text
-请帮我从 https://github.com/TimeTravelCoder/english-cognitive-syntax-pro.git 的 skill 分支克隆并安装 english-cognitive-syntax 技能：执行仓库根目录下的 install_skill.sh（Windows 执行 install_skill.ps1），安装完成后验证技能目录中的 SKILL.md 是否就绪。
-```
-
----
-
-### 方式 3：终端一行远程极速直装（自动识别本机所有 AI 客户端）
-
-无需下载整个排版仓库，一行命令自动检测本机已安装的客户端（WorkBuddy / Antigravity / Claude / Codex / Cursor / Trae / Windsurf）并同步部署到位：
-
-#### macOS / Linux 终端一行直装：
 ```bash
-git clone --depth 1 -b skill https://github.com/TimeTravelCoder/english-cognitive-syntax-pro.git /tmp/ecs-skill && bash /tmp/ecs-skill/install_skill.sh && rm -rf /tmp/ecs-skill
+git clone --depth 1 --branch skill https://github.com/TimeTravelCoder/english-cognitive-syntax-pro.git
+cd english-cognitive-syntax-pro
 ```
 
-#### Windows PowerShell 一行直装：
-```powershell
-$t="$env:TEMP\ecs-skill"; if(Test-Path $t){Remove-Item -Recurse -Force $t}; git clone --depth 1 -b skill https://github.com/TimeTravelCoder/english-cognitive-syntax-pro.git $t; powershell -ExecutionPolicy Bypass -File "$t\install_skill.ps1"; Remove-Item -Recurse -Force $t
-```
+例如，安装到 Codex 时，macOS / Linux 运行 `bash ./install_skill.sh --codex`，Windows PowerShell 运行 `.\install_skill.ps1 -Codex`。脚本会替换目标目录中已有的同名技能副本。
 
----
+| 目标 | macOS / Linux 参数 | Windows 参数 |
+| --- | --- | --- |
+| Codex | `--codex` | `-Codex` |
+| Claude Code | `--claude` | `-Claude` |
+| WorkBuddy | `--workbuddy` | `-WorkBuddy` |
+| Antigravity | `--antigravity` | `-Antigravity` |
+| Cursor / Trae | `--cursor` / `--trae` | `-Cursor` / `-Trae` |
+| Windsurf | `--windsurf` | 手动放入技能目录 |
+| 安装到脚本列出的全部目标 | `--all` | `-All` |
+| 仅生成发布 ZIP | `--zip` | `-Zip` |
 
-### 方式 4：各大平台独立安装命令一览
+更新已安装的副本时，在本地 `skill` 分支运行 `git pull --ff-only`，再执行原安装命令。手动安装的副本可用新 ZIP 解压所得的同名目录替换。卸载时移除目标技能目录内的 `english-cognitive-syntax/` 文件夹。
 
-若已克隆本分支到本地，也可指定单一平台安装：
+## 四、按学习目标使用
 
-| 目标平台 | 安装路径 / 导入介质 | 专属安装命令或操作步骤 |
-| :--- | :--- | :--- |
-| **WorkBuddy** | `~/.workbuddy/skills/`<br>或项目 `skills/`（原生直读） | **macOS/Linux**：`bash ./install_skill.sh --workbuddy`<br>**Windows**：`powershell -ExecutionPolicy Bypass -File .\install_skill.ps1 -WorkBuddy` |
-| **豆包（Doubao PC 端）** | [`english-cognitive-syntax.zip`](./english-cognitive-syntax.zip) | 直接下载仓库根目录的 `english-cognitive-syntax.zip` 拖入「我的技能 → 上传技能」（修改源码后可跑 `bash ./install_skill.sh --zip` 刷新此包） |
-| **豆包（网页/App 智能体）<br>/ 扣子（Coze）** | 人设提示词 + Markdown 知识库 | 1. 新建智能体，将 [`SKILL.md`](./skills/english-cognitive-syntax/SKILL.md) 正文粘贴至 **「人设与回复逻辑」**；<br>2. 将 [`skills/english-cognitive-syntax/references/`](./skills/english-cognitive-syntax/references) 下 32 个 `.md` 批量拖入 **「知识库」** |
-| **Antigravity (AGY)** | `.agents/skills.json`（项目内自动）<br>全局 `~/.gemini/config/skills/` | 打开本分支工作区即自动生效；<br>跨项目全局安装：`bash ./install_skill.sh --antigravity` |
-| **Claude Code** | `~/.claude/skills/` | `bash ./install_skill.sh --claude`（Windows：`-Claude`） |
-| **OpenAI Codex** | `~/.codex/skills/` | `bash ./install_skill.sh --codex`（Windows：`-Codex`） |
-| **Cursor / Trae / Windsurf** | `~/.cursor/skills/` 等 | 分别使用 `--cursor`、`--trae`、`--windsurf`（或 `--all` 一次性装入全部客户端） |
+### 1. 调用技能
 
-<details>
-<summary><b>展开查看：更新与一键卸载指令</b></summary>
-
-- **重新运行上方“方式 3”一行命令**即可覆盖升级至远端最新 `skill` 版本。
-- **macOS / Linux 一键卸载全局副本**：
-  ```bash
-  rm -rf ~/.workbuddy/skills/english-cognitive-syntax ~/.gemini/config/skills/english-cognitive-syntax ~/.claude/skills/english-cognitive-syntax ~/.codex/skills/english-cognitive-syntax ~/.cursor/skills/english-cognitive-syntax ~/.trae/skills/english-cognitive-syntax ~/.codeium/windsurf/skills/english-cognitive-syntax
-  ```
-</details>
-
----
-
-## 四、 详细使用说明（四大高频实操流程）
-
-### 1. 如何确保在各平台 100% 唤醒本技能？
-- **自动触发**：只要你的提问中包含 *“认知句法”“拆解长难句”“分析试卷长难句”“介词修饰链”“五维溯源”“六层平滑扩句”* 等关键词，WorkBuddy、豆包、Antigravity、Claude Code、Codex 均会自动加载本技能。
-- **显式点名（推荐）**：在支持 `@` 或 `/` 的客户端中可直接输入 `@english-cognitive-syntax`，或在提问最前面加上一句 **`【使用英语认知句法技能】`**，即可强制进入深度认知句法分析模式。
-
----
+在客户端选择已安装的 `english-cognitive-syntax`，或者在提问时点名“请用英语认知句法技能”。附上原句或材料，并说明想要译文、某个难点的解释，还是完整分析。
 
 ### 2. 流程 A：复制粘贴单句 / 段落精拆怎么操作？
 1. **直接粘贴**：遇到看不懂的真题长难句、外刊句、文献摘要句或自己拿不准的错题句，直接复制粘贴到对话框；
@@ -125,11 +70,11 @@ $t="$env:TEMP\ecs-skill"; if(Test-Path $t){Remove-Item -Recurse -Force $t}; git 
 
 ### 3. 流程 B：上传整份试卷或文档（PDF / Word / MD / TXT / 拍照卷）怎么操作？
 
-支持直接拖入 **电子版 PDF（`.pdf`）、扫描图片版 PDF、Word 试卷（`.docx` / `.doc`）、Markdown（`.md`）、纯文本（`.txt`）、网页保存卷（`.html`）及手机拍照图片**：
+本地脚本可读取 TXT、Markdown、HTML 和 DOCX。文字版 PDF 需要可用的 PDF 读取库或系统工具，旧版 DOC 需要文档转换工具。扫描 PDF 和拍照卷依赖客户端的视觉识别能力。
 
 | 操作步骤 | 你的动作 | AI 执行的动作 |
 | :---: | :--- | :--- |
-| **第 1 步** | 在豆包 / WorkBuddy / Antigravity / Claude 聊天框拖入试卷文件（本地终端也可直接给出文件路径） | 自动调用 `extract_exam_sentences.py`（扫描件/图片自动切换原生多模态视觉识图）无损提取全卷英文句并过滤中文说明 |
+| **第 1 步** | 在豆包 / WorkBuddy / Antigravity / Claude 聊天框拖入试卷文件（本地终端也可直接给出文件路径） | 本地脚本读取有文本层的材料；如果使用附件或照片，由支持相应格式的客户端读取 |
 | **第 2 步** | 发送下方 **「整套试卷扫描提示词」** | 按词数和结构线索初筛长句与短难句，对照原文复核谓语、挂接和考点后输出 **《全卷核心长难句与句法考点雷达表》** |
 | **第 3 步** | 选择“精拆 Top 5 最难句”或指定“拆阅读 C 篇 / 完形填空 / 语法填空” | 对目标长难句逐句执行 **D0–D3 四阶解剖**，并结合原卷题目给出 **【命题设坑与解题切口】**（如插入语割裂主谓、名词化同义替换设正确选项、否定辖域陷阱） |
 
@@ -141,13 +86,13 @@ $t="$env:TEMP\ecs-skill"; if(Test-Path $t){Remove-Item -Recurse -Force $t}; git 
    - **B 类 · 四六级 / 考研 / 雅思托福突围**：主攻 `第 1 → 2 → 3 → 4(全篇) → 5(全篇) → 7 → 9 → 10 篇`；
    - **C 类 · 科研论文读写与双语工作**：主攻 `第 2(构式/情态) → 3 → 4(名词化/语步) → 5(消歧/论证树) → 8(语料库/Hedging) → 9 → 10 篇`。
 2. **第二步（每日 30 分钟四步闭环）**：
-   `听 AI 讲 1 个核心认知模型与 *正误最小对比组` → `做 AI 实时生成的 3 道不剧透微测题` → `发送你的答案由 AI 逐题归档错因` → `用第 10 篇六层平滑扩句法亲手造 1 句收尾`。
+   `听 AI 讲 1 个核心认知模型与 *正误最小对比组` → `做 AI 实时生成的 3 道不剧透微测题` → `发送你的答案由 AI 逐题归档错因` → `用第 10 篇阶梯扩句法亲手造 1 句收尾`。
 
 ---
 
 ## 五、 全场景提示词模板库（点击代码块右上角一键复制）
 
-以下提示词均已针对本技能的底层模块路由深度调优，点击每个代码块右上角的复制按钮、替换方括号 `[...]` 内容即可直接使用：
+以下提示词均已针对本书的教学场景编写，替换方括号中的内容即可使用：
 
 ### 场景 1：复制粘贴单句 / 外刊 / 真题长难句精拆
 
@@ -175,8 +120,8 @@ $t="$env:TEMP\ecs-skill"; if(Test-Path $t){Remove-Item -Recurse -Force $t}; git 
 **① 整套试卷全卷扫描：先出长难句雷达表 + 精拆最难 Top 5 句**
 ```text
 【使用英语认知句法技能】我上传了一份英语试卷（PDF/Word/MD/TXT），请帮我：
-1. 扫描全卷所有英文句子，按认知句法复杂度输出《全卷核心长难句与句法考点雷达表》（标明所在篇目/题号、词数及句法难点标签）；
-2. 对全卷最难的 Top 5 长难句逐一进行 D0–D3 四阶解剖；
+1. 从全卷选出值得研读的长句和容易误读的短句，对照原文确认难点，列出篇目、词数与判断依据；
+2. 选最多 5 个有代表性的句子，按实际出现的 D0–D3 层次讲解；
 3. 如果这些句子对应阅读理解、完形或语法填空考题，请一并点破命题人是如何利用该句法结构设坑或做同义替换的。
 ```
 
@@ -221,12 +166,12 @@ $t="$env:TEMP\ecs-skill"; if(Test-Path $t){Remove-Item -Recurse -Force $t}; git 
 
 ---
 
-### 场景 5：流式造句、逐词书写与六层平滑扩句（第 10 篇实战）
+### 场景 5：流式造句、逐词书写与阶梯扩句（第 10 篇实战）
 
 **① 从简单句一步步平滑扩充为高分长句直播**
 ```text
 【使用英语认知句法技能】我想表达这个意思：“[在此输入你想表达的中文意思或简单英文草句]”。
-请调用第 10 篇“五步逐词实时书写与六层平滑扩句法”，手把手向我展示如何从 5–8 词极简主谓宾骨架出发，逐层自然挂接介词修饰链、定语从句、非谓语伴随或同位语，最终生成日常自然版、考场高分版、严谨学术版（一意三改）三个版本。
+请调用第 10 篇“五步逐词实时书写与阶梯扩句法”，手把手向我展示如何从 5–8 词极简主谓宾骨架出发，逐层自然挂接介词修饰链、定语从句、非谓语伴随或同位语，最终生成日常自然版、考场高分版、严谨学术版（一意三改）三个版本。
 ```
 
 **② 写作/口语“写到一半卡壳”现场急救训练**
@@ -265,7 +210,7 @@ $t="$env:TEMP\ecs-skill"; if(Test-Path $t){Remove-Item -Recurse -Force $t}; git 
 
 **① 汉译英脱壳定锚与树状装配（第 9 篇）**
 ```text
-【使用英语认知句法技能】请按第 9 篇汉译英四步法（脱壳找核心事件锚点 → 按分句确定谓语 → 流水竹节降级为介词链/从句/非谓语 → 对照 R1–R10 互译红线终检），带我一步步把下面这段中文翻译成地道英文：
+【使用英语认知句法技能】请按第 9 篇汉译英四步法（脱壳找核心事件锚点 → 按分句确定谓语 → 流水竹节降级为介词链/从句/非谓语 → 按翻译方向用 C1–C5 或 T1–T5 复核），带我一步步把下面这段中文翻译成地道英文：
 
 [在此粘贴中文句子或段落]
 ```
@@ -279,7 +224,7 @@ $t="$env:TEMP\ecs-skill"; if(Test-Path $t){Remove-Item -Recurse -Force $t}; git 
 
 ## 六、 十一篇模块化知识库全景导航（含索引与诊断卡共 32 个文件）
 
-所有理论与工具表均位于可见目录 [`skills/english-cognitive-syntax/references/`](./skills/english-cognitive-syntax/references)，完整四级标题行号映射见 [`00_全局导航与章节索引.md`](./skills/english-cognitive-syntax/references/00_全局导航与章节索引.md)：
+所有理论与工具表均位于可见目录 [`skills/english-cognitive-syntax/references/`](./skills/english-cognitive-syntax/references)，各模块的二、三级章节定位见 [`00_全局导航与章节索引.md`](./skills/english-cognitive-syntax/references/00_全局导航与章节索引.md)：
 
 | 所属篇章 | 模块文件（`references/`） | 涵盖章节 | 核心认知模型与知识要点 |
 | :---: | :--- | :---: | :--- |
@@ -318,25 +263,31 @@ $t="$env:TEMP\ecs-skill"; if(Test-Path $t){Remove-Item -Recurse -Force $t}; git 
 
 ---
 
-## 七、 本地命令行极速检索与多格式试卷扫描引擎
+## 七、本地检索与试卷初筛
 
-除交由 AI 自动调用外，学习者也可直接在终端运行内置的两款零依赖 Python 工具：
+在仓库根目录运行以下示例。查某条理论时用节号最直接；只知道词或概念时，可用 `--word` 或 `--search`。
 
 ```bash
-# 1. 按章节编号提取完整 Markdown 理论原文（支持节号或附录号，如 2.4、4.4、10.2、附六.6、附录七）
-python3 skills/english-cognitive-syntax/scripts/query_theory.py --section "10.2"
-
-# 2. 检索具体英文词条的配价红线、同形词职责与高阶例句（优先命中第 11 篇九大工具箱）
-python3 skills/english-cognitive-syntax/scripts/query_theory.py --word "explain"
-
-# 3. 多关键词跨篇章全文与标题精准检索（空格分隔多关键词）
+python3 skills/english-cognitive-syntax/scripts/query_theory.py --section 5.2
+python3 skills/english-cognitive-syntax/scripts/query_theory.py --word explain
 python3 skills/english-cognitive-syntax/scripts/query_theory.py --search "独立主格 伴随"
-
-# 4. 【多格式试卷长难句雷达】一键扫描 PDF / Word(.docx/.doc) / Markdown / TXT 试卷中的高难度长难句
-python3 skills/english-cognitive-syntax/scripts/extract_exam_sentences.py --file "真题试卷.pdf" --mode radar --top 10
 ```
 
----
+下面的例句只有 7 个词，仍会进入雷达候选。脚本会提示核对后置分词与主句谓语；回到原句可以看到，`fell` 是主句谓语，`raced past the barn` 修饰 `horse`。
+
+```bash
+python3 skills/english-cognitive-syntax/scripts/extract_exam_sentences.py --text "The horse raced past the barn fell." --mode radar
+```
+
+处理自己的试卷时，把 `--text "…"` 换成 `--file "试卷路径"`。三种模式的用途如下。
+
+| 参数 | 用途 |
+| --- | --- |
+| `--mode radar --top 5` | 展示最多 5 个候选。默认长句门槛是 18 词，部分含倒装或疑似后置分词线索的短句也可入选。 |
+| `--mode all --min-words 1` | 按原文顺序列出分句、过滤和去重后保留的英文句子，方便自行检查短句。 |
+| `--mode raw` | 查看提取的全文，核对候选所在段落、题干及选项。 |
+
+维护者可在仓库根目录运行 `python3 -m unittest discover -s tests -v`，复查短句入选、`-ing` 名词及原文顺序等行为。[回归测试](./tests/test_exam_radar.py)
 
 ## 八、 分支目录结构与全仓库分支导航
 
@@ -353,7 +304,7 @@ english-cognitive-syntax-pro (branch: skill)
 │       │   └── extract_exam_sentences.py # 零依赖多格式试卷(PDF/Word/MD/TXT)提取与长难句复杂度雷达
 │       └── references/                   # 11 篇理论 + 附录一至九模块化知识库（含导航和诊断卡共 32 个文件）
 ├── .agents/
-│   └── skills.json                       # Antigravity 工作区自动挂载配置（指向 ./skills，零重复文件）
+│   └── skills.json                       # 工作区技能目录清单（指向 ./skills）
 ├── install_skill.sh                      # macOS / Linux 全平台一键部署与 ZIP 刷新脚本
 ├── install_skill.ps1                     # Windows PowerShell 全平台一键部署与 ZIP 刷新脚本
 ├── README.md                             # 分支架构、一键直下链接、全平台安装指令与提问手册
